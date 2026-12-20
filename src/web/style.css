@@ -11,9 +11,9 @@
   --card: #ffffff;
   --card-foreground: #0f172a;
   --muted: #f1f5f9;
-  --muted-foreground: #64748b;
+  --muted-foreground: #5b6779;
   --border: #e2e8f0;
-  --input: #cbd5e1;
+  --input: #7c8ba1;
   --primary: #0f172a;
   --primary-foreground: #f8fafc;
   --secondary: #f1f5f9;
@@ -36,7 +36,7 @@
   --muted: #18181b;
   --muted-foreground: #a1a1aa;
   --border: #27272a;
-  --input: #3f3f46;
+  --input: #62626c;
   --primary: #f4f4f5;
   --primary-foreground: #09090b;
   --secondary: #1e1e24;

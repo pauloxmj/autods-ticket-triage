@@ -26,7 +26,7 @@ export function HeaderBar({
   return (
     <header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
       <div className="min-w-0">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-sky-600 dark:text-sky-400">
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-sky-700 dark:text-sky-400">
           Support Operations
         </p>
         <h1 className="mt-1 text-2xl font-bold tracking-tight">
@@ -74,6 +74,10 @@ export function HeaderBar({
         >
           <Shield className="size-3.5" /> Demo RBAC
         </Badge>
+        <span
+          aria-hidden="true"
+          className="hidden h-6 w-px bg-border sm:block"
+        />
         <Button
           variant="outline"
           size="icon"

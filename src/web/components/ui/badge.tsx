@@ -9,7 +9,8 @@ const styles = cva(
         default: "border-transparent bg-primary text-primary-foreground",
         secondary: "border-transparent bg-secondary text-secondary-foreground",
         outline: "text-foreground",
-        destructive: "border-transparent bg-destructive text-white",
+        destructive:
+          "border-transparent bg-destructive text-white dark:text-background",
         dev: "border-rose-500/25 bg-rose-500/12 text-rose-700 dark:text-rose-300",
         agent:
           "border-amber-500/30 bg-amber-500/12 text-amber-800 dark:text-amber-300",

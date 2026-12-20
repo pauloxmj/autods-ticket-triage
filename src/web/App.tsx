@@ -107,7 +107,7 @@ export function App() {
       <FilterBar filters={filters} onChange={changeFilters} />
       <Card className="grid h-[calc(100dvh-22rem)] min-h-[320px] grid-rows-1 overflow-hidden lg:h-auto lg:min-h-0 lg:flex-1 lg:grid-cols-[minmax(320px,0.85fr)_minmax(0,1.4fr)]">
         <section
-          className={`min-h-0 border-b lg:flex lg:flex-col lg:border-b-0 lg:border-r ${mobileView === "list" ? "flex flex-col" : "hidden"}`}
+          className={`min-h-0 border-b border-border lg:flex lg:flex-col lg:border-b-0 lg:border-r ${mobileView === "list" ? "flex flex-col" : "hidden"}`}
         >
           <div className="sticky top-0 z-10 border-b border-border bg-card/95 px-4 py-3 text-sm font-semibold">
             Showing {shownTickets.length} of {roleTickets.length}
