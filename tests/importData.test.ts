@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { parseCsvRows, parseUploadedFile } from "../src/web/lib/importData.js";
+import {
+  fetchLocalProviderConfig,
+  parseCsvRows,
+  parseCsvTickets,
+  parseTriageJson,
+  runLocalLlmTriage,
+} from "../src/web/lib/importData.js";
 
 const csvHeader =
   "ticket_id,created_at,customer_name,customer_email,store_name,platform,supplier,store_status,products_in_monitoring,plan_product_limit,product_variants,error_shown,assigned_agent,message";
@@ -17,27 +23,14 @@ describe("browser import data", () => {
     ]);
   });
 
-  it("redacts and triages a valid CSV locally without leaking secrets or email", async () => {
-    const result = await parseUploadedFile(
-      "tickets.csv",
-      `${csvHeader}\n${validRow}`,
-    );
-    const serialized = JSON.stringify(result.data);
-    expect(result.source).toBe("csv");
-    expect(result.data.tickets[0]).toMatchObject({
+  it("validates CSV ticket rows and reports the source row number", () => {
+    expect(parseCsvTickets(`${csvHeader}\n${validRow}`)[0]).toMatchObject({
       ticket_id: "T1",
-      issueTypes: ["store_disconnected", "variant_limit"],
-      redactions_applied: ["api_key"],
+      message: "api key is FAKEKEY-abc, please reconnect",
     });
-    expect(serialized).not.toContain("FAKEKEY");
-    expect(serialized).not.toContain("private@example.test");
-    expect(serialized).not.toContain("customer_email");
-  });
-
-  it("reports CSV validation errors with the source row number", async () => {
-    await expect(
-      parseUploadedFile("bad.csv", "ticket_id,created_at\nT1,now"),
-    ).rejects.toThrow("CSV row 2 is invalid:");
+    expect(() => parseCsvTickets("ticket_id,created_at\nT1,now")).toThrow(
+      "CSV row 2 is invalid:",
+    );
   });
 
   it("loads validated triage JSON and rejects malformed or invalid JSON clearly", async () => {
@@ -59,17 +52,91 @@ describe("browser import data", () => {
       },
       tickets: [],
     };
+    expect(parseTriageJson(JSON.stringify(result))).toEqual(result);
+    expect(() => parseTriageJson("{ invalid")).toThrow("Invalid JSON file.");
+    expect(() => parseTriageJson("{}")).toThrow("Invalid triage JSON:");
+  });
+
+  it("exports direct CSV and triage JSON parsers", () => {
+    expect(
+      parseTriageJson(
+        JSON.stringify({
+          tickets: [],
+          meta: {
+            generated_at: "2027-01-12T00:00:00.000Z",
+            model: "stub",
+            prompt_version: "v2-hybrid-checklist",
+            total_tickets: 0,
+            total_input_tokens: 0,
+            total_output_tokens: 0,
+            total_cost_usd: 0,
+            bug_summary: {
+              count: 0,
+              earliestCreatedAt: null,
+              errorCounts: {},
+              sampleTicketIds: [],
+            },
+          },
+        }),
+      ).tickets,
+    ).toEqual([]);
+    expect(parseCsvRows(`${csvHeader}\n${validRow}`)).toHaveLength(1);
+    expect(parseCsvTickets(`${csvHeader}\n${validRow}`)[0]?.ticket_id).toBe(
+      "T1",
+    );
+  });
+
+  it("reads local provider config and streams local triage progress", async () => {
+    const config = await fetchLocalProviderConfig(
+      async () =>
+        new Response(
+          JSON.stringify({
+            provider: "stub",
+            model: "stub",
+            concurrency: 10,
+            delayMs: 0,
+            ready: true,
+          }),
+        ),
+    );
+    expect(config).toMatchObject({ provider: "stub", ready: true });
+    const output = {
+      meta: {
+        generated_at: "2027-01-12T00:00:00.000Z",
+        model: "stub",
+        prompt_version: "v2-hybrid-checklist",
+        total_tickets: 0,
+        total_input_tokens: 0,
+        total_output_tokens: 0,
+        total_cost_usd: 0,
+        bug_summary: {
+          count: 0,
+          earliestCreatedAt: null,
+          errorCounts: {},
+          sampleTicketIds: [],
+        },
+      },
+      tickets: [],
+    };
+    const encoded = new TextEncoder().encode(
+      `${JSON.stringify({ type: "progress", completed: 1, total: 1, ticketId: "T1" })}\n${JSON.stringify({ type: "done", output })}\n`,
+    );
+    const progress: unknown[] = [];
+    const result = await runLocalLlmTriage(
+      [],
+      (value) => progress.push(value),
+      async () => new Response(encoded),
+    );
+    expect(result).toEqual(output);
+    expect(progress).toEqual([
+      { phase: "processing", completed: 1, total: 1, currentTicketId: "T1" },
+    ]);
     await expect(
-      parseUploadedFile("triage.json", JSON.stringify(result)),
-    ).resolves.toEqual({
-      data: result,
-      source: "json",
-    });
-    await expect(parseUploadedFile("broken.json", "{ invalid")).rejects.toThrow(
-      "Invalid JSON file.",
-    );
-    await expect(parseUploadedFile("invalid.json", "{}")).rejects.toThrow(
-      "Invalid triage JSON:",
-    );
+      runLocalLlmTriage(
+        [],
+        undefined,
+        async () => new Response("Bad gateway", { status: 502 }),
+      ),
+    ).rejects.toThrow("Local triage request failed (HTTP 502).");
   });
 });

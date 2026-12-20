@@ -9,7 +9,7 @@ import { dirname, resolve } from "node:path";
 import { parse } from "csv-parse/sync";
 import { TriageError } from "../core/errors.js";
 import { type TicketRow, TicketRowSchema } from "../core/schemas.js";
-import { createClient } from "../llm/createClient.js";
+import { createClient, describeProviderConfig } from "../llm/createClient.js";
 import { runTriagePipeline } from "./pipeline.js";
 
 async function loadTickets(
@@ -67,37 +67,20 @@ function parseArgs(args: string[]) {
   }
   return { input, out, onlyLabels };
 }
-function integerSetting(
-  value: string | undefined,
-  fallback: number,
-  allowZero: boolean,
-) {
-  if (value === undefined || value.trim() === "") return fallback;
-  const parsed = Number(value);
-  return Number.isInteger(parsed) && (allowZero ? parsed >= 0 : parsed > 0)
-    ? parsed
-    : fallback;
-}
-
 async function main() {
   const root = process.cwd();
   const args = parseArgs(process.argv.slice(2));
-  const provider = process.env.LLM_PROVIDER?.trim() || "stub";
+  const config = describeProviderConfig(process.env);
+  if (!config.ready)
+    throw new TriageError(
+      "LLM_ERROR",
+      config.error ?? "Provider configuration is invalid.",
+    );
   const inputPath = resolve(root, args.input ?? "data/tickets.csv");
   const tickets = await loadTickets(root, inputPath, args.onlyLabels);
   const guideMarkdown = await readFile(
     `${root}/data/product-issues-guide.md`,
     "utf8",
-  );
-  const concurrency = integerSetting(
-    process.env.LLM_CONCURRENCY,
-    provider === "gemini" ? 1 : provider === "anthropic" ? 5 : 10,
-    false,
-  );
-  const delayMs = integerSetting(
-    process.env.LLM_DELAY_MS,
-    provider === "gemini" ? 4500 : 0,
-    true,
   );
   const outPath = resolve(root, args.out ?? "output/triage_results.json");
   const progressPath = `${outPath}.progress.jsonl`;
@@ -106,10 +89,10 @@ async function main() {
   const output = await runTriagePipeline({
     tickets,
     guideMarkdown,
-    llmClient: createClient(provider),
+    llmClient: createClient(config.provider, { env: process.env }),
     clock: () => new Date(),
-    concurrency,
-    delayMs,
+    concurrency: config.concurrency,
+    delayMs: config.delayMs,
     onTicketDone: async (done, total, ticketId, record) => {
       progressWrites = progressWrites.then(() =>
         appendFile(progressPath, `${JSON.stringify(record)}\n`),

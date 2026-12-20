@@ -24,6 +24,15 @@ pnpm triage -- --out /tmp/stub.json && pnpm eval -- --in /tmp/stub.json --out /t
 
 The first command opens the committed, redacted 200-ticket `gemini-3.5-flash-lite` result without an API key. Raw `data/tickets.csv` is intentionally excluded from Git to avoid committing customer input; keep your local copy in `data/` or provide another path with `--in`. Triage defaults to the offline stub. The stub command writes to `/tmp` so it cannot replace the committed Gemini output. See [Running with Anthropic Claude or Google Gemini](#running-with-anthropic-claude-or-google-gemini) below for provider setup and other run options.
 
+## Launching the UI locally (testing your own dataset)
+
+**Hosted Vercel demo:** The [hosted demo](https://ticket-triage-pi.vercel.app/) opens the committed, redacted 200-ticket Gemini run immediately with no setup. Dataset import and local LLM processing are available only in the local development UI; these controls and endpoints are excluded from the Vercel production build.
+
+**Run the UI locally:** Clone the repo, run `pnpm install && pnpm dev`, and open `http://localhost:5173`.
+
+- Click **Import CSV / JSON** in the header. JSON triage results load directly. CSV files are validated and staged first; choose **Process with Local LLM** to send the rows to the local Vite development server. It reads `.env` on your machine and uses the configured Anthropic or Gemini provider. API keys stay server-side and are never sent to the browser. Configure `.env` as described below, then use **Refresh configuration** if you changed it while the UI was open.
+- The local server scrubs secrets before any provider call and streams ticket progress back to the UI. Download the completed run as JSON when processing finishes. The import control and `/api/local-triage` development middleware do not ship in the Vercel build. The UI uses the configured Anthropic, Gemini, or offline stub provider.
+
 ## Running with Anthropic Claude or Google Gemini
 
 ### Offline stub (default)
@@ -57,17 +66,6 @@ Set `LLM_PROVIDER=gemini`, `GEMINI_API_KEY=<your-key>`, `GEMINI_MODEL=gemini-3.5
 pnpm triage -- --out /tmp/gemini-run.json && pnpm eval -- --in /tmp/gemini-run.json --out /tmp/gemini-run.md
 ```
 
-### Test with your own CSV or JSON
-
-- **In the UI:** Click **Load CSV / JSON** in the header. A `.csv` is redacted and triaged locally in the browser with deterministic account rules and offline stub drafts. You can also load a `triage_results.json` produced by a live Claude or Gemini CLI run.
-- **In the CLI:** Place `tickets.csv` at `data/tickets.csv`, or pass a path explicitly:
-
-  ```sh
-  pnpm triage -- --in ./my-tickets.csv --out /tmp/out.json
-  ```
-
-  `data/tickets.csv` stays local and is ignored by Git to avoid committing raw customer input.
-
 ## Evaluation and measured run
 
 The saved Gemini run processed 200 synthetic exercise tickets with 265,045 input tokens and 31,938 output tokens. Spend recorded by the free tier was $0.0000. On `data/lead_labels.csv`, all 20 labels matched on issue type, action owner, and combined result. The comparison table includes token and cost telemetry.
@@ -82,7 +80,7 @@ The committed 200-ticket output used Gemini’s free tier because no Anthropic A
 
 AI tools assisted with architecture and PRD review, TypeScript/React implementation in VS Code, and the `gemini-3.5-flash-lite` run over the synthetic 200-ticket dataset. Provider output does not own issue classification or routing; deterministic code does.
 
-Verification performed: strict TypeScript typecheck; Biome lint; ten Vitest suites, including dataset-backed secret redaction and all seven narrative password-change guards; 20/20 lead-label evaluation; serialized-output checks for secret/email leakage; manual review of all 200 drafts; and a production Vite build. The Google AI Studio free tier was used only because the exercise data is synthetic. Production use should follow the paid-provider privacy, retention, and RBAC plan in Part 1.
+Verification performed: strict TypeScript typecheck; Biome lint; twelve Vitest suites, including self-contained redactor, signal, pipeline, and import tests plus optional local dataset checks; 20/20 lead-label evaluation; serialized-output checks for secret/email leakage; manual review of all 200 drafts; and a production Vite build. The Google AI Studio free tier was used only because the exercise data is synthetic. Production use should follow the paid-provider privacy, retention, and RBAC plan in Part 1.
 
 **What works:** Deterministic multi-issue triage, pre-LLM redaction, 20/20 labeled classification/owner agreement, and a clickable role-scoped mockup over 200 tickets.
 

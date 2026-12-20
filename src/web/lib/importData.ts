@@ -1,7 +1,12 @@
-import { runTriagePipeline } from "@/cli/pipeline.js";
 import { TicketRowSchema, TriageOutputSchema } from "@/core/schemas.js";
 import type { TicketRow, TriageOutput } from "@/core/schemas.js";
-import { StubLlmClient } from "@/llm/stubClient.js";
+
+export type ImportProgress = {
+  phase: "reading" | "parsing" | "processing";
+  completed: number;
+  total: number;
+  currentTicketId?: string;
+};
 
 export function parseCsvRows(text: string): Record<string, string>[] {
   const source = text.replace(/^\uFEFF/, "");
@@ -38,7 +43,7 @@ export function parseCsvRows(text: string): Record<string, string>[] {
   );
 }
 
-function parseJson(content: string): TriageOutput {
+export function parseTriageJson(content: string): TriageOutput {
   let value: unknown;
   try {
     value = JSON.parse(content);
@@ -51,7 +56,7 @@ function parseJson(content: string): TriageOutput {
   return parsed.data;
 }
 
-function parseTickets(content: string): TicketRow[] {
+export function parseCsvTickets(content: string): TicketRow[] {
   const rows = parseCsvRows(content);
   if (rows.length === 0) throw new Error("CSV contains no ticket rows.");
   return rows.map((row, index) => {
@@ -64,20 +69,106 @@ function parseTickets(content: string): TicketRow[] {
   });
 }
 
-export async function parseUploadedFile(
-  fileName: string,
-  content: string,
-): Promise<{ data: TriageOutput; source: "csv" | "json" }> {
+export type LocalProviderConfig = {
+  provider: string;
+  model: string;
+  concurrency: number;
+  delayMs: number;
+  ready: boolean;
+  error?: string;
+};
+
+export async function fetchLocalProviderConfig(
+  fetchFn: typeof fetch = fetch,
+): Promise<LocalProviderConfig> {
+  const response = await fetchFn("/api/local-triage/config");
+  if (!response.ok)
+    throw new Error("Unable to read local provider configuration.");
+  return (await response.json()) as LocalProviderConfig;
+}
+
+type LocalEvent =
+  | { type: "progress"; completed: number; total: number; ticketId: string }
+  | { type: "done"; output: unknown }
+  | { type: "error"; message: string };
+
+function parseLocalEvent(line: string): LocalEvent {
+  let value: unknown;
+  try {
+    value = JSON.parse(line);
+  } catch {
+    throw new Error("Invalid response from local triage server.");
+  }
+  if (!value || typeof value !== "object" || !("type" in value))
+    throw new Error("Invalid response from local triage server.");
+  const event = value as Record<string, unknown>;
   if (
-    fileName.toLowerCase().endsWith(".json") ||
-    content.trimStart().startsWith("{")
+    event.type === "progress" &&
+    typeof event.completed === "number" &&
+    typeof event.total === "number" &&
+    typeof event.ticketId === "string"
   )
-    return { data: parseJson(content), source: "json" };
-  const data = await runTriagePipeline({
-    tickets: parseTickets(content),
-    guideMarkdown: "",
-    llmClient: new StubLlmClient(),
-    clock: () => new Date(),
+    return {
+      type: "progress",
+      completed: event.completed,
+      total: event.total,
+      ticketId: event.ticketId,
+    };
+  if (event.type === "done") return { type: "done", output: event.output };
+  if (event.type === "error" && typeof event.message === "string")
+    return { type: "error", message: event.message };
+  throw new Error("Invalid response from local triage server.");
+}
+
+async function* readNdjson(body: ReadableStream<Uint8Array>) {
+  const reader = body.getReader();
+  const decoder = new TextDecoder();
+  let pending = "";
+  while (true) {
+    const { done, value } = await reader.read();
+    if (value) pending += decoder.decode(value, { stream: !done });
+    if (done) pending += decoder.decode();
+    const lines = pending.split("\n");
+    pending = lines.pop() ?? "";
+    for (const line of lines) if (line.trim()) yield parseLocalEvent(line);
+    if (done) break;
+  }
+  if (pending.trim()) yield parseLocalEvent(pending);
+}
+
+export async function runLocalLlmTriage(
+  tickets: TicketRow[],
+  onProgress?: (progress: ImportProgress) => void,
+  fetchFn: typeof fetch = fetch,
+): Promise<TriageOutput> {
+  const response = await fetchFn("/api/local-triage/run", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ tickets }),
   });
-  return { data, source: "csv" };
+  if (!response.ok) {
+    let message = `Local triage request failed (HTTP ${response.status}).`;
+    try {
+      const body = (await response.json()) as { error?: string };
+      if (body.error) message = body.error;
+    } catch {
+      message = `Local triage request failed (HTTP ${response.status}).`;
+    }
+    throw new Error(message);
+  }
+  if (!response.body) throw new Error("Local triage response has no stream.");
+  let result: TriageOutput | undefined;
+  for await (const event of readNdjson(response.body)) {
+    if (event.type === "progress")
+      onProgress?.({
+        phase: "processing",
+        completed: event.completed,
+        total: event.total,
+        currentTicketId: event.ticketId,
+      });
+    else if (event.type === "error") throw new Error(event.message);
+    else result = TriageOutputSchema.parse(event.output);
+  }
+  if (!result) throw new Error("Local triage stream ended before completion.");
+  return result;
 }

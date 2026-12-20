@@ -9,7 +9,7 @@ import {
 } from "@/web/components/ui/select";
 import type { DashboardRole } from "@/web/filters";
 import { useTheme } from "@/web/lib/theme";
-import { Moon, Shield, Sun, Upload } from "lucide-react";
+import { Loader2, Moon, Shield, Sun, Upload } from "lucide-react";
 import { useRef } from "react";
 
 export function HeaderBar({
@@ -18,6 +18,7 @@ export function HeaderBar({
   total,
   model,
   sourceLabel,
+  isImporting,
   onFileUpload,
   onResetData,
   onRoleChange,
@@ -27,11 +28,13 @@ export function HeaderBar({
   total: number;
   model: string;
   sourceLabel?: string;
-  onFileUpload: (file: File) => void;
+  isImporting?: boolean;
+  onFileUpload?: (file: File) => void;
   onResetData?: () => void;
   onRoleChange: (role: DashboardRole) => void;
 }) {
   const { theme, toggleTheme } = useTheme();
+  const isLocalDev = import.meta.env.DEV;
   const fileInput = useRef<HTMLInputElement>(null);
   return (
     <header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
@@ -49,6 +52,7 @@ export function HeaderBar({
           <span aria-hidden="true">·</span> {model}
           {sourceLabel && (
             <>
+              {" "}
               <span aria-hidden="true">·</span> {sourceLabel}
             </>
           )}
@@ -85,27 +89,42 @@ export function HeaderBar({
             </SelectContent>
           </Select>
         </div>
-        <input
-          ref={fileInput}
-          type="file"
-          accept=".csv,.json,text/csv,application/json"
-          className="hidden"
-          aria-label="Load CSV or JSON file"
-          onChange={(event) => {
-            const file = event.target.files?.[0];
-            if (file) onFileUpload(file);
-            event.target.value = "";
-          }}
-        />
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={() => fileInput.current?.click()}
-        >
-          <Upload className="size-4" /> Load CSV / JSON
-        </Button>
-        {onResetData && (
-          <Button variant="ghost" size="sm" onClick={onResetData}>
+        {isLocalDev && onFileUpload && (
+          <>
+            <input
+              ref={fileInput}
+              type="file"
+              accept=".csv,.json,text/csv,application/json"
+              className="hidden"
+              aria-label="Import CSV or JSON file"
+              onChange={(event) => {
+                const file = event.target.files?.[0];
+                if (file) onFileUpload(file);
+                event.target.value = "";
+              }}
+            />
+            <Button
+              variant="outline"
+              size="sm"
+              disabled={isImporting}
+              onClick={() => fileInput.current?.click()}
+            >
+              {isImporting ? (
+                <Loader2 className="size-4 animate-spin" />
+              ) : (
+                <Upload className="size-4" />
+              )}
+              {isImporting ? "Processing…" : "Import CSV / JSON"}
+            </Button>
+          </>
+        )}
+        {isLocalDev && onResetData && (
+          <Button
+            variant="ghost"
+            size="sm"
+            disabled={isImporting}
+            onClick={onResetData}
+          >
             Reset demo
           </Button>
         )}
