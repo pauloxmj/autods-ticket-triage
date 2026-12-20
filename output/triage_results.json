@@ -1,11 +1,11 @@
 {
   "meta": {
-    "generated_at": "2026-12-20T03:07:02.059Z",
-    "model": "stub",
+    "generated_at": "2026-12-20T03:39:55.180Z",
+    "model": "gemini-3.5-flash-lite",
     "prompt_version": "v1-gemini-ready",
     "total_tickets": 200,
-    "total_input_tokens": 0,
-    "total_output_tokens": 0,
+    "total_input_tokens": 265045,
+    "total_output_tokens": 31938,
     "total_cost_usd": 0,
     "bug_summary": {
       "count": 31,
@@ -47,8 +47,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello!\n\nI checked your account and see the error \"Product unavailable at source\" for your silicone baking set, while your other products are working fine. This means the supplier has removed the listing or it is out of stock with no return date.\n\nAutoDS cannot bring the listing back. Please either replace the supplier by going to Product > Change supplier, or hide the product. Stock stays at 0 so nobody can order something that cannot be fulfilled.\n\nPlease let us know if you need any further assistance!",
+      "internalNote": "Product shows 0 stock and 'Product unavailable at source' error due to supplier removal; advised customer to change supplier or hide the product."
     },
     {
       "ticket_id": "T022",
@@ -76,8 +76,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello! We checked your account data and see the error \"Product unavailable at source\" for this item. This happens because the supplier has removed the listing or it is out of stock with no return date. AutoDS cannot bring the listing back. Please either replace the supplier by going to Product > Change supplier, or hide the product.",
+      "internalNote": "Customer asked about an out-of-stock dog harness. Account data shows the error \"Product unavailable at source\" due to supplier_removed."
     },
     {
       "ticket_id": "T023",
@@ -105,8 +105,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "I have routed this to our Billing team for review.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, thank you for reaching out. Because your request involves charges and a refund, I am routing this ticket directly to our Billing team, who will assist you shortly.",
+      "internalNote": "Customer is requesting a refund after cancelling their trial. Routed to Billing."
     },
     {
       "ticket_id": "T025",
@@ -134,8 +134,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, thank you for reaching out. We see the error \"Product unavailable at source\" for your car phone holder because Walmart has removed the supplier listing. AutoDS cannot bring the listing back. Please replace the supplier by going to Product > Change supplier, or hide the product. Stock stays at 0 to prevent unfulfillable orders.",
+      "internalNote": "Customer asked if AutoDS can contact Walmart to relist a car phone holder. Account data shows error 'Product unavailable at source' from Walmart, indicating the supplier removed the product. Advised customer to change the supplier or hide the product, per guide."
     },
     {
       "ticket_id": "T026",
@@ -163,8 +163,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "I have routed this to our Billing team for review.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, thank you for reaching out. Questions regarding charges and billing are handled by our Billing team. I am routing this ticket directly to them, and a billing specialist will follow up with you shortly.",
+      "internalNote": "Customer is asking about a price increase on their plan. Routed to Billing."
     },
     {
       "ticket_id": "T027",
@@ -192,8 +192,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello,\n\nWe see the error \"Product unavailable at source\" for your resistance bands because the supplier removed the listing or it is out of stock with no return date.\n\nAutoDS cannot bring the listing back. Please replace the supplier by going to Product > Change supplier, or hide the product. Stock stays at 0 so nobody can order something that cannot be fulfilled.",
+      "internalNote": "Supplier removed product error shown for resistance bands; instructed customer to replace supplier or hide product per guide."
     },
     {
       "ticket_id": "T028",
@@ -223,8 +223,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, thank you for reaching out. We have checked your account and found two separate issues:\n\n1. For the products that stopped updating, your account currently has 1,026 products in monitoring, which exceeds your plan limit of 1,000. You can either remove some products from monitoring to get back under the limit, or upgrade your plan from Settings > Plan.\n\n2. For the item showing \"Product unavailable at source\", this happens because the supplier has removed the listing or it is permanently out of stock. AutoDS cannot bring the listing back, so you will need to replace the supplier via Product > Change supplier or hide the product.",
+      "internalNote": "Customer reported two issues: monitoring paused due to plan limit (1026/1000 products) and supplier removing a product (error: Product unavailable at source). Addressed both per guidelines."
     },
     {
       "ticket_id": "T029",
@@ -252,8 +252,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello,\n\nWe checked your account data, and the import failed because the product has 300 variants, which exceeds the maximum limit of 100 variants per product.\n\nTo successfully import this makeup brush set, please split the product into multiple listings or remove the variants you do not need before importing.\n\nBest regards,\nSupport Team",
+      "internalNote": "Import failed due to variant limit (300 variants, max 100)."
     },
     {
       "ticket_id": "T030",
@@ -283,8 +283,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello! I checked your account and found two separate issues. First, your monitoring limit has been reached because you currently have 268 products in monitoring while your plan limit is 200, which has paused updates for your newest products. To fix this, you can either remove products to get under the limit or upgrade your plan in Settings > Plan. Second, the item showing 'Product unavailable at source' means the supplier removed or ran out of stock for that specific product. AutoDS cannot bring it back, so you will need to replace the supplier via Product > Change supplier or hide the product.",
+      "internalNote": "Customer reported two issues: monitoring paused due to plan limit (268/200 products) and supplier removed product error ('Product unavailable at source'). Addressed both according to guidelines."
     },
     {
       "ticket_id": "T031",
@@ -312,8 +312,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello! Based on your account data, your eBay store connection has been lost because store permissions were changed. To fix this, please go to Settings > Stores > Reconnect and reconnect your store. Don't worry, nothing is lost, and syncing will automatically restart within an hour.",
+      "internalNote": "Store is disconnected due to modified permissions on eBay. Guided customer to reconnect via Settings > Stores > Reconnect."
     },
     {
       "ticket_id": "T032",
@@ -341,8 +341,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello,\n\nWe checked your account data and see the error \"Product unavailable at source\" for this item. This happens because the supplier removed the listing or it is out of stock with no return date. AutoDS cannot bring the listing back. \n\nYou can either replace the supplier by going to Product > Change supplier, or hide the product in your store. Stock stays at 0 so nobody can order something that cannot be fulfilled.\n\nLet us know if you need help with anything else.",
+      "internalNote": "Product shows error 'Product unavailable at source' due to supplier removal (Walmart). Advised customer to replace the supplier or hide the product."
     },
     {
       "ticket_id": "T033",
@@ -370,8 +370,8 @@
       "reconnectAttemptsExhausted": true,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, I understand you have already attempted to reconnect your store twice and it remains disconnected. Since initial reconnection steps have failed, I am escalating your ticket to a human support agent who will investigate this connection issue further. We will follow up with you as soon as possible.",
+      "internalNote": "Customer reported store_status is disconnected and reconnect attempts were exhausted (tried twice). Escalating to human agent."
     },
     {
       "ticket_id": "T034",
@@ -399,8 +399,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello! Since you recently changed your Shopify password, the connection to AutoDS needs to be refreshed. Please go to Settings > Stores > Reconnect to reconnect your store. None of your data or settings are lost, and syncing will restart within an hour.",
+      "internalNote": "Store disconnected due to Shopify password change. Advised customer to reconnect via Settings > Stores > Reconnect."
     },
     {
       "ticket_id": "T035",
@@ -428,8 +428,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, thank you for reaching out. We checked your account data and can see that your WooCommerce store is currently disconnected, which is why all product updates have stopped at the same time. To fix this, please reconnect your store by going to Settings > Stores > Reconnect. Nothing is lost, and syncing will restart within an hour.",
+      "internalNote": "Store status is disconnected; guided customer to reconnect from Settings > Stores."
     },
     {
       "ticket_id": "T038",
@@ -457,8 +457,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, \n\nI checked your account and noticed that you are currently monitoring 700 products, which exceeds your plan limit of 500. When this happens, monitoring is paused for your newest products while older ones continue to work normally.\n\nTo restore monitoring for your newest products, you can either remove excess products from monitoring to get back under your limit, or upgrade your plan by going to Settings > Plan.\n\nLet me know if you need any further assistance!",
+      "internalNote": "Customer reported newest products not updating; account data shows products_in_monitoring (700) exceeds plan_product_limit (500), causing monitoring to pause for newer items."
     },
     {
       "ticket_id": "T039",
@@ -486,8 +486,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello! Based on your account data, your monitoring limit has been reached (you currently have 659 products in monitoring, while your plan limit is 500), which has caused monitoring to be paused for your newest products. To resolve this, you can either remove products from monitoring to fall under your limit, or upgrade your plan directly from Settings > Plan in the app.",
+      "internalNote": "Customer reported incorrect stock and overselling; account data shows monitoring paused due to exceeding the plan product limit (659/500)."
     },
     {
       "ticket_id": "T040",
@@ -515,8 +515,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, thank you for reaching out. We checked your account and see that your store connection to AutoDS is currently disconnected, which is why your orders and updates have stopped. Please go to Settings > Stores > Reconnect to reconnect your store. Rest assured, nothing is lost, and syncing will restart within an hour of reconnecting.",
+      "internalNote": "Customer reported missing orders; account data shows store_status is disconnected. Advised customer to reconnect via Settings > Stores."
     },
     {
       "ticket_id": "T042",
@@ -544,8 +544,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello,\n\nWe see that the makeup brush set shows the error \"Product unavailable at source\". This happens because the supplier has removed the listing or it is out of stock with no return date.\n\nAutoDS cannot bring the listing back. Please replace the supplier by going to Product > Change supplier, or hide the product from your store. Stock will remain at 0 to prevent orders for items that cannot be fulfilled.",
+      "internalNote": "Product unavailable at source due to supplier removal; advised customer to change supplier or hide the product without promising restock."
     },
     {
       "ticket_id": "T043",
@@ -573,8 +573,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello,\n\nWe see the error \"Product unavailable at source\" for your makeup brush set. This happens because the supplier has removed the listing or it is out of stock with no return date. AutoDS cannot bring the listing back automatically. \n\nPlease replace the supplier by going to Product > Change supplier, or hide the product. Stock stays at 0 so nobody can order something that cannot be fulfilled.",
+      "internalNote": "The product error shown is 'Product unavailable at source' due to the supplier removing the item. Informed the customer to change the supplier or hide the product, avoiding any promise of a restock date."
     },
     {
       "ticket_id": "T044",
@@ -602,8 +602,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, regarding the import error you experienced, our account data shows that the product has 300 variants, which exceeds the maximum limit of 100 variants per product. To resolve this, please split the product into multiple listings or remove the unnecessary variants before importing.",
+      "internalNote": "Customer reported an import error on a single product. Account data shows product_variants is 300, triggering the variant limit error ('Import failed: too many variants (max 100)'). Advised customer to split the product or remove variants."
     },
     {
       "ticket_id": "T045",
@@ -631,8 +631,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, \n\nI checked your account data and found that monitoring is currently paused for 611 products because you are monitoring 2,611 products, which exceeds your plan limit of 2,000. \n\nTo resolve this, you can either remove products from monitoring to get back under your limit, or upgrade your plan by going to Settings > Plan.",
+      "internalNote": "Customer reported price monitor broken for new products, believing they are under the plan limit. Account data shows store is connected, but 2611 products are in monitoring against a plan limit of 2000, with error 'Monitoring paused for 611 products (plan limit)'."
     },
     {
       "ticket_id": "T047",
@@ -660,8 +660,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello,\n\nWe see that your product import is failing because the item has too many variants (160 variants, while the maximum allowed is 100).\n\nTo resolve this, please split the product into 2 separate listings or remove the variants you do not need before importing again.\n\nBest regards,\nSupport Team",
+      "internalNote": "Product import failed due to variant limit (160 variants > max 100). Advised customer to split the product or remove unneeded variants."
     },
     {
       "ticket_id": "T049",
@@ -689,8 +689,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, thank you for reaching out. We checked your account data and found that monitoring is currently paused for 266 products because you have exceeded your plan limit (1,266 products in monitoring against a limit of 1,000). The newest products above the limit are the ones that have stopped updating. To fix this, you can either remove some products from monitoring to get back under your limit, or upgrade your plan by going to Settings > Plan in your app. Please let us know if you need any further assistance.",
+      "internalNote": "Customer reported incorrect stock and overselling due to plan limit. Account data shows monitoring paused for 266 products exceeding the plan limit of 1,000."
     },
     {
       "ticket_id": "T050",
@@ -718,8 +718,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello,\n\nWe looked into your import issue and found that the product has 240 variants, which exceeds the maximum limit of 100 variants per product.\n\nTo successfully import this item, please split the product into two separate listings or remove the variants you do not need before importing.\n\nBest regards,\nSupport Team",
+      "internalNote": "Import failed due to variant limit (240 variants vs max 100). Advised customer to split the product or remove unneeded variants."
     },
     {
       "ticket_id": "T051",
@@ -747,8 +747,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "es",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hola, gracias por contactarnos. Al revisar los datos de tu cuenta, vemos que el problema actual es que tienes 1160 productos en monitoreo, superando el límite de tu plan actual de 1000 productos, lo que ha pausado el monitoreo de los 160 productos excedentes (esto también puede afectar la sincronización de pedidos recientes). Para solucionarlo, puedes eliminar algunos productos de tu monitoreo o actualizar tu plan desde Configuración > Plan. ¿Te gustaría que te guiemos para actualizar tu plan?",
+      "internalNote": "Customer reported disconnected store, but account data shows monitoring paused for 160 products (plan limit: 1000, in monitoring: 1160) with error_shown set to plan limit. Addressed the actual plan limit issue per guide."
     },
     {
       "ticket_id": "T053",
@@ -776,8 +776,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello! We checked your account and see that monitoring is currently paused for 312 products because you have 2,312 products in monitoring, which exceeds your plan limit of 2,000. To resolve this, you can either remove some products from monitoring to get back under the limit, or upgrade your plan from Settings > Plan in the app.",
+      "internalNote": "Customer reported mixed price updates. Account data shows monitoring paused for 312 products due to plan limit (2,312 / 2,000)."
     },
     {
       "ticket_id": "T054",
@@ -805,8 +805,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello,\n\nWe checked your account data and found that your monitoring is paused for 59 products because you have 559 products in monitoring while your current plan limit is 500. This affects the newest products added, which stops their price and stock updates and can lead to overselling.\n\nTo resolve this, you can either remove products from monitoring to get back under your plan limit, or upgrade your plan by going to Settings > Plan.\n\nBest regards,\nSupport Team",
+      "internalNote": "Customer reported wrong stock and overselling due to plan limit. Account shows 559/500 products in monitoring with error 'Monitoring paused for 59 products (plan limit)'. Advised customer to remove products or upgrade plan in settings."
     },
     {
       "ticket_id": "T055",
@@ -834,8 +834,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello! We noticed that your store connection was lost because permissions or access were changed on Shopify. Please reconnect your store by going to Settings > Stores > Reconnect. Nothing is lost, and syncing will automatically restart within an hour.",
+      "internalNote": "Store status is disconnected due to modified Shopify permissions. Advised the customer to reconnect via Settings > Stores > Reconnect."
     },
     {
       "ticket_id": "T056",
@@ -863,8 +863,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, thank you for reaching out. We checked your account data and see that your store connection has been lost. To fix this, please go to Settings > Stores > Reconnect to reconnect your store. Rest assured that nothing is lost, and syncing will automatically restart within an hour of reconnecting.",
+      "internalNote": "Store status is disconnected with error 'Store connection lost'. Advised customer to reconnect via Settings > Stores > Reconnect."
     },
     {
       "ticket_id": "T057",
@@ -892,8 +892,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello,\n\nWe see that your import is failing because the product has 240 variants, while the maximum allowed limit per product is 100.\n\nTo successfully import this item, please split the product into two separate listings or remove the variants you do not need before importing again.\n\nPlease let us know if you need any further assistance.",
+      "internalNote": "Import failed due to variant limit (240 variants > 100 max). Advised customer to split the product or remove unneeded variants."
     },
     {
       "ticket_id": "T058",
@@ -921,8 +921,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello! We checked your account data and found that your eBay store connection has been lost, which is why your products stopped updating. Please reconnect your store from Settings > Stores > Reconnect. Nothing is lost, and syncing will restart within an hour.",
+      "internalNote": "Store is disconnected (store_status: disconnected). Customer asked if AutoDS is down. Advised to reconnect via Settings > Stores > Reconnect."
     },
     {
       "ticket_id": "T059",
@@ -950,8 +950,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello! I checked your account data and noticed that you currently have 2,036 products in monitoring, which exceeds your plan limit of 2,000. Because of this, monitoring has been paused for 36 products (your newest products above the limit). To get all your products monitored, you can either remove some products to get under the limit or upgrade your plan from Settings > Plan.",
+      "internalNote": "Customer reported price monitor not working for new products and claimed to be under the plan limit, but account data shows 2036 products monitored against a 2000 limit with the specific plan limit error shown."
     },
     {
       "ticket_id": "T060",
@@ -979,8 +979,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "I have routed this to our Billing team for review.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, thank you for reaching out. I have received your request regarding the charge after cancelling your trial and am routing your ticket directly to our Billing team to assist you with this. They will review your account and follow up with you as soon as possible.",
+      "internalNote": "Customer is requesting a refund after cancelling their trial. Routed to Billing."
     },
     {
       "ticket_id": "T061",
@@ -1008,8 +1008,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, thank you for reaching out. We see that the import failed because the product has 240 variants, while the maximum allowed per product is 100. To resolve this, please split the product into 2 separate listings or remove the variants you do not need before importing again.",
+      "internalNote": "Customer reported import failure for a garden hose nozzle. Account data shows 240 product variants, triggering the variant limit error (max 100)."
     },
     {
       "ticket_id": "T062",
@@ -1035,10 +1035,10 @@
       ],
       "isBilling": false,
       "reconnectAttemptsExhausted": false,
-      "isVague": false,
+      "isVague": true,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, \n\nWe noticed in your account data that your Wix store is currently disconnected (showing the error \"Store connection lost\"). This causes syncing to stop, meaning prices, stock, and new orders will pause.\n\nTo fix this, please go to Settings > Stores > Reconnect and reconnect your store. None of your data is lost, and syncing will automatically restart within an hour.\n\nCould you please let me know if you are able to successfully reconnect after following these steps?",
+      "internalNote": "Customer reported sync issues. Account data shows Wix store is disconnected with 'Store connection lost' error. Marked as vague because the initial message was non-specific, but account data provides the exact cause."
     },
     {
       "ticket_id": "T063",
@@ -1068,8 +1068,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, AutoDS cannot bring the listing back or contact Amazon to relist the product. You can replace the supplier by going to Product > Change supplier, or hide the product.",
+      "internalNote": "The product shows the error 'Product unavailable at source' because the supplier removed the listing. Instructed the customer to replace the supplier or hide the product, and ignored the redacted phone number."
     },
     {
       "ticket_id": "T064",
@@ -1097,8 +1097,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello! We checked your account data and noticed that you currently have 2,035 products in monitoring, which exceeds your plan limit of 2,000. Because of this, monitoring has been paused for your newest products, while your older products continue to work fine. To get your new products updating again, you can either remove some products from monitoring to fall back under your limit, or upgrade your plan directly in the app under Settings > Plan.",
+      "internalNote": "Customer reported newest products not syncing prices. Account data shows 2035 products in monitoring against a 2000 plan limit (plan_limit issue). Instructed customer to remove products or upgrade their plan."
     },
     {
       "ticket_id": "T066",
@@ -1126,8 +1126,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, \n\nWe checked the details for your import and saw the error: \"Import failed: too many variants (max 100)\". Your product currently has 101 variants, which exceeds the maximum limit of 100 variants per product.\n\nTo successfully import the item, please split the product into two separate listings or remove the variants you do not need before importing.\n\nBest regards,\nSupport Team",
+      "internalNote": "Import failed due to variant limit (101 variants). Advised customer to split the product or remove unneeded variants."
     },
     {
       "ticket_id": "T068",
@@ -1155,8 +1155,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello,\n\nWe checked your account data and found that your store connection has been lost (\"Store connection lost\"). This causes syncing to stop, meaning prices, stock updates, and new orders are paused.\n\nTo fix this, please go to Settings > Stores > Reconnect and reconnect your store. Rest assured that nothing is lost, and syncing will automatically restart within an hour of reconnecting.\n\nPlease let us know if you need any further assistance!",
+      "internalNote": "Store is disconnected with error 'Store connection lost'. Advised customer to reconnect via Settings > Stores."
     },
     {
       "ticket_id": "T069",
@@ -1184,8 +1184,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello! The error shows that the supplier has removed the product or it is out of stock at the source. AutoDS cannot bring the listing back. Please replace the supplier by going to Product > Change supplier, or hide the product.",
+      "internalNote": "Product unavailable at source due to supplier removal. Advised customer to change supplier or hide the product."
     },
     {
       "ticket_id": "T071",
@@ -1213,8 +1213,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "I have routed this to our Billing team for review.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello! I am routing your request to our Billing team, who will assist you with your charge and refund request as soon as possible.",
+      "internalNote": "Customer is requesting a refund after cancelling their trial. Routed to Billing."
     },
     {
       "ticket_id": "T072",
@@ -1242,8 +1242,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, I understand this is frustrating for a best-selling item. The error 'Product unavailable at source' indicates that the supplier has removed the listing or it is out of stock. AutoDS cannot bring the listing back; please replace the supplier by going to Product > Change supplier, or hide the product.",
+      "internalNote": "Customer reported out-of-stock garden hose nozzle. Account data confirms error 'Product unavailable at source' due to supplier removal."
     },
     {
       "ticket_id": "T073",
@@ -1271,8 +1271,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello! We see that your store connection was lost because you changed your eBay password. Please go to Settings > Stores > Reconnect to reconnect your store. None of your data is lost, and syncing will automatically restart within an hour.",
+      "internalNote": "Store status is disconnected with error 'Store connection lost' due to changed eBay password. Advised customer to reconnect via Settings > Stores."
     },
     {
       "ticket_id": "T075",
@@ -1300,8 +1300,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, \n\nI checked your account and noticed that your eBay store connection is currently disconnected. When the store is disconnected, syncing stops, which explains why your latest orders are missing. \n\nPlease go to Settings > Stores > Reconnect to reconnect your store. Rest assured that nothing is lost, and syncing will automatically restart within an hour of reconnecting. \n\nPlease let us know if you need any further assistance!",
+      "internalNote": "Store status is disconnected causing missing orders. Instructed customer to reconnect via Settings > Stores."
     },
     {
       "ticket_id": "T076",
@@ -1329,8 +1329,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello! The error \"Product unavailable at source\" indicates that the supplier has removed the listing or it is out of stock with no return date. AutoDS cannot bring the listing back. Please either replace the supplier by going to Product > Change supplier or hide the product. Stock will remain at 0 so nobody can order an unfulfillable item.",
+      "internalNote": "Customer reported an unavailable product. Account data shows error 'Product unavailable at source', matching supplier_removed guide."
     },
     {
       "ticket_id": "T077",
@@ -1358,8 +1358,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, \n\nI understand you are asking about your travel organizer. Based on your account data, the error shown is 'Product unavailable at source', which means the supplier removed the listing or it is out of stock with no return date. \n\nAutoDS cannot bring the listing back. You will need to replace the supplier by going to Product > Change supplier, or hide the product.",
+      "internalNote": "Supplier removed the product (error 'Product unavailable at source'). Customer asked if the item can be brought back. Advised changing the supplier or hiding the product per guidelines."
     },
     {
       "ticket_id": "T078",
@@ -1387,8 +1387,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello! I understand you are asking about your garden hose nozzle. Based on your account data, the error shown is 'Product unavailable at source', which means the supplier removed the listing or it is out of stock. AutoDS cannot bring the listing back. You will need to replace the supplier by going to Product > Change supplier, or hide the product.",
+      "internalNote": "Supplier removed product (garden hose nozzle). Account shows error 'Product unavailable at source'."
     },
     {
       "ticket_id": "T079",
@@ -1416,8 +1416,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello,\n\nI see that your store is currently disconnected from AutoDS. To fix this, please go to Settings > Stores > Reconnect and reconnect your store.\n\nPlease note that nothing is lost, and syncing will automatically restart within an hour of reconnecting.\n\nBest regards,\nSupport Team",
+      "internalNote": "Store status is disconnected on eBay. Advised customer to reconnect via Settings > Stores."
     },
     {
       "ticket_id": "T080",
@@ -1445,8 +1445,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello! To get your store reconnected, please go to Settings > Stores > Reconnect. Don't worry, none of your data is lost, and syncing will automatically restart within an hour.",
+      "internalNote": "Store is disconnected with error 'Store connection lost'. Advised customer to reconnect via Settings > Stores."
     },
     {
       "ticket_id": "T081",
@@ -1472,10 +1472,10 @@
       ],
       "isBilling": false,
       "reconnectAttemptsExhausted": false,
-      "isVague": false,
+      "isVague": true,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "We see that your store is currently disconnected from AutoDS, which is why your products stopped updating. Please reconnect your store from Settings > Stores > Reconnect. Nothing is lost, and syncing will restart within an hour. Could you please let us know if reconnecting resolves the issue?",
+      "internalNote": "Store is disconnected per account data. Customer asked if AutoDS is down. Advised to reconnect from Settings > Stores > Reconnect."
     },
     {
       "ticket_id": "T082",
@@ -1503,8 +1503,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, thank you for reaching out to AutoDS support. Based on your account data, we can see that your store's connection has been disconnected, which is why your prices, stock updates, and new orders have stopped syncing. To fix this, please go to Settings > Stores > Reconnect and reconnect your store. Rest assured that nothing is lost, and syncing will automatically restart within an hour. Please let us know if you need any further assistance!",
+      "internalNote": "Store status is disconnected based on account data matching the customer's symptoms of stopped syncing and orders. Instructed customer to reconnect via Settings > Stores > Reconnect."
     },
     {
       "ticket_id": "T083",
@@ -1532,8 +1532,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, \n\nThank you for reaching out. We checked your account and see the error \"Product unavailable at source\" for the silicone baking set. This happens when the supplier has removed the listing or it is out of stock with no return date. AutoDS cannot bring the listing back; please replace the supplier by going to Product > Change supplier, or hide the product. \n\nBest regards, Support Team",
+      "internalNote": "The product is unavailable due to the supplier removing the listing (error shown: Product unavailable at source). Advised customer to change the supplier or hide the product."
     },
     {
       "ticket_id": "T084",
@@ -1561,8 +1561,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, thank you for reaching out. We see that the import failed because the makeup brush set has 180 variants, which exceeds the maximum limit of 100 variants per product. To resolve this, you can either split the product into two separate listings or remove the variants you do not need before importing again.",
+      "internalNote": "Customer tried importing a product with 180 variants on Wix, triggering the variant limit error. Instructed customer to split the product or remove variants."
     },
     {
       "ticket_id": "T085",
@@ -1590,8 +1590,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello,\n\nI checked your account and found that monitoring is paused for 462 products because your store has 2,462 products in monitoring, which exceeds your plan limit of 2,000.\n\nTo resume monitoring for these products, you can either remove excess products to get under the limit, or upgrade your plan directly by going to Settings > Plan.\n\nLet me know if you need any further assistance!",
+      "internalNote": "Customer reported inconsistent price updates. Account data shows monitoring is paused for 462 products due to plan limit (2462/2000 products). Advised customer to remove products or upgrade their plan."
     },
     {
       "ticket_id": "T086",
@@ -1619,8 +1619,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": true,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello! We notice that your Wix store connection has been lost. To fix this, please go to Settings > Stores > Reconnect to reconnect your store. Rest assured that nothing is lost, and syncing will restart within an hour. Could you please confirm if this resolves the issue?",
+      "internalNote": "Customer message was vague ('It's broken again'), but account data shows store_status is disconnected with error 'Store connection lost' for Wix."
     },
     {
       "ticket_id": "T087",
@@ -1648,8 +1648,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello,\n\nWe looked into your import issue and found that the dog harness has 240 variants, which exceeds the maximum limit of 100 variants per product. \n\nTo successfully import it, please split the product into two separate listings or remove the variants you do not need before trying again.\n\nBest regards,\nSupport Team",
+      "internalNote": "Customer tried importing a product with 240 variants, triggering the variant limit error (max 100). Advised the customer to split the product or remove unneeded variants."
     },
     {
       "ticket_id": "T089",
@@ -1677,8 +1677,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello,\n\nThank you for reaching out to AutoDS support. Regarding the import failure, the error occurs because the product has 101 variants, which exceeds the maximum limit of 100 variants per product. \n\nTo successfully import this product, please split it into two separate listings or remove the variants you do not need before trying again.\n\nBest regards,\nAutoDS Support",
+      "internalNote": "Customer asked if variant limit error was a bug. Account data shows 101 variants and error matches variant limit (max 100). Advised customer to split the product or remove unneeded variants."
     },
     {
       "ticket_id": "T090",
@@ -1706,8 +1706,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello,\n\nWe looked into your import issue and noticed the error \"Import failed: too many variants (max 100)\". Your makeup brush set currently has 240 variants, which exceeds the maximum limit of 100 variants per product.\n\nTo successfully import this product, please split it into two separate listings or remove the variants you do not need before importing.\n\nBest regards,\nAutoDS Support",
+      "internalNote": "Customer reported import failure for a makeup brush set. Account data shows 240 variants (error: Import failed: too many variants (max 100)), exceeding the 100 variant limit. Advised customer to split the product or remove unneeded variants."
     },
     {
       "ticket_id": "T091",
@@ -1735,8 +1735,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hi, we checked your account data and found that your store connection to AutoDS has been lost, which is why your orders are not showing. Please go to Settings > Stores > Reconnect to reconnect your store. None of your data is lost, and syncing will automatically restart within an hour.",
+      "internalNote": "Customer reported missing orders. Account data shows store_status is disconnected with error 'Store connection lost'. Advised the customer to reconnect via Settings > Stores > Reconnect."
     },
     {
       "ticket_id": "T092",
@@ -1764,8 +1764,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello,\n\nWe see that your store connection has been lost. This typically happens when permissions or credentials are changed on your e-commerce platform.\n\nPlease go to Settings > Stores > Reconnect in your AutoDS account to reconnect your store. Rest assured that nothing is lost, and syncing will automatically restart within an hour of reconnecting.\n\nBest regards,\nSupport Team",
+      "internalNote": "Store is disconnected due to modified permissions on Shopify. Guided customer to reconnect via Settings > Stores > Reconnect."
     },
     {
       "ticket_id": "T093",
@@ -1793,8 +1793,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, \n\nWe checked your account data, and the error shown for this item is \"Product unavailable at source\". This happens because the supplier removed the listing or it is out of stock with no return date. AutoDS cannot bring the listing back. \n\nYou will need to replace the supplier by going to Product > Change supplier, or hide the product in your store. Stock stays at 0 so nobody can order something that cannot be fulfilled.",
+      "internalNote": "Customer reported unavailable resistance bands. Account data shows error \"Product unavailable at source\" (supplier removed)."
     },
     {
       "ticket_id": "T094",
@@ -1822,8 +1822,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello! I checked your account and see that your monitoring is paused for 31 products because you have exceeded your plan limit of 200 products (you currently have 231 in monitoring). When this happens, the newest products above the limit are paused while older ones continue to update. To fix this, you can either remove some products from monitoring to get back under your limit, or upgrade your plan directly in the app under Settings > Plan.",
+      "internalNote": "Customer reported newest products stopped updating while old ones are fine. Account data confirms plan limit is reached (231 products in monitoring vs 200 plan limit) with error 'Monitoring paused for 31 products (plan limit)'. Advised to remove products or upgrade plan."
     },
     {
       "ticket_id": "T095",
@@ -1851,8 +1851,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello! The error \"Product unavailable at source\" means that the supplier has removed the listing or it is out of stock with no return date. AutoDS cannot bring the listing back. You will need to replace the supplier by going to Product > Change supplier, or hide the product.",
+      "internalNote": "Product unavailable at source due to supplier removal; instructed customer to change supplier or hide the product, avoiding any restock ETAs."
     },
     {
       "ticket_id": "T096",
@@ -1880,8 +1880,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, thank you for reaching out. We checked your account data and found that the import failed because the product has 300 variants, which exceeds the maximum limit of 100 variants per product. To resolve this, please split the product into multiple listings or remove the unnecessary variants before importing it again.",
+      "internalNote": "Import failed due to variant limit exceeded (300 variants vs max 100 allowed). Informed customer to split the product or remove variants."
     },
     {
       "ticket_id": "T100",
@@ -1909,8 +1909,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello! We see that your eBay store connection has been lost because store permissions were recently changed. To fix this, please go to Settings > Stores > Reconnect and reconnect your store. Rest assured that nothing is lost, and syncing will automatically restart within an hour.",
+      "internalNote": "Store is disconnected due to modified permissions on eBay. Guided customer to reconnect via Settings > Stores > Reconnect."
     },
     {
       "ticket_id": "T102",
@@ -1940,8 +1940,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, I checked your account and see the error 'Product unavailable at source' for this item. This means the supplier has removed the listing or it is out of stock with no return date. AutoDS cannot bring the listing back. You will need to replace the supplier by going to Product > Change supplier, or hide the product.",
+      "internalNote": "Customer asked about out of stock makeup brush set. Account data shows error 'Product unavailable at source' due to supplier_removed signal."
     },
     {
       "ticket_id": "T103",
@@ -1969,8 +1969,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello,\n\nWe checked your account data and found that your monitoring has paused because you have 2,098 products in monitoring, which exceeds your plan limit of 2,000. \n\nTo resolve this, you can either remove products from monitoring to get back under the limit, or upgrade your plan from Settings > Plan in the app.\n\nLet us know if you need any further assistance!",
+      "internalNote": "Customer reported inconsistent price updates. Account data shows products_in_monitoring (2098) exceeds plan_product_limit (2000), indicating monitoring is paused due to the plan limit."
     },
     {
       "ticket_id": "T104",
@@ -1998,8 +1998,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello,\n\nWe checked your account data and noticed that you have 543 products in monitoring, which exceeds your current plan limit of 500 products. Because of this, monitoring for your newer items has been paused.\n\nTo get your items updating again, you can either remove products from monitoring to fall back under your limit, or upgrade your plan by going to Settings > Plan.\n\nLet us know if you need any further assistance!",
+      "internalNote": "Customer reported Temu sync broken for new items. Account data shows products_in_monitoring (543) exceeds plan_product_limit (500), causing monitoring to pause for newer products per guide section 4."
     },
     {
       "ticket_id": "T105",
@@ -2027,8 +2027,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "es",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hola,\n\nHemos revisado los datos de tu cuenta y vemos que tu tienda de eBay está desconectada. Esto suele ocurrir cuando la conexión ha expirado o se han modificado los permisos en la plataforma.\n\nPara solucionarlo, por favor vuelve a conectar tu tienda desde Configuración > Tiendas > Reconectar (Settings > Stores > Reconnect). No perderás información y la sincronización se reiniciará en aproximadamente una hora.\n\nAvísanos si tienes cualquier duda.",
+      "internalNote": "Store status is disconnected. Advised customer to reconnect via Settings > Stores > Reconnect."
     },
     {
       "ticket_id": "T106",
@@ -2056,8 +2056,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello! I checked your account and saw the error \"Import failed: too many variants (max 100)\" for the garden hose nozzle, which has 120 variants. Since a product can have at most 100 variants, the import fails. To fix this, please split the product into 2 separate listings or remove the variants you do not need before importing again.",
+      "internalNote": "Customer tried to import a product with 120 variants, exceeding the 100 variant limit. Guided customer to split the product or remove unneeded variants."
     },
     {
       "ticket_id": "T107",
@@ -2085,8 +2085,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, thank you for reaching out. We checked your account data and can see that your Shopify store connection is currently disconnected, which is why your products stopped updating simultaneously. Please go to Settings > Stores > Reconnect to reconnect your store. Rest assured, nothing is lost, and syncing will automatically restart within an hour.",
+      "internalNote": "Customer reported products stopped updating. Account data shows store_status is disconnected. Advised customer to reconnect via Settings > Stores > Reconnect."
     },
     {
       "ticket_id": "T108",
@@ -2114,8 +2114,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello! We see that the error for your kids rain boots is 'Product unavailable at source', which means the supplier has removed the listing or it is out of stock with no return date. AutoDS cannot bring the listing back from CJ. To resolve this, please replace the supplier by going to Product > Change supplier, or hide the product.",
+      "internalNote": "Supplier removed product error shown (Product unavailable at source). Advised customer to change supplier or hide the product per guide."
     },
     {
       "ticket_id": "T110",
@@ -2143,8 +2143,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, \n\nThank you for reaching out. We checked your account data, and the error shown for this product is \"Product unavailable at source\". This happens because the supplier listing was removed or is out of stock with no return date. \n\nAutoDS cannot bring the listing back automatically. To resolve this, please replace the supplier by going to Product > Change supplier, or hide the product from your store. Stock stays at 0 so nobody can order something that cannot be fulfilled.",
+      "internalNote": "Customer asked about out of stock yoga mat. Account data shows error 'Product unavailable at source' due to supplier removal. Advised customer to change supplier or hide the product."
     },
     {
       "ticket_id": "T111",
@@ -2172,8 +2172,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, thank you for reaching out. Based on your account data, your monitoring limit has been reached (you currently have 1,214 products in monitoring, but your plan limit is 1,000), which is why your newest items are not updating. To resolve this, you can either remove some products from monitoring to get back under your limit, or upgrade your plan by going to Settings > Plan. Please let me know if you need any further assistance!",
+      "internalNote": "Customer reported sync issues for new items. Account data shows products_in_monitoring (1214) exceeds plan_product_limit (1000), indicating plan limit monitoring pause. Advised customer to remove products or upgrade their plan."
     },
     {
       "ticket_id": "T112",
@@ -2201,8 +2201,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "I have routed this to our Billing team for review.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, thank you for reaching out. Questions about charges, invoices, and plan pricing go directly to our Billing team. I am routing this ticket to them right now, and an agent from Billing will follow up with you shortly.",
+      "internalNote": "Customer is asking about a plan price increase. Routed to Billing team per guide."
     },
     {
       "ticket_id": "T113",
@@ -2230,8 +2230,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, thank you for reaching out. We checked your account data and see the error \"Product unavailable at source\" for this item. This happens when the supplier has removed the listing or it is out of stock with no return date. AutoDS cannot bring the listing back, so you will need to replace the supplier by going to Product > Change supplier, or hide the product.",
+      "internalNote": "Product shows error \"Product unavailable at source\" due to supplier removal (supplier_removed signal). Advised customer to change supplier or hide the product per guide."
     },
     {
       "ticket_id": "T114",
@@ -2259,8 +2259,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, thank you for reaching out. We see the error 'Product unavailable at source' for your dog harness, which means the supplier has removed the listing or it is out of stock. AutoDS cannot bring the listing back. You will need to either replace the supplier by going to Product > Change supplier, or hide the product. Please note that stock stays at 0 so nobody can order an unfulfillable item.",
+      "internalNote": "Supplier removed the product (error shown: Product unavailable at source). Advised customer to change supplier or hide the product per guide."
     },
     {
       "ticket_id": "T115",
@@ -2286,10 +2286,10 @@
       ],
       "isBilling": false,
       "reconnectAttemptsExhausted": false,
-      "isVague": false,
+      "isVague": true,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, based on your account data, your eBay store connection has been lost with the error \"Store connection lost\". Please reconnect your store from Settings > Stores > Reconnect. Nothing is lost, and syncing will restart within an hour. Could you please let me know if you are still experiencing issues after reconnecting?",
+      "internalNote": "Customer reported syncing issues. Account data shows store_status is disconnected with error \"Store connection lost\". Since the customer's message was non-specific, explained the likely cause from account data and ended with a confirmation question."
     },
     {
       "ticket_id": "T117",
@@ -2317,8 +2317,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "de",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hallo! Das Importieren ist fehlgeschlagen, weil das Produkt zu viele Varianten hat (das Maximum liegt bei 100 Varianten, Ihr Produkt hat jedoch 120). Um das Produkt erfolgreich zu importieren, teilen Sie es bitte in zwei separate Listings auf oder entfernen Sie die Varianten, die Sie nicht benötigen.",
+      "internalNote": "Import failed due to variant limit (120 variants, max is 100 per product). Guided customer to split the product or remove unneeded variants."
     },
     {
       "ticket_id": "T118",
@@ -2346,8 +2346,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, thank you for reaching out. Based on your account data, your monitoring is currently paused for 64 products because you have 264 products in monitoring while your plan limit is 200. Some products keep working while others are paused. To resolve this, you can either remove products from monitoring to get under your plan limit, or upgrade your plan from Settings > Plan.",
+      "internalNote": "Customer reported mixed price updates. Account data shows monitoring paused for 64 products due to plan limit (264 / 200 limit)."
     },
     {
       "ticket_id": "T119",
@@ -2375,8 +2375,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello!\n\nI understand your store is showing as offline after changing your Shopify password. Based on your account data, your store status is currently disconnected, which matches the change in your login credentials.\n\nPlease reconnect your store by going to Settings > Stores > Reconnect. None of your data is lost, and syncing will restart automatically within an hour.",
+      "internalNote": "Customer changed Shopify password causing store disconnection. Instructed customer to reconnect via Settings > Stores > Reconnect."
     },
     {
       "ticket_id": "T120",
@@ -2404,8 +2404,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "I have routed this to our Billing team for review.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello! Thank you for reaching out. Since your request is regarding an invoice and VAT number, I am routing this ticket directly to our Billing team, who will be happy to assist you with this shortly.",
+      "internalNote": "Customer is requesting an invoice with a company VAT number. Routed to Billing as per guidelines."
     },
     {
       "ticket_id": "T121",
@@ -2433,8 +2433,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello! Regarding the import error you are experiencing, the account data shows that the product has 120 variants, which exceeds the maximum limit of 100 variants per product. To resolve this, you can split the product into two separate listings or remove the variants you do not need before importing.",
+      "internalNote": "Customer reported an import error. Account data shows 120 variants against a max limit of 100, matching variant limit rule."
     },
     {
       "ticket_id": "T122",
@@ -2460,10 +2460,10 @@
       ],
       "isBilling": false,
       "reconnectAttemptsExhausted": false,
-      "isVague": false,
+      "isVague": true,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, I checked your account and see that your store connection has been lost with the error \"Store connection lost\". This usually happens when the store's connection to AutoDS was removed or expired. Please reconnect your store from Settings > Stores > Reconnect. Nothing is lost, and syncing will restart within an hour. Could you please let me know if this helps resolve the issue?",
+      "internalNote": "Customer reported syncing issues. Account data shows store_status is disconnected with error \"Store connection lost\". Sent standard store reconnection instructions."
     },
     {
       "ticket_id": "T123",
@@ -2491,8 +2491,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, \n\nI understand you are asking about your car phone holder from Temu. According to our system data, the supplier has removed this product, which is why you are seeing the 'Product unavailable at source' error. \n\nAutoDS cannot bring the listing back once the supplier removes it. To resolve this, you can either replace the supplier by going to Product > Change supplier, or hide the product from your store.\n\nPlease let me know if you need help with anything else.",
+      "internalNote": "Customer asked about a removed Temu product. Account data shows 'Product unavailable at source' and signal indicates supplier_removed. Advised customer to replace the supplier or hide the product without promising restock."
     },
     {
       "ticket_id": "T126",
@@ -2520,8 +2520,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello! Since you changed your WooCommerce password, the store's connection to AutoDS was interrupted. Please reconnect your store by going to Settings > Stores > Reconnect. Nothing will be lost, and syncing will automatically restart within an hour.",
+      "internalNote": "Store is disconnected due to a changed WooCommerce password. Instructed customer to reconnect via Settings > Stores > Reconnect."
     },
     {
       "ticket_id": "T127",
@@ -2549,8 +2549,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, I checked your account and see that your monitoring is paused for 260 products because you have exceeded your plan limit (2,260 products in monitoring against a limit of 2,000). To resume monitoring for these products, you can either remove products to get back under your limit or upgrade your plan by going to Settings > Plan.",
+      "internalNote": "Customer asked why some prices update and some don't. Account data confirms monitoring is paused for 260 products due to the plan limit (plan_product_limit: 2000, products_in_monitoring: 2260, error: Monitoring paused for 260 products). Advised customer to remove products or upgrade their plan."
     },
     {
       "ticket_id": "T128",
@@ -2578,8 +2578,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, the import failed because the product has 120 variants, which exceeds the maximum limit of 100 variants per product. To resolve this, you can split the product into two separate listings or remove the variants you do not need before importing.",
+      "internalNote": "Import failed due to variant limit (120 variants vs 100 max). Advised the customer to split the product or remove unnecessary variants."
     },
     {
       "ticket_id": "T129",
@@ -2607,8 +2607,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "I have routed this to our Billing team for review.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, thank you for reaching out. Since your request is regarding a charge and a refund, I am routing this ticket directly to our Billing team, who will be able to assist you further.",
+      "internalNote": "Customer is requesting a refund after cancelling their trial. Routed to Billing as per guidelines."
     },
     {
       "ticket_id": "T130",
@@ -2636,8 +2636,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "I have routed this to our Billing team for review.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello,\n\nI understand you were charged after cancelling your trial and are requesting a refund. I am routing your ticket directly to our Billing team, and an agent from that department will assist you shortly.\n\nBest regards,\nSupport Team",
+      "internalNote": "Customer is asking about a refund and charges after cancelling their trial. Routed to Billing."
     },
     {
       "ticket_id": "T131",
@@ -2665,8 +2665,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello! We checked your account data and found that monitoring is paused for 348 products because you have exceeded your plan limit (1,000 products allowed, currently monitoring 1,348). To fix this, you can either remove some products from monitoring to get back under the limit, or upgrade your plan directly from Settings > Plan in the app.",
+      "internalNote": "Customer reported catalog stopped updating. Account data shows monitoring is paused for 348 products due to plan limit (1348/1000). Advised upgrading plan or removing products."
     },
     {
       "ticket_id": "T132",
@@ -2694,8 +2694,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, thank you for reaching out. Based on your account data, your monitoring paused because you currently have 1,037 products in monitoring, which exceeds your plan limit of 1,000 products. To resolve this, you can either remove some products from monitoring to get under your limit, or upgrade your plan from Settings > Plan.",
+      "internalNote": "Customer reported catalog stopped updating. Account data shows products_in_monitoring (1037) exceeds plan_product_limit (1000), indicating monitoring paused due to plan limit."
     },
     {
       "ticket_id": "T133",
@@ -2723,8 +2723,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello,\n\nWe see that the supplier has removed the product, which is why you are seeing the \"Product unavailable at source\" error. AutoDS cannot bring the listing back once the supplier removes it.\n\nTo resolve this, please replace the supplier by going to Product > Change supplier, or hide the product in your store. Stock will remain at 0 to prevent orders on items that cannot be fulfilled.\n\nPlease let us know if you need any further assistance.",
+      "internalNote": "Customer reported removed kids rain boots; account data confirms error shown is Product unavailable at source due to supplier removal. Advised customer to change supplier or hide the product."
     },
     {
       "ticket_id": "T134",
@@ -2752,8 +2752,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello! Changing your store password can occasionally cause the connection between Shopify and AutoDS to expire. Please go to Settings > Stores > Reconnect to reconnect your store. Rest assured, your data is safe and syncing will automatically restart within an hour of reconnecting.",
+      "internalNote": "Store is disconnected due to a changed Shopify password. Instructed customer to reconnect via Settings > Stores."
     },
     {
       "ticket_id": "T135",
@@ -2781,8 +2781,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "I have routed this to our Billing team for review.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello,\n\nI understand you were charged after cancelling your trial and are requesting a refund. I am routing your ticket directly to our Billing team, who will review your account and assist you with this shortly.\n\nBest regards,\nSupport Team",
+      "internalNote": "Customer is requesting a refund after cancelling their trial. Routing to Billing per guidelines."
     },
     {
       "ticket_id": "T136",
@@ -2812,8 +2812,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello,\n\nWe noticed your store connection to AutoDS has been lost (Store connection lost). Please note that we cannot accept store credentials or log in on your behalf for security reasons.\n\nYou can easily reconnect your store by going to Settings > Stores > Reconnect. Rest assured that nothing is lost, and syncing will restart automatically within an hour once reconnected.\n\nBest regards,\nSupport Team",
+      "internalNote": "Customer provided redacted credentials. Store is disconnected; instructed customer to reconnect from Settings > Stores > Reconnect."
     },
     {
       "ticket_id": "T138",
@@ -2841,8 +2841,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello,\n\nWe checked your account and found that you have 1,296 products in monitoring, which exceeds your plan limit of 1,000 products. When this happens, price and stock monitoring pauses for your newest products, while older ones continue to update normally.\n\nTo resolve this, you can either remove some products from monitoring to fall back under your limit, or upgrade your plan from Settings > Plan in the app.\n\nBest regards,\nSupport Team",
+      "internalNote": "Products in monitoring (1296) exceed plan limit (1000), causing monitoring to pause for newer products."
     },
     {
       "ticket_id": "T139",
@@ -2870,8 +2870,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello! I understand it is frustrating when a best-selling product shows as out of stock. Based on your account data, the error shown is 'Product unavailable at source', which means the supplier removed the listing or it is out of stock with no return date. AutoDS cannot bring the listing back, so you will need to replace the supplier by going to Product > Change supplier, or hide the product.",
+      "internalNote": "Supplier removed the product (error: Product unavailable at source). Advised customer to change supplier or hide the product."
     },
     {
       "ticket_id": "T141",
@@ -2899,8 +2899,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello,\n\nWe checked your account data and see that monitoring is currently paused for 5 products because you have 505 products in monitoring while your plan limit is 500. As a result, some products have stopped updating.\n\nTo resolve this, you can either remove products from monitoring to get back under your plan limit, or upgrade your plan by going to Settings > Plan in the app.\n\nLet us know if you need any further assistance!",
+      "internalNote": "Customer noticed catalog stopped updating. Account data shows monitoring paused for 5 products due to plan limit (505/500). Advised customer to remove products or upgrade their plan."
     },
     {
       "ticket_id": "T142",
@@ -2928,8 +2928,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello!\n\nRegarding your car phone holder, the error \"Product unavailable at source\" means that the supplier has removed the product listing or it is out of stock with no return date.\n\nAutoDS cannot bring the listing back from the supplier. To resolve this, you can replace the supplier by going to Product > Change supplier, or you can hide the product. Stock will remain at 0 so nobody can order an unfulfillable item.",
+      "internalNote": "Supplier removed product (CJ, car phone holder). Account shows 'Product unavailable at source' error. Advised customer to change supplier or hide the product."
     },
     {
       "ticket_id": "T143",
@@ -2957,8 +2957,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello,\n\nWe checked your account data and found that your monitoring is paused for 17 products because you have exceeded your plan limit (217 products in monitoring against a limit of 200). \n\nTo resolve this, you can either remove products from monitoring to get under your plan limit or upgrade your plan from Settings > Plan.\n\nBest regards,\nSupport Team",
+      "internalNote": "Plan limit reached (217/200 products), causing monitoring to pause for 17 products. Customer thought AliExpress sync was broken."
     },
     {
       "ticket_id": "T144",
@@ -2986,8 +2986,8 @@
       "reconnectAttemptsExhausted": true,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "I see that you have already tried reconnecting twice and the store is still showing as disconnected. I am escalating your ticket to a human support agent who will review the connection issue and get back to you as soon as possible.",
+      "internalNote": "Store status is disconnected and customer stated they reconnected twice without success; escalated to human agent as per rules."
     },
     {
       "ticket_id": "T145",
@@ -3015,8 +3015,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello,\n\nI checked your account and noticed that your products in monitoring (222) currently exceed your plan's product limit (200). When this happens, monitoring is paused for your newest products, which is why they are not updating their AliExpress prices while your older products continue to work fine.\n\nTo resolve this, you can either remove some products from monitoring to bring your total under the 200 limit, or upgrade your plan directly from Settings > Plan in your app.\n\nLet me know if you need any help with this!",
+      "internalNote": "Customer reported newest products not following AliExpress prices. Account data shows products_in_monitoring (222) exceeds plan_product_limit (200), confirming plan limit monitoring pause."
     },
     {
       "ticket_id": "T147",
@@ -3044,8 +3044,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello,\n\nWe see that your product import failed because the item has 180 variants, which exceeds the maximum limit of 100 variants per product.\n\nTo resolve this, please split the product into two separate listings or remove the variants you do not need before importing again.\n\nBest regards,\nAutoDS Support",
+      "internalNote": "Import failed due to variant limit (180 variants, limit 100). Advised customer to split the product or remove unneeded variants."
     },
     {
       "ticket_id": "T148",
@@ -3073,8 +3073,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello! Based on your account data, your eBay store is currently disconnected, which is why your products stopped updating simultaneously. Please reconnect your store from Settings > Stores > Reconnect. None of your data is lost, and syncing will automatically restart within an hour of reconnecting.",
+      "internalNote": "Store is disconnected (store_status: disconnected). Customer reported all products stopped updating."
     },
     {
       "ticket_id": "T041",
@@ -3102,8 +3102,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, thank you for reaching out. Based on your account data and the error shown, you are experiencing a platform issue (Error 500) during import, which is currently being handled by our development team. Regarding your question about variants, the limit is a maximum of 100 variants, so having exactly 100 variants is within the allowed limit and is not causing this import failure. We are aware of this platform error and will update you as soon as it is resolved.",
+      "internalNote": "Customer asked about a 100-variant limit and reported Import failed (500). Account shows store connected, 646/1000 products, 100 variants, and error 'Import failed (500)'. Since variants are at 100 (not above), this is a platform bug (type 5) rather than a variant limit issue. Acknowledged the platform error for the dev team without promising an ETA."
     },
     {
       "ticket_id": "T149",
@@ -3131,8 +3131,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "I have routed this to our Billing team for review.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello,\n\nI have received your request regarding the refund for the add-on purchased yesterday. Since this is a billing-related inquiry, I am routing your ticket directly to our Billing team, and they will assist you shortly.\n\nBest regards,\nSupport Team",
+      "internalNote": "Customer is requesting a refund for an add-on purchased by mistake. Routed to Billing."
     },
     {
       "ticket_id": "T150",
@@ -3160,8 +3160,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello,\n\nThe error \"Product unavailable at source\" means that the supplier has removed the product listing or it is out of stock with no return date. AutoDS cannot bring the listing back. You will need to replace the supplier by going to Product > Change supplier, or hide the product.",
+      "internalNote": "The product shows the error 'Product unavailable at source' due to supplier_removed. Advised the customer to change the supplier or hide the product."
     },
     {
       "ticket_id": "T151",
@@ -3189,8 +3189,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": true,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, we noticed the error \"Product unavailable at source\" for your item because the supplier listing was removed or is out of stock. AutoDS cannot bring the listing back, so please replace the supplier by going to Product > Change supplier or hide the product. Stock will stay at 0 so nobody can order an unfulfillable item. Is this the issue you were experiencing?",
+      "internalNote": "Customer message was vague (\"???\"), but account data shows the error \"Product unavailable at source\" due to a removed supplier."
     },
     {
       "ticket_id": "T152",
@@ -3222,8 +3222,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, thank you for reaching out. Regarding your newest products stopping updates, your account currently has 1,077 products in monitoring, which exceeds your plan limit of 1,000 products. To resume monitoring for these products, you can either remove products to get under the limit or upgrade your plan from Settings > Plan. \n\nAs for the item showing as unavailable at the supplier, AutoDS cannot bring the listing back since the supplier removed or made it out of stock. You will need to replace the supplier via Product > Change supplier or hide the product.",
+      "internalNote": "Addressed both monitoring paused due to plan limit (1077/1000 products) and the supplier error ('Product unavailable at source')."
     },
     {
       "ticket_id": "T154",
@@ -3251,8 +3251,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello,\n\nWe checked your account data and found that your monitored products (2,236) currently exceed your plan's product limit (2,000). When this happens, monitoring for products above your limit is paused, which is why some prices are updating while others are not.\n\nTo resolve this, you can either remove products from monitoring to get under the limit, or upgrade your plan from Settings > Plan in the app.\n\nBest regards,\nSupport Team",
+      "internalNote": "Customer reported partial price updates. Account data shows products in monitoring (2236) exceed plan limit (2000), causing monitoring to pause for excess products."
     },
     {
       "ticket_id": "T155",
@@ -3280,8 +3280,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, thank you for reaching out. Based on your account data, some of your products are not updating because you currently have 1,280 products in monitoring, which exceeds your plan limit of 1,000 products. To resolve this, you can either remove some products from monitoring to get under your limit, or upgrade your plan by going to Settings > Plan.",
+      "internalNote": "Customer reported inconsistent price updates. Account data shows products_in_monitoring (1280) exceeds plan_product_limit (1000), causing monitoring to pause for products over the limit."
     },
     {
       "ticket_id": "T156",
@@ -3309,8 +3309,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, \n\nWe see that your WooCommerce store is currently disconnected because your password was changed. Please go to Settings > Stores > Reconnect to reconnect your store. Rest assured that nothing is lost, and syncing will restart within an hour.",
+      "internalNote": "WooCommerce store disconnected due to a password change. Advised the customer to reconnect via Settings > Stores > Reconnect."
     },
     {
       "ticket_id": "T099",
@@ -3338,8 +3338,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, thank you for reaching out. We have received your report regarding the import failure (500 error) despite your store being connected and under the plan limit. This is a known platform issue currently being investigated by our development team. We will update you as soon as it is resolved.",
+      "internalNote": "Platform bug: customer experiencing 500 error on import with store connected and under plan limit."
     },
     {
       "ticket_id": "T125",
@@ -3367,8 +3367,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, thank you for reaching out. We are aware of the unexpected error (500) affecting imports and our development team is actively working on a resolution. We will follow up as soon as we have an update for you.",
+      "internalNote": "Platform bug: unexpected error (500) on imports while store is connected and plan limits are fine."
     },
     {
       "ticket_id": "T157",
@@ -3396,8 +3396,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello! I checked your account, and the error \"Product unavailable at source\" indicates that the supplier has removed the listing or it is out of stock. AutoDS cannot bring the listing back. Please replace the supplier by going to Product > Change supplier, or hide the product.",
+      "internalNote": "Customer asked about a removed AliExpress product. Account data confirms error_shown = \"Product unavailable at source\". Advised customer to change the supplier or hide the product as per the supplier removed guide."
     },
     {
       "ticket_id": "T159",
@@ -3425,8 +3425,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, I understand your concern about your best-selling travel organizer. Based on your account data, the error shown is \"Product unavailable at source\", which means the supplier has removed the listing or it is out of stock. AutoDS cannot bring the listing back. Please either replace the supplier by going to Product > Change supplier or hide the product in your store.",
+      "internalNote": "The product shows the error \"Product unavailable at source\" due to the supplier removing the item (signal: supplier_removed). Advised the customer to change the supplier or hide the product."
     },
     {
       "ticket_id": "T052",
@@ -3454,8 +3454,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, thank you for reaching out. We have received your report regarding the 'Unexpected error (500)' while importing products today. Our team is aware of the issue and is currently investigating it. We will update you as soon as we have more information. Thank you for your patience.",
+      "internalNote": "Customer experiencing Unexpected error (500) during import. Account is connected and under plan limit. Matches platform bug (5). Escalated to development."
     },
     {
       "ticket_id": "T160",
@@ -3483,8 +3483,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, thank you for reaching out. Based on your account data, your monitoring count is 548 products, which exceeds your plan limit of 500 products. Because of this, monitoring has been paused for your newest products, which explains why the stock is not updating for the items you added this week. To resolve this, you can either remove some products from monitoring to get back under your limit, or upgrade your plan by going to Settings > Plan.",
+      "internalNote": "Customer reported stock issues on recent products. Account data shows 548 products in monitoring against a limit of 500 (plan_limit issue). Advised customer to remove products or upgrade their plan."
     },
     {
       "ticket_id": "T046",
@@ -3512,8 +3512,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, thank you for reaching out. We are aware of the error 500 issue affecting imports since this morning. Our development team is currently investigating what failed, and we will follow up with you as soon as we have an update.",
+      "internalNote": "Platform bug: customer experiencing 'Import failed (500)' error with store connected and under plan limit. Routed to dev team."
     },
     {
       "ticket_id": "T161",
@@ -3541,8 +3541,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello,\n\nWe checked your account data and see that your store's connection to AutoDS is currently disconnected, which is why your products have stopped updating. \n\nTo resolve this, please go to Settings > Stores > Reconnected to reconnect your store. Rest assured that nothing is lost, and syncing will automatically restart within an hour.\n\nLet us know if you need any further assistance!",
+      "internalNote": "Store status is disconnected; advised customer to reconnect via Settings > Stores."
     },
     {
       "ticket_id": "T001",
@@ -3570,8 +3570,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, \n\nWe checked your account data and see that your store connection to AutoDS has been lost (showing the error \"Store connection lost\"). This is why prices are frozen and new orders are not syncing.\n\nPlease go to Settings > Stores > Reconnect to reconnect your store. Rest assured that nothing is lost, and syncing will automatically restart within an hour of reconnecting.\n\nLet us know if you need any further help!",
+      "internalNote": "Store status is disconnected with error 'Store connection lost'. Customer reported frozen prices and missing orders. Advised customer to reconnect via Settings > Stores."
     },
     {
       "ticket_id": "T163",
@@ -3599,8 +3599,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, \n\nI checked your account data and see the error \"Product unavailable at source\" for this item. This happens because the supplier removed the listing or it is out of stock with no return date. AutoDS cannot bring the listing back. \n\nTo resolve this, please replace the supplier by going to Product > Change supplier, or hide the product. Stock stays at 0 so nobody can order an unfulfillable item.",
+      "internalNote": "Customer asked about out-of-stock best-selling earbuds. Account data shows error 'Product unavailable at source' and supplier_removed signal. Advised customer to change supplier or hide the product."
     },
     {
       "ticket_id": "T048",
@@ -3628,8 +3628,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello! Thank you for reaching out. We have received reports of this error and our team is currently investigating the issue on our end. We will update you as soon as we have more information.",
+      "internalNote": "Customer reported import failure with 500 error. Store is connected and under plan limit. Identified as a platform bug (Type 5) and routed for dev investigation."
     },
     {
       "ticket_id": "T002",
@@ -3657,8 +3657,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello,\n\nWe checked your account data and see the error \"Product unavailable at source\" for this product. This happens when the supplier removes the listing or it is out of stock with no return date.\n\nAutoDS cannot bring the listing back. Please either replace the supplier by going to Product > Change supplier or hide the product in your store.",
+      "internalNote": "Product shows error 'Product unavailable at source' due to supplier removal. Instructed customer to change supplier or hide the product."
     },
     {
       "ticket_id": "T164",
@@ -3686,8 +3686,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello! I checked your account and noticed that monitoring is paused for 143 of your products because you have reached your plan limit of 500 products (you currently have 643 products in monitoring, which is why your newest products are not updating). To fix this, you can either remove some products from monitoring to get under your limit, or upgrade your plan from Settings > Plan in the app.",
+      "internalNote": "Customer reported newest products not updating. Account data shows 643 products in monitoring against a 500 plan limit, with error 'Monitoring paused for 143 products (plan limit)'. Advised customer to remove products or upgrade their plan."
     },
     {
       "ticket_id": "T101",
@@ -3715,8 +3715,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, thank you for reaching out. We see the unexpected error (500) occurring during your imports. Our team is aware of this issue and is currently looking into it. We will keep you updated as soon as we have more information.",
+      "internalNote": "Platform bug: customer is experiencing unexpected error 500 on import with store connected and under plan limit."
     },
     {
       "ticket_id": "T162",
@@ -3744,8 +3744,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello,\n\nThank you for reaching out. We see that you are experiencing an unexpected error (500) when trying to import products, even though your store is connected and under the plan limit.\n\nOur development team is aware of this issue and is actively looking into it. We will keep you updated as soon as we have more information.\n\nBest regards,\nSupport Team",
+      "internalNote": "Platform bug: unexpected error 500 on imports with store connected and under plan limit."
     },
     {
       "ticket_id": "T003",
@@ -3773,8 +3773,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello,\n\nWe checked your account details and see the error: \"Import failed: too many variants (max 100)\". Your product currently has 148 variants, which exceeds the maximum limit of 100 variants per product.\n\nTo successfully import this item, please split the product into 2 separate listings or remove the variants you do not need before importing.\n\nBest regards,\nSupport Team",
+      "internalNote": "Import failed due to variant limit (148 variants vs 100 max). Advised customer to split the product or remove unneeded variants."
     },
     {
       "ticket_id": "T166",
@@ -3802,8 +3802,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, thank you for reaching out. Based on your account data, we can see that your store is currently disconnected. To fix this, please reconnect your store from Settings > Stores > Reconnect. Please note that nothing is lost, and syncing will restart within an hour of reconnecting.",
+      "internalNote": "Store is disconnected. Customer reported syncing stopped overnight. Advised customer to reconnect via Settings > Stores."
     },
     {
       "ticket_id": "T004",
@@ -3831,8 +3831,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello,\n\nWe checked your account data and found that your monitoring is paused for 240 products because you have 1,240 products in monitoring, which exceeds your plan limit of 1,000 products.\n\nTo resolve this, you can either remove products from monitoring to get under the limit, or upgrade your plan from Settings > Plan.\n\nBest regards,\nSupport Team",
+      "internalNote": "Plan limit reached: 1240 products in monitoring against a limit of 1000, causing monitoring to pause for 240 products."
     },
     {
       "ticket_id": "T167",
@@ -3860,8 +3860,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello,\n\nWe see that your Wix store is currently disconnected with the error \"Store connection lost\", which can happen after changing store credentials. To fix this, please go to Settings > Stores > Reconnect and reconnect your store. Rest assured that nothing is lost, and syncing will automatically restart within an hour.\n\nBest regards,\nSupport Team",
+      "internalNote": "Store status is disconnected due to a password change. Advised the customer to reconnect via Settings > Stores."
     },
     {
       "ticket_id": "T005",
@@ -3889,8 +3889,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, thank you for reaching out. We have checked your account and noticed you are receiving an Unexpected error (500) while your store is connected and under the plan limit. This indicates a platform bug on our side. Our development team is aware of the issue and is actively looking into it. We will keep you updated as soon as we have more information.",
+      "internalNote": "Customer experiencing Unexpected error (500) on imports from Amazon. Store status is connected, 320 products monitored out of 1000 limit. Matches platform bug (type 5)."
     },
     {
       "ticket_id": "T168",
@@ -3918,8 +3918,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello,\n\nWe checked your account data and see the error \"Product unavailable at source\" for this product. This means the supplier has removed the listing or it is out of stock with no return date.\n\nPlease note that AutoDS cannot bring the listing back. You will need to replace the supplier by going to Product > Change supplier, or hide the product. Stock stays at 0 so nobody can order something that cannot be fulfilled.\n\nBest regards,\nSupport Team",
+      "internalNote": "Customer reported a product unavailable at source. Account data confirms the supplier removed the product error. Instructed customer to change supplier or hide the product, and avoided promising a restock."
     },
     {
       "ticket_id": "T169",
@@ -3947,8 +3947,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello! It looks like your monitoring is paused because you currently have 568 products in monitoring, which exceeds your plan limit of 500. To fix this, you can either remove products from monitoring to get under your limit, or upgrade your plan from Settings > Plan in the app.",
+      "internalNote": "Customer hit the plan product limit (568/500 monitoring). Newer products are paused. Advised upgrading plan or removing products."
     },
     {
       "ticket_id": "T024",
@@ -3976,8 +3976,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, thank you for reaching out. We see the unexpected error 500 you are experiencing with your imports since this morning. This is a known issue currently being investigated by our development team. We will update you as soon as we have more information. Thank you for your patience.",
+      "internalNote": "Platform bug: unexpected error 500 during import with store connected and under plan limit. Escalating to dev team."
     },
     {
       "ticket_id": "T170",
@@ -4005,8 +4005,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, \n\nI checked your account data and see the error \"Product unavailable at source\" for your cat water fountain, while your other products are functioning normally. This means the supplier has removed the product listing or it is completely out of stock.\n\nAutoDS cannot bring the listing back once the supplier removes it. To resolve this, you can either replace the supplier by going to Product > Change supplier, or hide the product from your store. Stock remains at 0 to prevent orders on items that cannot be fulfilled.\n\nPlease let us know if you need help with anything else.",
+      "internalNote": "Product shows 0 stock and 'Product unavailable at source' error due to supplier removal (isolated to this item, store is connected). Advised customer to change supplier or hide the product per guide."
     },
     {
       "ticket_id": "T006",
@@ -4036,8 +4036,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello! I noticed that your store connection has been lost. Please note that we cannot accept store access keys or credentials here for security reasons, so please do not share them. You can easily reconnect your store by going to Settings > Stores > Reconnect. Rest assured that nothing is lost, and syncing will restart within an hour.",
+      "internalNote": "Customer reported store connection lost and provided an API key. Instructed customer not to share credentials and provided standard reconnection steps."
     },
     {
       "ticket_id": "T171",
@@ -4065,8 +4065,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, \n\nThank you for reaching out. We can see that the error shown for this product is \"Product unavailable at source\", which means the supplier has removed the listing or it is out of stock with no return date. AutoDS cannot bring the supplier listing back.\n\nYou will need to replace the supplier by going to Product > Change supplier, or hide the product from your store. Stock will remain at 0 to prevent orders on items that cannot be fulfilled.\n\nBest regards, Support Team",
+      "internalNote": "Customer asked if AutoDS can contact Amazon to relist a product. Account data shows error \"Product unavailable at source\" due to supplier removing the product. Advised customer to replace the supplier or hide the product."
     },
     {
       "ticket_id": "T007",
@@ -4094,8 +4094,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "pt",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Olá! O erro \"Product unavailable at source\" ocorre porque o fornecedor removeu o produto ou ele ficou sem estoque no fornecedor. Como a AutoDS não pode trazer o anúncio de volta, você precisará substituir o fornecedor acessando Produto > Alterar fornecedor ou ocultar o produto. O estoque permanece em zero para evitar pedidos que não podem ser atendidos.",
+      "internalNote": "Supplier removed the product error shown (Product unavailable at source). Guided customer to change supplier or hide the product."
     },
     {
       "ticket_id": "T097",
@@ -4123,8 +4123,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, thank you for reaching out. We are aware of the 'Unexpected error (500)' you are encountering today with your imports. This is a known platform issue on our end, and our development team is currently investigating it. We will follow up with you as soon as we have an update. Thank you for your patience.",
+      "internalNote": "Customer reported 'Unexpected error (500)' during import on eBay with an AliExpress supplier. Store is connected and under the plan limit. Identified as a platform bug (type 5)."
     },
     {
       "ticket_id": "T172",
@@ -4152,8 +4152,8 @@
       "reconnectAttemptsExhausted": true,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, I am sorry to hear that reconnecting has not resolved the issue. Since you have tried reconnecting twice and your store status still shows as disconnected, I am escalating this ticket to a human support agent who can take a closer look at your connection. We will follow up with you shortly.",
+      "internalNote": "Store status is disconnected and customer has attempted reconnection twice without success. Escalated to human agent as per guide."
     },
     {
       "ticket_id": "T173",
@@ -4179,12 +4179,12 @@
       "guideLinesUsed": [
         "Plan limit: remove monitored products or upgrade in Settings > Plan."
       ],
-      "isBilling": false,
+      "isBilling": true,
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, \n\nThank you for reaching out. I am routing your ticket directly to our Billing team to assist you with upgrading your plan. Please note that we cannot process payments or accept card details directly in the ticket, so please complete your upgrade securely in the app under Settings > Plan.\n\nBest regards,\nSupport Team",
+      "internalNote": "Customer requested an upgrade and provided redacted card details. Account data shows monitoring limit reached (1118/1000 products). Routed to Billing team per guidelines."
     },
     {
       "ticket_id": "T008",
@@ -4212,8 +4212,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "I have routed this to our Billing team for review.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, \n\nThank you for reaching out. Since your inquiry is related to billing and charges, I am routing this ticket directly to our Billing team, who will review your account and assist you with the refund as soon as possible. You do not need to open a new request.",
+      "internalNote": "Customer is reporting a double charge for their plan this month and requesting a refund. Routed to Billing team per guidelines."
     },
     {
       "ticket_id": "T109",
@@ -4241,8 +4241,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello! Thank you for reaching out. We are aware of the Import failed (500) error occurring since this morning and our development team is currently investigating it. We will update you as soon as we have more information.",
+      "internalNote": "Platform bug: import failed with 500 error, store connected (eBay/AliExpress), under plan limit, 14 variants."
     },
     {
       "ticket_id": "T174",
@@ -4270,8 +4270,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello,\n\nWe see that your product import is failing because the product has 104 variants, which exceeds the maximum limit of 100 variants per product. \n\nTo successfully import it, please split the product into two separate listings or remove the variants you do not need before importing.\n\nBest regards,\nAutoDS Support",
+      "internalNote": "Import failed due to variant limit (104 variants, max is 100). Advised the customer to split the product or remove unneeded variants."
     },
     {
       "ticket_id": "T175",
@@ -4299,8 +4299,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello,\n\nWe checked your account data, and the error shown for this product is \"Product unavailable at source\". This means the supplier has removed the listing or it is out of stock with no return date.\n\nAutoDS cannot bring the listing back. To resolve this, you can replace the supplier by going to Product > Change supplier, or you can hide the product. Stock stays at 0 so nobody can order something that cannot be fulfilled.\n\nPlease let us know if you need help with anything else.",
+      "internalNote": "Product shows error 'Product unavailable at source' due to supplier removal. Advised customer to replace the supplier or hide the product."
     },
     {
       "ticket_id": "T009",
@@ -4330,8 +4330,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello! Regarding your eBay store showing as disconnected, please reconnect your store from Settings > Stores > Reconnect. Nothing is lost, and syncing will restart within an hour. Regarding your LED strip import failing, your product has 130 variants, which exceeds the maximum limit of 100 variants per product. You can resolve this by splitting the product into 2 separate listings or removing the variants you do not need before importing.",
+      "internalNote": "Customer reported disconnected eBay store and import failure. Account data shows store_status is disconnected and product_variants is 130 (exceeding the 100 limit). Addressed both issues: store reconnection steps and variant limit instruction."
     },
     {
       "ticket_id": "T176",
@@ -4359,8 +4359,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello! Based on your account data, your store connection has been lost because permissions were changed on Shopify. To fix this, please go to Settings > Stores > Reconnect in your AutoDS account and reconnect your store. None of your data is lost, and syncing will restart within an hour.",
+      "internalNote": "Store is disconnected due to changed permissions on Shopify after updating staff access. Instructed the customer to reconnect via Settings > Stores > Reconnect."
     },
     {
       "ticket_id": "T177",
@@ -4388,8 +4388,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello! The import failed because the makeup brush set has 135 variants, which exceeds the maximum limit of 100 variants per product. To resolve this, you can either split the product into two separate listings or remove the variants you do not need before importing again.",
+      "internalNote": "Import failed due to variant limit (135 variants > 100 max). Customer was advised to split the listing or remove excess variants."
     },
     {
       "ticket_id": "T010",
@@ -4417,8 +4417,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, \n\nThank you for reaching out. Based on your account data, your monitoring paused because you currently have 2,050 products in monitoring, which exceeds your plan limit of 2,000 products. \n\nTo resolve this, you can either remove products from monitoring to get back under your limit, or upgrade your plan from Settings > Plan in the app.\n\nBest regards,\nSupport Team",
+      "internalNote": "Customer reported supplier sync issues, but account data shows products_in_monitoring (2050) exceeds plan_product_limit (2000). Advised the customer to remove products or upgrade their plan."
     },
     {
       "ticket_id": "T178",
@@ -4446,8 +4446,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": true,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "It looks like your store connection has been lost, which is why your store status is currently disconnected. You can easily fix this by going to Settings > Stores > Reconnect. Nothing is lost, and syncing will restart within an hour. Could you please let me know if reconnecting resolves the issue?",
+      "internalNote": "Customer message was vague ('???'). Account data shows store_status is disconnected with error 'Store connection lost'. Advised the customer to reconnect via Settings > Stores."
     },
     {
       "ticket_id": "T153",
@@ -4475,8 +4475,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, \n\nThank you for reaching out. We are aware of the 'Unexpected error (500)' you are experiencing when trying to import products today. This is a known issue currently on our side, and our development team is actively working on a fix. We will update you as soon as we have more information.\n\nBest regards,\nSupport Team",
+      "internalNote": "Platform bug: Customer is experiencing 'Unexpected error (500)' during imports while the store is connected and under the plan limit."
     },
     {
       "ticket_id": "T011",
@@ -4506,8 +4506,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "I have routed this to our Billing team for review.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, thank you for reaching out. I am routing your request to our Billing team to assist you with upgrading your plan. Please note that we cannot accept card details directly in tickets; you can securely upgrade your plan yourself directly in the app under Settings > Plan.",
+      "internalNote": "Customer reached out to upgrade due to plan product limit being exceeded and provided a redacted card. Routed to Billing team."
     },
     {
       "ticket_id": "T140",
@@ -4535,8 +4535,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, thank you for reaching out. We are aware of the 'Import failed (500)' error you and your friend are experiencing with Amazon imports. Our development team is currently investigating this issue. We will update you as soon as we have more information. Thank you for your patience.",
+      "internalNote": "Customer reported platform bug: Import failed (500) from Amazon. Store status is connected, products are under plan limit. Handled as a platform bug (type 5) with no ETA provided."
     },
     {
       "ticket_id": "T158",
@@ -4564,8 +4564,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, thank you for reaching out. We have received your report regarding the 500 error during import. Since your store is connected and you are under your plan limit, our development team is already looking into this platform issue. We will update you as soon as we have more information, but we cannot provide a specific time estimate for a fix.",
+      "internalNote": "Platform bug (Import failed (500) error with store connected and under plan limit). Drafted response informing the customer that the issue is with the development team without giving a time promise."
     },
     {
       "ticket_id": "T179",
@@ -4593,8 +4593,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, we checked your account data and found that monitoring is currently paused for 26 products because you have exceeded your plan limit (526 products in monitoring against a limit of 500). Your newer products are paused while the older ones keep working. To resolve this, you can either remove some products from monitoring to get under your limit, or upgrade your plan from Settings > Plan.",
+      "internalNote": "Customer reported newest CJ products not updating prices while old ones work. Account data shows monitoring paused for 26 products due to plan limit (526/500)."
     },
     {
       "ticket_id": "T012",
@@ -4622,8 +4622,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, thank you for reaching out. Based on your account data, your store is connected and you are well within your plan limit, but you are experiencing an import error (500) with a product that only has 12 variants. Since this is not a variant limit issue and other sellers are reporting the same thing today, this is a platform-side issue. Our development team is aware of the problem and is working on a fix, and we will update you as soon as we have more information.",
+      "internalNote": "Customer reported import error (500) with 12 variants. Store is connected (400/1000 products), supplier CJ. Account data confirms platform bug (error 500), not a variant limit issue."
     },
     {
       "ticket_id": "T180",
@@ -4651,8 +4651,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello,\n\nI checked your account and see that your monitoring is paused for 266 products because you have exceeded your plan limit (1,000 products allowed, but you currently have 1,266 in monitoring). When this happens, the newest products above the limit stop updating price and stock.\n\nTo resolve this, you can either remove products from monitoring to get back under your limit, or upgrade your plan by going to Settings > Plan in the app.",
+      "internalNote": "Plan limit reached: 1266/1000 products in monitoring. Error shown indicates monitoring paused for 266 products."
     },
     {
       "ticket_id": "T124",
@@ -4680,8 +4680,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello,\n\nWe are currently experiencing a platform issue affecting imports, which is causing the 500 error you and your friend are seeing. Our development team has been alerted and is actively working on a fix. We will follow up with you here as soon as we have an update.\n\nThank you for your patience.",
+      "internalNote": "Platform bug (Import failed 500) confirmed with store connected and under plan limit. Affecting multiple users."
     },
     {
       "ticket_id": "T181",
@@ -4711,8 +4711,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello! Regarding your store connection, please reconnect your store from Settings > Stores > Reconnect. Nothing is lost, and syncing will restart within an hour. Regarding the product import failing due to too many variants, a product can have at most 100 variants. Please split the product into 2 listings or remove the variants you do not need before importing.",
+      "internalNote": "Customer reported store disconnected and import failure. Account data shows store_status is disconnected and product_variants is 200 (exceeding the 100 limit). Addressed both issues using the store disconnected and variant limit guides."
     },
     {
       "ticket_id": "T165",
@@ -4740,8 +4740,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, thank you for reaching out. We are aware of the unexpected 500 error you and your friend are experiencing with AliExpress imports. Our development team is currently investigating this platform issue, and we will update you as soon as we have more information.",
+      "internalNote": "Platform bug: Unexpected error (500) during AliExpress import. Store connected, under plan limit. Multiple reports received."
     },
     {
       "ticket_id": "T116",
@@ -4769,8 +4769,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, thank you for reaching out. We are aware of the 'Unexpected error (500)' affecting AliExpress imports, and our development team is actively working on a fix for this platform issue. We will update you as soon as we have more information.",
+      "internalNote": "Platform bug detected: Unexpected error (500) with store connected and under plan limit. Multiple customers affected."
     },
     {
       "ticket_id": "T146",
@@ -4798,8 +4798,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello,\n\nThank you for reaching out. We see that you are experiencing the 'Import failed (500)' error when trying to import products today. Our team is aware of this platform issue and is actively working on a resolution. We will update you as soon as we have more information.\n\nBest regards,\nSupport Team",
+      "internalNote": "Customer reported import 500 error; store is connected and account is under the plan limit. Identified as a platform bug (Type 5). Escalating to dev."
     },
     {
       "ticket_id": "T182",
@@ -4827,8 +4827,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello,\n\nWe see that your store connection to AutoDS is currently disconnected, which is why syncing has stopped. \n\nPlease reconnect your store by going to Settings > Stores > Reconnect. Rest assured that nothing is lost, and syncing will automatically restart within an hour of reconnecting.\n\nBest regards,\nSupport Team",
+      "internalNote": "Store status is disconnected with error 'Store connection lost'. Instructed customer to reconnect via Settings > Stores."
     },
     {
       "ticket_id": "T013",
@@ -4856,8 +4856,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, thank you for reaching out. We see the error \"Product unavailable at source\" for your drill set because the supplier has removed or is out of stock of the listing. AutoDS cannot bring the listing back or make Walmart restock it. To resolve this, please replace the supplier by going to Product > Change supplier, or hide the product.",
+      "internalNote": "Supplier removed the product (error: Product unavailable at source). Customer asked to restock Walmart drill set. Advised to change supplier or hide the product per guide."
     },
     {
       "ticket_id": "T183",
@@ -4885,8 +4885,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello,\n\nWe checked your account and see that your store connection has been lost, which is why syncing has stopped. \n\nPlease go to Settings > Stores > Reconnect to reconnect your store. Rest assured that nothing is lost, and syncing will automatically restart within an hour of reconnecting.\n\nBest regards, Support Team",
+      "internalNote": "Store status is disconnected and error_shown is 'Store connection lost'. Advised customer to reconnect via Settings > Stores."
     },
     {
       "ticket_id": "T184",
@@ -4914,8 +4914,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello,\n\nWe checked the account data and found that the import failed because the product has 240 variants, while the maximum allowed per product is 100.\n\nTo resolve this, please split the product into two separate listings or remove the variants you do not need before trying to import again.\n\nBest regards,\nSupport Team",
+      "internalNote": "Import failed due to variant limit (240 variants, max 100). Advised customer to split the product or remove unneeded variants."
     },
     {
       "ticket_id": "T014",
@@ -4943,8 +4943,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, thank you for reaching out. We see that your store's connection is currently lost, which happens when store settings, passwords, or hosting details change. To resolve this, please go to Settings > Stores > Reconnect and reconnect your store. Rest assured, your data is safe and nothing is lost; syncing will restart within an hour of reconnecting.",
+      "internalNote": "Store status is disconnected following a website hosting migration. Instructed the customer to reconnect via Settings > Stores."
     },
     {
       "ticket_id": "T185",
@@ -4972,10 +4972,10 @@
       ],
       "isBilling": false,
       "reconnectAttemptsExhausted": false,
-      "isVague": false,
+      "isVague": true,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello! I noticed your store connection has been lost (Store connection lost). Please note that we cannot accept store access keys or API keys for security reasons. To get your store back online, please reconnect your store from Settings > Stores > Reconnect. Nothing is lost, and syncing will restart within an hour. Could you please let me know if you are still experiencing issues after reconnecting?",
+      "internalNote": "Customer sent an API key. Account data shows store_status is disconnected with error 'Store connection lost'. Advised customer to reconnect via settings and reminded them not to share credentials."
     },
     {
       "ticket_id": "T098",
@@ -5003,8 +5003,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, thank you for reaching out. We have received reports of the 500 error during imports, and our development team is actively investigating the issue on our side. We will update you as soon as we have more information.",
+      "internalNote": "Customer experiencing Import failed (500) with store connected and under plan limit. Identified as a platform bug (Signal: platform_bug). Escalated to dev."
     },
     {
       "ticket_id": "T015",
@@ -5032,8 +5032,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, thank you for reaching out. The import failed because the product has 210 variants (21 colors multiplied by 10 sizes), which exceeds the maximum limit of 100 variants per product. To resolve this, you can either split the product into multiple listings or remove the variants you do not need before trying to import again.",
+      "internalNote": "Import failed due to variant limit (210 variants > max 100). Advised customer to split the product or remove unneeded variants."
     },
     {
       "ticket_id": "T186",
@@ -5061,8 +5061,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello! Based on your account data, your monitoring limit has been reached, as you currently have 2,648 products in monitoring against your plan limit of 2,000. Because of this, monitoring for your newer items has been paused. To resolve this, you can either remove some products from monitoring to get back under your limit, or upgrade your plan directly from Settings > Plan in the app.",
+      "internalNote": "Customer reported CJ sync issue for new items. Account data shows monitoring limit exceeded (2,648 / 2,000 limit), indicating monitoring paused for newer products due to plan limit."
     },
     {
       "ticket_id": "T187",
@@ -5090,8 +5090,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, \n\nI checked your account and see that your monitoring is paused for 31 products because you have exceeded your plan limit of 200 products (you currently have 231 in monitoring). As a result, your newest products have stopped updating while the older ones are still working.\n\nTo resolve this, you can either remove some products from monitoring to get back under your limit, or upgrade your plan by going to Settings > Plan.\n\nBest regards,\nSupport Team",
+      "internalNote": "Customer reported newest products stopped updating. Account data shows products_in_monitoring (231) exceeds plan_product_limit (200) with error 'Monitoring paused for 31 products (plan limit)'. Advised to upgrade plan or remove products."
     },
     {
       "ticket_id": "T088",
@@ -5119,8 +5119,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, thank you for reaching out. Although you have 100 variants, our system shows an 'Import failed (500)' error while your store is connected and under the plan limit. This is a known platform issue on our end rather than a variant limit problem. Our development team is aware and investigating the error. We will update you as soon as this is resolved.",
+      "internalNote": "Customer asked about a 100-variant limit, but account data shows error 'Import failed (500)' with store connected and under plan limit. Handled as a platform bug (Type 5) per guide."
     },
     {
       "ticket_id": "T016",
@@ -5148,8 +5148,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, \n\nI checked your account data and noticed that your products in monitoring (1,030) currently exceed your plan limit (1,000). When this happens, monitoring is paused for your newest products while the older ones continue working, which is why your recent sales included out-of-stock items.\n\nTo fix this, you can either remove some products from monitoring to get back under your limit, or upgrade your plan from Settings > Plan in the app.",
+      "internalNote": "Customer reported stock not updating for newest products. Account data confirms products_in_monitoring (1030) exceeds plan_product_limit (1000). Advised customer to remove products or upgrade their plan."
     },
     {
       "ticket_id": "T188",
@@ -5177,8 +5177,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello,\n\nI checked your account, and the error shown for this product is \"Product unavailable at source\". This means the supplier removed the listing or it is out of stock with no return date.\n\nAutoDS cannot bring the listing back. You will need to replace the supplier by going to Product > Change supplier, or hide the product. Stock stays at 0 so nobody can order something that cannot be fulfilled.",
+      "internalNote": "Customer asked about out of stock resistance bands. Account data shows error \"Product unavailable at source\" due to supplier removal. Advised customer to change supplier or hide the product."
     },
     {
       "ticket_id": "T189",
@@ -5206,8 +5206,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": true,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, it looks like your monitoring is currently paused because you have 220 products in monitoring, which exceeds your plan limit of 200. You can either remove products from monitoring to get under the limit, or upgrade your plan from Settings > Plan. Could you please let me know if this resolves the issue?",
+      "internalNote": "Customer message was vague ('not working'). Account data shows products_in_monitoring (220) exceeds plan_product_limit (200)."
     },
     {
       "ticket_id": "T190",
@@ -5235,8 +5235,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello,\n\nWe see that your store connection to AutoDS has been lost, which matches the error and status on your account. This typically happens when permissions or credentials are changed on your store platform.\n\nTo resolve this, please go to Settings > Stores > Reconnect and reconnect your store. None of your data or settings are lost, and syncing will automatically restart within an hour.\n\nBest regards,\nSupport Team",
+      "internalNote": "Store status is disconnected due to modified Shopify permissions; guided customer to reconnect via Settings > Stores."
     },
     {
       "ticket_id": "T017",
@@ -5264,8 +5264,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, thank you for reaching out. We have received your report regarding the price monitoring showing 'last checked 9 days ago' for your products. Our development team is aware of this issue and is actively looking into it. We will keep you updated as soon as we have more information.",
+      "internalNote": "Customer reports price monitoring halted across all products and suppliers. Store is connected, under plan limit, showing Unexpected error (500) / platform bug signal. Escalating to dev."
     },
     {
       "ticket_id": "T191",
@@ -5293,8 +5293,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello,\n\nWe see the error \"Product unavailable at source\" for your cat water fountain, which means the supplier has removed the listing or it is out of stock with no return date. \n\nPlease note that AutoDS cannot contact the supplier or bring the listing back. You will need to either replace the supplier by going to Product > Change supplier, or hide the product in your store.",
+      "internalNote": "Customer asked to relist product on AliExpress. Account data shows error 'Product unavailable at source' due to supplier removing the listing. Instructed customer to change supplier or hide the product."
     },
     {
       "ticket_id": "T067",
@@ -5322,8 +5322,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, thank you for reaching out. We are aware of the 'Unexpected error (500)' you are seeing when trying to import products today, and our development team is currently looking into it. We will update you as soon as we have more information.",
+      "internalNote": "Platform bug: customer experiencing 'Unexpected error (500)' during product import on Shopify with Walmart supplier. Store is connected and under plan limit."
     },
     {
       "ticket_id": "T018",
@@ -5353,8 +5353,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello Lucy,\n\nI checked your account data and see the error \"Product unavailable at source\" for this item, which happens when the supplier removes the listing or it is out of stock with no date.\n\nAutoDS cannot bring the listing back. Please replace the supplier by going to Product > Change supplier, or hide the product. Stock stays at 0 so nobody can order something that cannot be fulfilled.\n\nPlease note that we cannot call you directly, but we are happy to assist you right here in this ticket.\n\nBest regards,\nSupport Team",
+      "internalNote": "Supplier removed product (error: Product unavailable at source). Customer asked if it is coming back; reminded not to promise restocks. Redacted phone number handled."
     },
     {
       "ticket_id": "T192",
@@ -5382,8 +5382,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "fr",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Bonjour,\n\nNous avons vérifié votre compte et constatons l'erreur \"Product unavailable at source\" pour ce produit avec le fournisseur CJ. Cela signifie que le fournisseur a retiré l'article ou qu'il est en rupture de stock définitive.\n\nAutoDS ne peut pas rétablir l'annonce d'origine. Vous devez remplacer le fournisseur en allant dans Product > Change supplier, ou masquer le produit. Le stock reste à 0 pour éviter toute commande d'un article introuvable.\n\nN'hésitez pas si vous avez d'autres questions.",
+      "internalNote": "Product unavailable at source with CJ supplier. Customer asked for restock date; informed them supplier removed the product and stock will stay at 0, no restock promise made."
     },
     {
       "ticket_id": "T193",
@@ -5411,8 +5411,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, thank you for reaching out. We are aware of the Import failed (500) error you are experiencing during imports. Our development team has been notified and is actively investigating the issue. We will update you as soon as we have more information.",
+      "internalNote": "Customer reports Import failed (500) with store connected and under plan limit. Platform bug ticket routed to dev."
     },
     {
       "ticket_id": "T019",
@@ -5440,8 +5440,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello! We see that your store's connection to AutoDS has been lost, which matches the error 'Store connection lost'. This usually happens if the app was uninstalled or if permissions, passwords, or the host changed on your platform.\n\nPlease reconnect your store by going to Settings > Stores > Reconnect. Rest assured that nothing is lost, and syncing will automatically restart within an hour.",
+      "internalNote": "Store is disconnected due to uninstallation or permission change. Advised the customer to reconnect via Settings > Stores > Reconnect."
     },
     {
       "ticket_id": "T137",
@@ -5469,8 +5469,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, thank you for reaching out. We see the unexpected 500 error you are experiencing with your imports on eBay. Our development team has been notified of this issue and is actively working on a fix. We will update you as soon as we have more information.",
+      "internalNote": "Platform bug: customer experiencing unexpected error (500) on eBay with store connected and under plan limit. Routed to dev."
     },
     {
       "ticket_id": "T194",
@@ -5498,8 +5498,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello,\n\nWe see that your eBay store connection has been lost. To fix this, please go to Settings > Stores > Reconnect and reconnect your store. Please rest assured that nothing is lost, and syncing will automatically restart within an hour.\n\nBest regards,\nSupport Team",
+      "internalNote": "Store status is disconnected with error 'Store connection lost'. Advised customer to reconnect via Settings > Stores > Reconnect."
     },
     {
       "ticket_id": "T070",
@@ -5527,8 +5527,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello! We are aware of this issue and our development team is currently looking into the unexpected 500 errors occurring with Walmart imports. We will update you as soon as we have more information.",
+      "internalNote": "Platform bug: Walmart imports failing with 500 error, store is connected and under plan limit. Handled as a tech ticket."
     },
     {
       "ticket_id": "T074",
@@ -5556,8 +5556,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, thank you for reaching out. We are aware of the 'Unexpected error (500)' you are encountering while importing today. This is a known platform issue currently being investigated by our development team, and we will update you as soon as it is resolved.",
+      "internalNote": "Customer experiencing Unexpected error (500) during imports on eBay/Temu. Store is connected and under plan limits. Platform bug identified."
     },
     {
       "ticket_id": "T195",
@@ -5585,8 +5585,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello,\n\nWe checked your account data and found the cause of the import error: the product you are trying to import has 300 variants, which exceeds the maximum limit of 100 variants per product.\n\nTo resolve this, please split the product into two separate listings or remove the variants you do not need before importing again.\n\nBest regards,\nSupport Team",
+      "internalNote": "Customer reported import error. Account data shows error 'Import failed: too many variants (max 100)' with 300 product variants, exceeding the 100 limit."
     },
     {
       "ticket_id": "T065",
@@ -5614,8 +5614,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, thank you for reaching out. We see that you are encountering an 'Import failed (500)' error when trying to import products. This is a known issue currently being investigated by our development team. We will follow up with you as soon as we have an update.",
+      "internalNote": "Customer experiencing a platform bug with error 'Import failed (500)' while store is connected and under plan limit. Routed to dev team."
     },
     {
       "ticket_id": "T196",
@@ -5643,8 +5643,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello,\n\nWe see that the supplier has removed this product, which is why it is showing as unavailable at the source. AutoDS cannot bring the listing back once the supplier has removed it.\n\nTo resolve this, please replace the supplier by going to Product > Change supplier, or hide the product from your store. Stock will remain at 0 so that no unfulfillable orders can be placed.",
+      "internalNote": "Supplier removed the product (error: Product unavailable at source); advised customer to change supplier or hide the product."
     },
     {
       "ticket_id": "T020",
@@ -5672,8 +5672,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, the error \"Product unavailable at source\" means that the supplier has removed the listing or it is out of stock with no date. AutoDS cannot bring the listing back. Please replace the supplier by going to Product > Change supplier, or hide the product.",
+      "internalNote": "Customer asked about a product unavailable at source due to supplier removal; instructed them to replace the supplier or hide the product per guide."
     },
     {
       "ticket_id": "T197",
@@ -5701,8 +5701,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "I have routed this to our Billing team for review.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, thank you for reaching out. Questions about billing and card updates are handled directly by our Billing team. I am routing this ticket to them, and they will assist you shortly with updating your payment details.",
+      "internalNote": "Customer is asking about payment renewal and card update. As this is a billing inquiry, the ticket is being routed to the Billing team per guidelines."
     },
     {
       "ticket_id": "T198",
@@ -5730,8 +5730,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "I have routed this to our Billing team for review.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello! Questions regarding your plan price, charges, and billing go directly to our Billing team. I am routing this ticket to them right now, and a billing specialist will reach out to assist you shortly.",
+      "internalNote": "Customer is asking about a plan price increase, which is a billing inquiry. Routing ticket to the Billing team per guidelines."
     },
     {
       "ticket_id": "T199",
@@ -5759,8 +5759,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, \n\nWe checked your account data and noticed that your monitored products (595) currently exceed your plan's product limit (500). Because of this, monitoring has been paused for your newest products, while your older products continue to update normally.\n\nTo resolve this, you can either remove some products from monitoring to get back under your limit, or upgrade your plan by going to Settings > Plan in the app.\n\nBest regards,\nSupport Team",
+      "internalNote": "Customer reported newest products stopped updating prices from AliExpress while old ones work. Account data shows products_in_monitoring (595) exceeds plan_product_limit (500), confirming plan limit issue #4."
     },
     {
       "ticket_id": "T200",
@@ -5788,8 +5788,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, I checked your account and noticed that monitoring is currently paused for 8 products because you have reached your plan limit of 200 products (you currently have 208 in monitoring). When this happens, the newest products above the limit are paused while older ones continue to update. To fix this, you can either remove some products from monitoring to get back under your limit, or upgrade your plan by going to Settings > Plan.",
+      "internalNote": "Customer reported newest products from Walmart not updating while old ones work. Account data shows monitoring is paused for 8 products due to plan limit (208 in monitoring vs 200 plan limit). Advised customer to remove products or upgrade their plan."
     },
     {
       "ticket_id": "T037",
@@ -5817,8 +5817,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, thank you for reaching out. We are aware of the 'Unexpected error (500)' you are encountering while importing today. This is a known platform issue currently being investigated by our development team, and we will update you as soon as it is resolved.",
+      "internalNote": "Platform bug: customer experiencing 500 error on imports, store is connected and under plan limit."
     },
     {
       "ticket_id": "T036",
@@ -5846,8 +5846,8 @@
       "reconnectAttemptsExhausted": false,
       "isVague": false,
       "language": "en",
-      "draftReply": "Thanks for contacting us. Please follow the relevant steps in the support guide; our team can help if the issue continues.",
-      "internalNote": "Offline dry-run stub; review before sending."
+      "draftReply": "Hello, thank you for reaching out. We are aware of the Unexpected error (500) you are experiencing with your imports and our development team is currently looking into it. We will update you as soon as we have more information.",
+      "internalNote": "Customer reported unexpected error 500 on imports while store is connected and under plan limit. Platform bug signal identified."
     }
   ]
 }
