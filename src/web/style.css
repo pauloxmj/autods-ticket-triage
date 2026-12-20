@@ -97,4 +97,5 @@ body {
   border-radius: 999px;
   background: var(--input);
   background-clip: padding-box;
+  cursor: pointer;
 }

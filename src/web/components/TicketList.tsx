@@ -29,7 +29,7 @@ export function TicketList({
             key={ticket.ticket_id}
             aria-current={active ? "true" : undefined}
             onClick={() => onOpen(ticket.ticket_id)}
-            className={`w-full border-l-2 p-4 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring ${active ? "border-l-ring bg-accent/60" : "border-l-transparent hover:bg-muted/50"}`}
+            className={`w-full cursor-pointer border-l-2 p-4 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring ${active ? "border-l-ring bg-accent/60" : "border-l-transparent hover:bg-muted/50"}`}
           >
             <div className="flex items-center gap-2">
               <span className="font-mono text-xs font-semibold text-foreground">
