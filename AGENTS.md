@@ -33,4 +33,4 @@ Run and pass all applicable checks before reporting done:
 1. `pnpm typecheck`
 2. `pnpm lint`
 3. `pnpm test`
-4. `pnpm triage -- --out /tmp/triage-stub.json && pnpm eval -- --in /tmp/triage-stub.json --out /tmp/eval-stub.md` (when pipeline or schemas change; do not overwrite committed `output/triage_results.json` with stub data)
+4. `pnpm triage -- --in data/tickets.csv --out /tmp/triage-stub.json && pnpm eval -- --in /tmp/triage-stub.json --out /tmp/eval-stub.md` (when pipeline or schemas change; `data/tickets.csv` is an optional local input; never overwrite committed `output/triage_results.json` with stub data)

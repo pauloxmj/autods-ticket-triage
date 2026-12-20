@@ -22,7 +22,7 @@ pnpm typecheck && pnpm lint && pnpm test
 pnpm triage -- --out /tmp/stub.json && pnpm eval -- --in /tmp/stub.json --out /tmp/stub-eval.md
 ```
 
-The first command opens the committed 200-ticket `gemini-3.5-flash-lite` result without an API key. Triage defaults to the offline stub. The stub command writes to `/tmp` so it cannot replace the committed Gemini output. See [Running with Anthropic Claude or Google Gemini](#running-with-anthropic-claude-or-google-gemini) below for provider setup and other run options.
+The first command opens the committed, redacted 200-ticket `gemini-3.5-flash-lite` result without an API key. Raw `data/tickets.csv` is intentionally excluded from Git to avoid committing customer input; keep your local copy in `data/` or provide another path with `--in`. Triage defaults to the offline stub. The stub command writes to `/tmp` so it cannot replace the committed Gemini output. See [Running with Anthropic Claude or Google Gemini](#running-with-anthropic-claude-or-google-gemini) below for provider setup and other run options.
 
 ## Running with Anthropic Claude or Google Gemini
 
@@ -31,14 +31,10 @@ The first command opens the committed 200-ticket `gemini-3.5-flash-lite` result 
 No API key is needed:
 
 ```sh
-pnpm triage && pnpm eval
-```
-
-To keep a local run from replacing the committed output, write it under `/tmp` and evaluate that file:
-
-```sh
 pnpm triage -- --out /tmp/stub.json && pnpm eval -- --in /tmp/stub.json --out /tmp/stub-eval.md
 ```
+
+The committed redacted `output/triage_results.json` lets the demo open immediately. Raw `data/tickets.csv` is intentionally excluded from Git; the default CLI input is a local `data/tickets.csv` file.
 
 ### Anthropic Claude API
 
@@ -48,7 +44,7 @@ Start with a 20-ticket smoke test, or run the full 200-ticket batch:
 
 ```sh
 pnpm triage -- --only-labels --out /tmp/claude-20.json && pnpm eval -- --in /tmp/claude-20.json --out /tmp/claude-20.md
-pnpm triage && pnpm eval
+pnpm triage -- --out /tmp/claude-all.json && pnpm eval -- --in /tmp/claude-all.json --out /tmp/claude-all.md
 ```
 
 `AnthropicClient` uses native `fetch`, forced `submit_triage` tool use for strict JSON, ephemeral prompt caching on the guide block, and automatic per-ticket USD cost calculation.
@@ -58,8 +54,19 @@ pnpm triage && pnpm eval
 Set `LLM_PROVIDER=gemini`, `GEMINI_API_KEY=<your-key>`, `GEMINI_MODEL=gemini-3.5-flash-lite`, `LLM_CONCURRENCY=1`, and `LLM_DELAY_MS=4500` to pace requests for the free tier. Then run:
 
 ```sh
-pnpm triage && pnpm eval
+pnpm triage -- --out /tmp/gemini-run.json && pnpm eval -- --in /tmp/gemini-run.json --out /tmp/gemini-run.md
 ```
+
+### Test with your own CSV or JSON
+
+- **In the UI:** Click **Load CSV / JSON** in the header. A `.csv` is redacted and triaged locally in the browser with deterministic account rules and offline stub drafts. You can also load a `triage_results.json` produced by a live Claude or Gemini CLI run.
+- **In the CLI:** Place `tickets.csv` at `data/tickets.csv`, or pass a path explicitly:
+
+  ```sh
+  pnpm triage -- --in ./my-tickets.csv --out /tmp/out.json
+  ```
+
+  `data/tickets.csv` stays local and is ignored by Git to avoid committing raw customer input.
 
 ## Evaluation and measured run
 

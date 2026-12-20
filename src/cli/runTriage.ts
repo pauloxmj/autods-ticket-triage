@@ -14,9 +14,20 @@ import { runTriagePipeline } from "./pipeline.js";
 
 async function loadTickets(
   root: string,
+  inputPath: string,
   onlyLabels: boolean,
 ): Promise<TicketRow[]> {
-  const rows = parse(await readFile(`${root}/data/tickets.csv`, "utf8"), {
+  let input: string;
+  try {
+    input = await readFile(inputPath, "utf8");
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
+    throw new TriageError(
+      "CSV_INVALID",
+      `Input CSV not found at ${inputPath}. Pass --in <path/to/tickets.csv> or place tickets.csv in data/.`,
+    );
+  }
+  const rows = parse(input, {
     columns: true,
     skip_empty_lines: true,
     trim: true,
@@ -42,16 +53,19 @@ async function loadTickets(
 }
 
 function parseArgs(args: string[]) {
+  let input: string | undefined;
   let out: string | undefined;
   let onlyLabels = false;
   for (let i = 0; i < args.length; i += 1) {
     if (args[i] === "--") continue;
-    if (args[i] === "--only-labels") onlyLabels = true;
+    if (args[i] === "--in" && args[i + 1]) {
+      input = args[++i];
+    } else if (args[i] === "--only-labels") onlyLabels = true;
     else if (args[i] === "--out" && args[i + 1]) {
       out = args[++i];
     } else throw new Error(`Unknown or incomplete argument: ${args[i]}`);
   }
-  return { out, onlyLabels };
+  return { input, out, onlyLabels };
 }
 function integerSetting(
   value: string | undefined,
@@ -69,7 +83,8 @@ async function main() {
   const root = process.cwd();
   const args = parseArgs(process.argv.slice(2));
   const provider = process.env.LLM_PROVIDER?.trim() || "stub";
-  const tickets = await loadTickets(root, args.onlyLabels);
+  const inputPath = resolve(root, args.input ?? "data/tickets.csv");
+  const tickets = await loadTickets(root, inputPath, args.onlyLabels);
   const guideMarkdown = await readFile(
     `${root}/data/product-issues-guide.md`,
     "utf8",

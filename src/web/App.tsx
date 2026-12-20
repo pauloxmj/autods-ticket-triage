@@ -5,6 +5,8 @@ import { HeaderBar } from "@/web/components/HeaderBar";
 import { type KpiAction, KpiStrip } from "@/web/components/KpiStrip";
 import { TicketDetail } from "@/web/components/TicketDetail";
 import { TicketList } from "@/web/components/TicketList";
+import { Alert, AlertDescription, AlertTitle } from "@/web/components/ui/alert";
+import { Button } from "@/web/components/ui/button";
 import { Card } from "@/web/components/ui/card";
 import {
   type DashboardRole,
@@ -12,6 +14,8 @@ import {
   ticketsForRole,
   visibleTickets,
 } from "@/web/filters";
+import { parseUploadedFile } from "@/web/lib/importData";
+import { X } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import dashboardData from "../../output/triage_results.json" with {
   type: "json",
@@ -19,7 +23,17 @@ import dashboardData from "../../output/triage_results.json" with {
 
 const dashboard = dashboardData as TriageOutput;
 type MobileView = "list" | "detail";
+type DataSource = {
+  kind: "committed" | "csv" | "json";
+  fileName?: string;
+};
 export function App() {
+  const [activeData, setActiveData] = useState<TriageOutput>(dashboard);
+  const [dataSource, setDataSource] = useState<DataSource>({
+    kind: "committed",
+  });
+  const [importError, setImportError] = useState("");
+  const [showCsvInfo, setShowCsvInfo] = useState(true);
   const [role, setRole] = useState<DashboardRole>("Team Lead");
   const [filters, setFilters] = useState<QueueFilters>({
     search: "",
@@ -30,15 +44,15 @@ export function App() {
   const [mobileView, setMobileView] = useState<MobileView>("list");
   const [drafts, setDrafts] = useState<Record<string, string>>({});
   const roleTickets = useMemo(
-    () => ticketsForRole(dashboard.tickets, role),
-    [role],
+    () => ticketsForRole(activeData.tickets, role),
+    [activeData, role],
   );
   const shownTickets = useMemo(
-    () => visibleTickets(dashboard.tickets, role, filters),
-    [role, filters],
+    () => visibleTickets(activeData.tickets, role, filters),
+    [activeData, role, filters],
   );
   const [openedId, setOpenedId] = useState(
-    dashboard.tickets[0]?.ticket_id ?? "",
+    activeData.tickets[0]?.ticket_id ?? "",
   );
   useEffect(() => {
     if (!shownTickets.some((ticket) => ticket.ticket_id === openedId))
@@ -99,6 +113,40 @@ export function App() {
     const nextTicket = shownTickets[activeIndex + offset];
     if (nextTicket) setOpenedId(nextTicket.ticket_id);
   }
+  async function handleFileUpload(file: File) {
+    try {
+      const result = await parseUploadedFile(file.name, await file.text());
+      setActiveData(result.data);
+      setDataSource({ kind: result.source, fileName: file.name });
+      setImportError("");
+      setShowCsvInfo(result.source === "csv");
+      setRole("Team Lead");
+      setFilters({
+        search: "",
+        issueType: "",
+        whoActs: "",
+        redactedOnly: false,
+      });
+      setDrafts({});
+      setMobileView("list");
+      setOpenedId(result.data.tickets[0]?.ticket_id ?? "");
+    } catch (error) {
+      setImportError(
+        error instanceof Error ? error.message : "Unable to load this file.",
+      );
+    }
+  }
+  function resetData() {
+    setActiveData(dashboard);
+    setDataSource({ kind: "committed" });
+    setImportError("");
+    setShowCsvInfo(true);
+    setRole("Team Lead");
+    setFilters({ search: "", issueType: "", whoActs: "", redactedOnly: false });
+    setDrafts({});
+    setMobileView("list");
+    setOpenedId(dashboard.tickets[0]?.ticket_id ?? "");
+  }
   function filterFromKpi(action: KpiAction) {
     const base = {
       ...filters,
@@ -130,10 +178,56 @@ export function App() {
       <HeaderBar
         role={role}
         roleCount={roleTickets.length}
-        total={dashboard.tickets.length}
-        model={dashboard.meta.model}
+        total={activeData.tickets.length}
+        model={activeData.meta.model}
+        sourceLabel={
+          dataSource.kind === "committed"
+            ? undefined
+            : `${dataSource.kind.toUpperCase()}: ${dataSource.fileName}`
+        }
+        onFileUpload={handleFileUpload}
+        onResetData={dataSource.kind === "committed" ? undefined : resetData}
         onRoleChange={changeRole}
       />
+      {importError && (
+        <Alert variant="destructive">
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <AlertTitle>Unable to load file</AlertTitle>
+              <AlertDescription>{importError}</AlertDescription>
+            </div>
+            <Button
+              variant="ghost"
+              size="icon"
+              aria-label="Dismiss file error"
+              onClick={() => setImportError("")}
+            >
+              <X className="size-4" />
+            </Button>
+          </div>
+        </Alert>
+      )}
+      {dataSource.kind === "csv" && showCsvInfo && (
+        <div className="flex items-start justify-between gap-3 rounded-xl border border-sky-500/30 bg-sky-50 p-3 text-sm text-sky-950 dark:bg-sky-950/30 dark:text-sky-100">
+          <div>
+            <p className="font-medium">CSV triaged locally in this browser.</p>
+            <p className="mt-1 text-xs text-sky-900/80 dark:text-sky-100/80">
+              Sensitive values were redacted in memory. Deterministic account
+              rules and offline stub drafts were used. For live Claude/Gemini
+              drafts, run <code>pnpm triage -- --in &lt;file.csv&gt;</code> and
+              load the resulting JSON here.
+            </p>
+          </div>
+          <Button
+            variant="ghost"
+            size="icon"
+            aria-label="Dismiss CSV information"
+            onClick={() => setShowCsvInfo(false)}
+          >
+            <X className="size-4" />
+          </Button>
+        </div>
+      )}
       <KpiStrip
         kpis={dashboardKpis(roleTickets)}
         bugs={summary}
