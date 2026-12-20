@@ -6,6 +6,7 @@ import { SYSTEM_INSTRUCTION, buildUserMessage } from "./types.js";
 export type ModelRates = {
   inputPerMillion: number;
   outputPerMillion: number;
+  cacheReadMultiplier?: number;
 };
 export type AnthropicClientOptions = {
   apiKey: string;
@@ -45,14 +46,46 @@ const toolSchema = {
 
 export function resolveAnthropicRates(model: string): ModelRates {
   if (model.startsWith("claude-haiku-5-5"))
-    return { inputPerMillion: 0.1, outputPerMillion: 0.5 };
+    return {
+      inputPerMillion: 0.1,
+      outputPerMillion: 0.5,
+      cacheReadMultiplier: 0.1,
+    };
   if (model.startsWith("claude-haiku-4-5"))
-    return { inputPerMillion: 1, outputPerMillion: 5 };
-  if (model.startsWith("claude-3-5-haiku"))
-    return { inputPerMillion: 0.8, outputPerMillion: 4 };
+    return {
+      inputPerMillion: 1,
+      outputPerMillion: 5,
+      cacheReadMultiplier: 0.1,
+    };
+  if (model.startsWith("claude-sonnet-5-5"))
+    return {
+      inputPerMillion: 2,
+      outputPerMillion: 10,
+      cacheReadMultiplier: 0.05,
+    };
+  if (model.startsWith("claude-opus-5-5"))
+    return {
+      inputPerMillion: 4,
+      outputPerMillion: 20,
+      cacheReadMultiplier: 0.05,
+    };
+  if (model.startsWith("claude-fable-5-2"))
+    return {
+      inputPerMillion: 8,
+      outputPerMillion: 40,
+      cacheReadMultiplier: 0.025,
+    };
   if (model.startsWith("claude-sonnet-4"))
-    return { inputPerMillion: 3, outputPerMillion: 15 };
-  return { inputPerMillion: 0, outputPerMillion: 0 };
+    return {
+      inputPerMillion: 3,
+      outputPerMillion: 15,
+      cacheReadMultiplier: 0.1,
+    };
+  return {
+    inputPerMillion: 0,
+    outputPerMillion: 0,
+    cacheReadMultiplier: 0.1,
+  };
 }
 
 function parseRetryAfter(value: string | null, now = Date.now()) {
@@ -168,13 +201,14 @@ function responseUsage(
   const output = usage?.output_tokens ?? 0;
   const inputRate = rates.inputPerMillion / 1_000_000;
   const outputRate = rates.outputPerMillion / 1_000_000;
+  const cacheReadMultiplier = rates.cacheReadMultiplier ?? 0.1;
   return {
     inputTokens: input + creation + read,
     outputTokens: output,
     costUsd:
       input * inputRate +
       creation * inputRate * 1.25 +
-      read * inputRate * 0.1 +
+      read * inputRate * cacheReadMultiplier +
       output * outputRate,
   };
 }

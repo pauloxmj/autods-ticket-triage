@@ -24,17 +24,58 @@ pnpm triage && pnpm eval
 
 The first command opens the committed 200-ticket `gemini-3.5-flash-lite` result without an API key. Triage defaults to the offline stub. To run Gemini, copy `.env.example` to `.env`, add a Google AI Studio key, set `LLM_PROVIDER=gemini`, then run the same triage command. `pnpm triage -- --only-labels` runs the 20 labeled tickets; `--out <path>` selects an output file. The eval command supports `--in <path>` and `--out <path>`.
 
+## Running with Anthropic Claude or Google Gemini
+
+### Offline stub (default)
+
+No API key is needed:
+
+```sh
+pnpm triage && pnpm eval
+```
+
+To keep a local run from replacing the committed output, write it under `/tmp` and evaluate that file:
+
+```sh
+pnpm triage -- --out /tmp/stub.json && pnpm eval -- --in /tmp/stub.json --out /tmp/stub-eval.md
+```
+
+### Anthropic Claude API
+
+Copy `.env.example` to `.env` and set `LLM_PROVIDER=anthropic`, `ANTHROPIC_API_KEY=<your-key>`, and `ANTHROPIC_MODEL=claude-haiku-5-5`. You can also choose `claude-sonnet-5-5`, `claude-opus-5-5`, or `claude-haiku-4-5`. Optionally set `LLM_CONCURRENCY=5` and custom `ANTHROPIC_INPUT_COST_PER_M` / `ANTHROPIC_OUTPUT_COST_PER_M` rates.
+
+Start with a 20-ticket smoke test, or run the full 200-ticket batch:
+
+```sh
+pnpm triage -- --only-labels --out /tmp/claude-20.json && pnpm eval -- --in /tmp/claude-20.json --out /tmp/claude-20.md
+pnpm triage && pnpm eval
+```
+
+`AnthropicClient` uses native `fetch`, forced `submit_triage` tool use for strict JSON, ephemeral prompt caching on the guide block, and automatic per-ticket USD cost calculation.
+
+### Google Gemini API
+
+Set `LLM_PROVIDER=gemini`, `GEMINI_API_KEY=<your-key>`, `GEMINI_MODEL=gemini-3.5-flash-lite`, `LLM_CONCURRENCY=1`, and `LLM_DELAY_MS=4500` to pace requests for the free tier. Then run:
+
+```sh
+pnpm triage && pnpm eval
+```
+
 ## Evaluation and measured run
 
 The saved Gemini run processed 200 synthetic exercise tickets with 265,045 input tokens and 31,938 output tokens. Spend recorded by the free tier was $0.0000. On `data/lead_labels.csv`, all 20 labels matched on issue type, action owner, and combined result. The comparison table includes token and cost telemetry.
 
 The 200-draft review found no classification errors, but found wording issues: T152’s draft omitted one action in a three-issue ticket; T011 and T173 mentioned Billing routing alongside the Settings > Plan self-serve instruction; T161 had a minor “Reconnected” typo. The resolver still recorded the correct classifications and guide lines. This is why draft QA remains part of the review loop.
 
+### Recommended Claude model & estimated cost
+
+The committed 200-ticket output used Gemini’s free tier because no Anthropic API key was available. The `AnthropicClient` is built and unit-tested for immediate drop-in use. Claude Haiku 5.5 is recommended at an estimated **$0.0425 per 200-ticket run**, or **$3.19/month base / $3.34/month with a 5% buffer** at 500 tickets per day. This estimate applies Claude rates to Gemini’s measured token volume, so provider tokenizer differences may shift the actual cost; see the methodology and comparison in [docs/plan-and-cost.md](docs/plan-and-cost.md).
+
 ## AI use and verification
 
 AI tools assisted with architecture and PRD review, TypeScript/React implementation in VS Code, and the `gemini-3.5-flash-lite` run over the synthetic 200-ticket dataset. Provider output does not own issue classification or routing; deterministic code does.
 
-Verification performed: strict TypeScript typecheck; Biome lint; nine Vitest suites, including dataset-backed secret redaction and all seven narrative password-change guards; 20/20 lead-label evaluation; serialized-output checks for secret/email leakage; manual review of all 200 drafts; and a production Vite build. The Google AI Studio free tier was used only because the exercise data is synthetic. Production use should follow the paid-provider privacy, retention, and RBAC plan in Part 1.
+Verification performed: strict TypeScript typecheck; Biome lint; ten Vitest suites, including dataset-backed secret redaction and all seven narrative password-change guards; 20/20 lead-label evaluation; serialized-output checks for secret/email leakage; manual review of all 200 drafts; and a production Vite build. The Google AI Studio free tier was used only because the exercise data is synthetic. Production use should follow the paid-provider privacy, retention, and RBAC plan in Part 1.
 
 **What works:** Deterministic multi-issue triage, pre-LLM redaction, 20/20 labeled classification/owner agreement, and a clickable role-scoped mockup over 200 tickets.
 **Biggest risk:** A correct diagnosis can still produce incomplete or inconsistent draft prose; keep human review and sampled QA in the loop.

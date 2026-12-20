@@ -50,15 +50,24 @@ Customer PII is handled separately from credentials: `customer_email` and `custo
 
 ## Cost at 500 tickets per day
 
-The production recommendation is **Claude Haiku 5.5** at $0.10 input and $0.50 output per million tokens. Observed averages were 1,325.2 input and 159.7 output tokens per ticket.
+### Recommended model
 
-`((1,325.2 / 1,000,000) × $0.10 + (159.7 / 1,000,000) × $0.50) = $0.000212/ticket` (approximately $0.000223 with a 5% retry buffer). At 500 tickets/day and 15,000/month, that is **$0.106/day**, **$3.19/month base**, or **$3.34/month buffered**.
+**Claude Haiku 5.5 (`claude-haiku-5-5`)** is the recommended model at **$0.10 / 1M input tokens** and **$0.50 / 1M output tokens** for prompts up to 100K tokens. Our measured prompts average about 1.3K input tokens. Since deterministic code in `src/core/` owns issue classification, thresholds, and routing, the model only extracts narrow text modifiers and drafts concise replies; Haiku 5.5 is the best speed-to-cost fit for that work. Rates are from [Anthropic’s Claude API pricing](https://claude.com/pricing#api), checked December 2026.
 
-| Model | Base/month | With 5% buffer/month |
-|---|---:|---:|
-| Claude Haiku 5.5 | $3.19 | $3.34 |
-| Gemini 3.1 Flash-Lite | $8.56 | $8.99 |
-| GPT-5 mini | $9.76 | $10.25 |
-| Paid Gemini 3.5 Flash-Lite (measured model) | $11.95 | $12.55 |
+The measured 200-ticket Gemini run used **265,045 input tokens and 31,938 output tokens** (1,325.2 input and 159.7 output tokens per ticket). These totals are applied directly to each model’s standard uncached rates:
 
-The test run itself cost **$0.0000** on the free tier. At measured token volume, paid-tier equivalents are about $0.1594 for Gemini 3.5 Flash-Lite or $0.0425 for Claude Haiku 5.5 per 200-ticket run. The injected `LlmClient` keeps provider switching to an adapter/configuration change. A multi-turn chatbot at roughly 2.5× tokens would cost about $7.98/month on Haiku before infrastructure; basic hosting and managed PostgreSQL add approximately $20–$50/month.
+| Claude API model | Input / output per 1M | 200 tickets | 500 tickets/day | 15,000/month base | +5% buffer/month |
+|---|---:|---:|---:|---:|---:|
+| Haiku 5.5 (`claude-haiku-5-5`) | $0.10 / $0.50 | $0.0425 | $0.1062 | $3.19 | $3.34 |
+| Haiku 4.5 (`claude-haiku-4-5`) | $1.00 / $5.00 | $0.4247 | $1.0618 | $31.86 | $33.45 |
+| Sonnet 5.5 (`claude-sonnet-5-5`) | $2.00 / $10.00 | $0.8495 | $2.1237 | $63.71 | $66.90 |
+| Opus 5.5 (`claude-opus-5-5`) | $4.00 / $20.00 | $1.6989 | $4.2474 | $127.42 | $133.79 |
+| Fable 5.2 (`claude-fable-5-2`) | $8.00 / $40.00 | $3.3979 | $8.4947 | $254.84 | $267.58 |
+
+### Cost estimation methodology & disclaimer
+
+- **Why Gemini was used for the live benchmark:** Anthropic API access and credits were not available for this exercise. The live run used Google AI Studio’s free tier with `gemini-3.5-flash-lite`, so recorded spend was **$0.0000**. The tickets contain synthetic exercise data only.
+- **How Claude costs were estimated:** Anthropic’s published [Claude API list rates](https://claude.com/pricing#api) were applied to the measured Gemini token totals as a cross-provider proxy. The baseline assumes uncached standard rates; it does not include prompt-caching or Batch API discounts.
+- **Expected variance and live readiness:** Provider tokenizers differ, and Anthropic’s forced `submit_triage` tool use adds about 150–200 schema tokens per request. Actual Claude costs may vary by roughly ±10–15%. Anthropic Batch API can reduce spend by 50%, to about **$1.59/month base** on Haiku 5.5 at this volume. The zero-SDK, unit-tested `AnthropicClient` in `src/llm/anthropicClient.ts` is ready to run the same pipeline by setting `ANTHROPIC_API_KEY`.
+
+Alternatives at the same measured token volume are Gemini 3.1 Flash-Lite (~$8.56/month base), GPT-5 mini (~$9.76/month), and paid Gemini 3.5 Flash-Lite (~$11.95/month). A multi-turn chatbot at roughly 2.5× token usage would cost about $7.98/month on Haiku before infrastructure; basic hosting and managed PostgreSQL add approximately $20–$50/month.

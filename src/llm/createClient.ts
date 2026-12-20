@@ -49,13 +49,14 @@ export function createClient(
       );
     const model =
       options?.model ??
-      (process.env.ANTHROPIC_MODEL?.trim() || "claude-haiku-4-5-20251001");
+      (process.env.ANTHROPIC_MODEL?.trim() || "claude-haiku-5-5");
     const defaults = resolveAnthropicRates(model);
     const rates = options?.rates ?? {
       inputPerMillion:
         envRate("ANTHROPIC_INPUT_COST_PER_M") ?? defaults.inputPerMillion,
       outputPerMillion:
         envRate("ANTHROPIC_OUTPUT_COST_PER_M") ?? defaults.outputPerMillion,
+      cacheReadMultiplier: defaults.cacheReadMultiplier,
     };
     return new AnthropicClient({ apiKey, model, rates });
   }

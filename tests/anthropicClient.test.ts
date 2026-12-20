@@ -96,11 +96,42 @@ describe("AnthropicClient", () => {
     expect(resolveAnthropicRates("claude-haiku-4-5-20251001")).toEqual({
       inputPerMillion: 1,
       outputPerMillion: 5,
+      cacheReadMultiplier: 0.1,
+    });
+    expect(resolveAnthropicRates("claude-haiku-5-5")).toEqual({
+      inputPerMillion: 0.1,
+      outputPerMillion: 0.5,
+      cacheReadMultiplier: 0.1,
+    });
+    expect(resolveAnthropicRates("claude-sonnet-5-5")).toEqual({
+      inputPerMillion: 2,
+      outputPerMillion: 10,
+      cacheReadMultiplier: 0.05,
+    });
+    expect(resolveAnthropicRates("claude-opus-5-5")).toEqual({
+      inputPerMillion: 4,
+      outputPerMillion: 20,
+      cacheReadMultiplier: 0.05,
+    });
+    expect(resolveAnthropicRates("claude-fable-5-2")).toEqual({
+      inputPerMillion: 8,
+      outputPerMillion: 40,
+      cacheReadMultiplier: 0.025,
     });
     expect(resolveAnthropicRates("unknown-model")).toEqual({
       inputPerMillion: 0,
       outputPerMillion: 0,
+      cacheReadMultiplier: 0.1,
     });
+    const sonnet = new AnthropicClient({
+      apiKey: "key",
+      model: "claude-sonnet-5-5",
+      fetchFn: async () => response(toolResponse),
+    });
+    expect((await sonnet.triageTicket(input)).usage.costUsd).toBeCloseTo(
+      0.000355,
+      12,
+    );
   });
 
   it("preserves HTTP statuses, Retry-After, and removes an echoed API key", async () => {
@@ -163,17 +194,27 @@ describe("AnthropicClient", () => {
       "ANTHROPIC_API_KEY is required when LLM_PROVIDER=anthropic.",
     );
     vi.stubEnv("ANTHROPIC_API_KEY", "test-key");
+    vi.stubEnv("ANTHROPIC_MODEL", "");
     expect(createClient("anthropic")).toBeInstanceOf(AnthropicClient);
   });
 
   it("uses numeric environment cost overrides", () => {
     vi.stubEnv("ANTHROPIC_API_KEY", "test-key");
+    vi.stubEnv("ANTHROPIC_MODEL", "claude-sonnet-5-5");
     vi.stubEnv("ANTHROPIC_INPUT_COST_PER_M", "2.5");
     vi.stubEnv("ANTHROPIC_OUTPUT_COST_PER_M", "9");
     const client = createClient("anthropic") as unknown as {
-      rates: { inputPerMillion: number; outputPerMillion: number };
+      rates: {
+        inputPerMillion: number;
+        outputPerMillion: number;
+        cacheReadMultiplier?: number;
+      };
     };
-    expect(client.rates).toEqual({ inputPerMillion: 2.5, outputPerMillion: 9 });
+    expect(client.rates).toEqual({
+      inputPerMillion: 2.5,
+      outputPerMillion: 9,
+      cacheReadMultiplier: 0.05,
+    });
   });
 
   it("rejects negative and invalid environment cost overrides", () => {
