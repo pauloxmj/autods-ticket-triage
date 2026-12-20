@@ -131,6 +131,17 @@ describe("GeminiClient", () => {
       });
     }
   });
+  it("maps a malformed HTTP 200 response body to SCHEMA_INVALID", async () => {
+    const client = new GeminiClient({
+      apiKey: "key",
+      model: "test",
+      fetchFn: async () => new Response("not JSON", { status: 200 }),
+    });
+    await expect(client.triageTicket(input)).rejects.toMatchObject({
+      code: "SCHEMA_INVALID",
+      message: "Gemini returned malformed JSON.",
+    });
+  });
   it("treats daily quota 429 responses as non-retryable", async () => {
     const client = new GeminiClient({
       apiKey: "key",

@@ -142,7 +142,15 @@ export class GeminiClient implements LlmClient {
         details.retryAfterMs,
       );
     }
-    const result = (await response.json()) as GeminiResponse;
+    let result: GeminiResponse;
+    try {
+      result = (await response.json()) as GeminiResponse;
+    } catch {
+      throw new TriageError(
+        "SCHEMA_INVALID",
+        "Gemini returned malformed JSON.",
+      );
+    }
     return {
       modifiers: parseModifiers(result),
       model: this.options.model,

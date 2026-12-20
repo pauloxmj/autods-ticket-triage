@@ -16,6 +16,7 @@ export function HeaderBar({
   role,
   roleCount,
   total,
+  agents,
   model,
   sourceLabel,
   isImporting,
@@ -26,6 +27,7 @@ export function HeaderBar({
   role: DashboardRole;
   roleCount: number;
   total: number;
+  agents: string[];
   model: string;
   sourceLabel?: string;
   isImporting?: boolean;
@@ -72,15 +74,7 @@ export function HeaderBar({
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              {(
-                [
-                  "Team Lead",
-                  "Agent A",
-                  "Agent B",
-                  "Agent C",
-                  "Agent D",
-                ] as DashboardRole[]
-              ).map((item) => (
+              {(["Team Lead", ...agents] as DashboardRole[]).map((item) => (
                 <SelectItem key={item} value={item}>
                   {item}
                   {item === "Team Lead" ? ` (All ${total})` : ""}

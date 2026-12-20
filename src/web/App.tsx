@@ -75,6 +75,15 @@ export function App() {
   });
   const [mobileView, setMobileView] = useState<MobileView>("list");
   const [drafts, setDrafts] = useState<Record<string, string>>({});
+  const agents = useMemo(
+    () =>
+      Array.from(
+        new Set(activeData.tickets.map((ticket) => ticket.assigned_agent)),
+      )
+        .sort()
+        .filter((agent) => agent !== "Team Lead"),
+    [activeData],
+  );
   const refreshLocalConfig = useCallback(async () => {
     if (!loadImportData) return null;
     try {
@@ -286,7 +295,7 @@ export function App() {
     anchor.href = url;
     anchor.download = "triage_results.json";
     anchor.click();
-    URL.revokeObjectURL(url);
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
   function resetData() {
     setActiveData(dashboard);
@@ -333,6 +342,7 @@ export function App() {
         roleCount={roleTickets.length}
         total={activeData.tickets.length}
         model={activeData.meta.model}
+        agents={agents}
         sourceLabel={
           isLocalDev && dataSource.kind !== "committed"
             ? `${dataSource.kind.toUpperCase()}: ${dataSource.fileName}`

@@ -112,6 +112,7 @@ describe("redactor", () => {
       "contraseña es Clave123",
       "password Summer2027",
       "user owner@store, password Summer2027!",
+      "user: owner@store, password: Summer2027!",
       "pwd=letmein123",
     ]) {
       const result = redactMessage(input);
@@ -124,6 +125,13 @@ describe("redactor", () => {
         "Reply to owner@store or Summer2027!",
         paired.redactedTokens,
       ),
+    ).toThrow(TriageError);
+    const colonPaired = redactMessage(
+      "user: owner@store, password: Summer2027!",
+    );
+    expect(colonPaired.sanitizedMessage).toBe("[REDACTED_CREDENTIALS]");
+    expect(() =>
+      assertNoSecretLeak("summer2027!", colonPaired.redactedTokens),
     ).toThrow(TriageError);
   });
 

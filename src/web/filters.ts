@@ -12,12 +12,7 @@ export type DashboardTicket = Pick<
   | "whoActs"
   | "redactions_applied"
 >;
-export type DashboardRole =
-  | "Team Lead"
-  | "Agent A"
-  | "Agent B"
-  | "Agent C"
-  | "Agent D";
+export type DashboardRole = "Team Lead" | (string & {});
 const issueLabels: Record<string, string> = {
   store_disconnected: "Store disconnected",
   supplier_removed: "Supplier removed",

@@ -19,10 +19,10 @@ Open the role-aware morning queue, inspect account-data diagnoses, review the gu
 ```sh
 pnpm install && pnpm dev
 pnpm typecheck && pnpm lint && pnpm test
-pnpm triage -- --out /tmp/stub.json && pnpm eval -- --in /tmp/stub.json --out /tmp/stub-eval.md
+pnpm eval
 ```
 
-The first command opens the committed, redacted 200-ticket `gemini-3.5-flash-lite` result without an API key. Raw `data/tickets.csv` is intentionally excluded from Git to avoid committing customer input; keep your local copy in `data/` or provide another path with `--in`. Triage defaults to the offline stub. The stub command writes to `/tmp` so it cannot replace the committed Gemini output. See [Running with Anthropic Claude or Google Gemini](#running-with-anthropic-claude-or-google-gemini) below for provider setup and other run options.
+The first command opens the committed, redacted 200-ticket `gemini-3.5-flash-lite` result without an API key. `pnpm eval` checks the committed result against the lead labels. Running `pnpm triage` requires a local CSV: pass `--in <path/to/tickets.csv>` or place `tickets.csv` in `data/`. Raw `data/tickets.csv` is intentionally excluded from Git to avoid committing customer input. Triage defaults to the offline stub. See [Running with Anthropic Claude or Google Gemini](#running-with-anthropic-claude-or-google-gemini) below for provider setup and other run options.
 
 ## Launching the UI locally (testing your own dataset)
 
@@ -30,8 +30,8 @@ The first command opens the committed, redacted 200-ticket `gemini-3.5-flash-lit
 
 **Run the UI locally:** Clone the repo, run `pnpm install && pnpm dev`, and open `http://localhost:5173`.
 
-- Click **Import CSV / JSON** in the header. JSON triage results load directly. CSV files are validated and staged first; choose **Process with Local LLM** to send the rows to the local Vite development server. It reads `.env` on your machine and uses the configured Anthropic or Gemini provider. API keys stay server-side and are never sent to the browser. Configure `.env` as described below, then use **Refresh configuration** if you changed it while the UI was open.
-- The local server scrubs secrets before any provider call and streams ticket progress back to the UI. Download the completed run as JSON when processing finishes. The import control and `/api/local-triage` development middleware do not ship in the Vercel build. The UI uses the configured Anthropic, Gemini, or offline stub provider.
+- Click **Import CSV / JSON** in the header. JSON triage results load directly. CSV files are validated and staged first; choose **Process with Local LLM** to send the rows to the local Vite development server. It reads `.env` on your machine and uses the configured Anthropic, Gemini, or offline stub provider. API keys stay server-side and are never sent to the browser. Configure `.env` as described below, then use **Refresh configuration** if you changed it while the UI was open.
+- The local server scrubs secrets before any provider call and streams ticket progress back to the UI. Download the completed run as JSON when processing finishes. The import control and `/api/local-triage` development middleware do not ship in the Vercel build.
 
 ## Running with Anthropic Claude or Google Gemini
 
@@ -40,10 +40,10 @@ The first command opens the committed, redacted 200-ticket `gemini-3.5-flash-lit
 No API key is needed:
 
 ```sh
-pnpm triage -- --out /tmp/stub.json && pnpm eval -- --in /tmp/stub.json --out /tmp/stub-eval.md
+pnpm triage -- --in ./path/to/tickets.csv --out /tmp/stub.json && pnpm eval -- --in /tmp/stub.json --out /tmp/stub-eval.md
 ```
 
-The committed redacted `output/triage_results.json` lets the demo open immediately. Raw `data/tickets.csv` is intentionally excluded from Git; the default CLI input is a local `data/tickets.csv` file.
+Provide a local CSV with `--in <path/to/tickets.csv>` or place it at `data/tickets.csv` (the default CLI input). The output path is under `/tmp`, so this example cannot replace the committed Gemini result.
 
 ### Anthropic Claude API
 

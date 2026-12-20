@@ -3,7 +3,7 @@
 ## Source of Truth (Read Before Editing)
 - `docs/PRD.md` — architecture, schemas, edge cases, and deliverable scope
 - `data/product-issues-guide.md` — single source of truth for ticket triage rules
-- `data/tickets.csv` (200 tickets) & `data/lead_labels.csv` (20 ground-truth labels)
+- `data/tickets.csv` (200 tickets; local-only, gitignored) & `data/lead_labels.csv` (20 ground-truth labels)
 
 ## Architecture Rules
 - **Single-owner hybrid pipeline:** Deterministic code in `src/core/` owns final `issueTypes`, `whoActs`, and `guideLinesUsed`. The LLM returns only text-derived modifiers (`isBilling`, `reconnectAttemptsExhausted`, `isVague`, `language`, `draftReply`, `internalNote`).

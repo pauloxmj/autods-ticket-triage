@@ -2,6 +2,7 @@ import {
   appendFile,
   mkdir,
   readFile,
+  rm,
   unlink,
   writeFile,
 } from "node:fs/promises";
@@ -86,6 +87,7 @@ async function main() {
   const progressPath = `${outPath}.progress.jsonl`;
   await mkdir(dirname(outPath), { recursive: true });
   let progressWrites = Promise.resolve();
+  await rm(progressPath, { force: true });
   const output = await runTriagePipeline({
     tickets,
     guideMarkdown,

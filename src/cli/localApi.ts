@@ -56,7 +56,9 @@ function readBody(req: IncomingMessage): Promise<unknown> {
 
 function safeMessage(error: unknown, env: Record<string, string | undefined>) {
   let message = error instanceof Error ? error.message : "Local triage failed.";
-  for (const key of [env.ANTHROPIC_API_KEY, env.GEMINI_API_KEY])
+  for (const key of [env.ANTHROPIC_API_KEY, env.GEMINI_API_KEY].map((value) =>
+    value?.trim(),
+  ))
     if (key) message = message.replaceAll(key, "[redacted API key]");
   return message;
 }

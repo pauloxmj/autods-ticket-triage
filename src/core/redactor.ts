@@ -18,7 +18,7 @@ export function redactMessage(raw: string) {
     });
   };
   const credentials = new RegExp(
-    `\\b(?:user(?:name)?\\s+([^\\s,;]+)\\s*,?\\s*)?(${passwordWords})(\\s*[:=]\\s*|\\s+(?:is|é|es)\\s+|(\\s+))(?:"([^"]+)"|'([^']+)'|([^\\s,;]+))`,
+    `\\b(?:user(?:name)?\\s*[:=]?\\s+([^\\s,;]+)\\s*,?\\s*)?(${passwordWords})(\\s*[:=]\\s*|\\s+(?:is|é|es)\\s+|(\\s+))(?:"([^"]+)"|'([^']+)'|([^\\s,;]+))`,
     "gi",
   );
   text = text.replace(
@@ -97,6 +97,7 @@ export function assertNoSecretLeak(
   text: string,
   extractedTokens: string[] = [],
 ): void {
+  const lower = text.toLowerCase();
   const risky =
     /(?:FAKEKEY-|shpat_|shpca_|sk_live_|pk_live_)\S+|\b(?:\d[ -]*?){13,19}\b|\b(?:cvv|cvc)\s*[:=]?\s*\d{3,4}\b|\bexp(?:iry)?\s*[:=]?\s*\d{1,2}\/\d{2,4}\b|\b(?:api\s+key|access\s+key|key|token|secret|password|passwd|pwd|senha|contraseña)\s*[:=]\s*(?!\[REDACTED_)[^\s,;]+/i.test(
       text,
@@ -106,7 +107,9 @@ export function assertNoSecretLeak(
     );
   if (
     risky ||
-    extractedTokens.some((token) => token.length > 3 && text.includes(token))
+    extractedTokens.some(
+      (token) => token.length > 3 && lower.includes(token.toLowerCase()),
+    )
   )
     throw new TriageError("SECRET_LEAK", "Secret detected in generated text.");
 }

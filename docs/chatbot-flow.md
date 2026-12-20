@@ -9,7 +9,7 @@ Incoming message
   -> Apply every matching deterministic branch below (branches can compound)
   -> If no Tech signal: Billing intent route, else vague/unclear route
   -> Draft in customer's language; check policy and secret leaks
-  -> resolve to customer / human Tech agent / dev via agent / Billing
+  -> Resolve to Customer / Human Tech Agent / Dev via Agent / Billing
 ```
 
 | Branch condition | Source | Action and customer guidance |
