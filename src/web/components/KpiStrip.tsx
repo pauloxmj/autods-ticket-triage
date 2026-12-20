@@ -44,7 +44,7 @@ export function KpiStrip({
       action: "total",
       label: "Total",
       value: kpis.total,
-      active: !filters.issueType && !filters.whoActs,
+      active: !filters.issueType && !filters.whoActs && !filters.redactedOnly,
     },
     {
       action: "customer",
@@ -74,7 +74,7 @@ export function KpiStrip({
       action: "scrubbed",
       label: "Secrets scrubbed",
       value: kpis.scrubbed,
-      active: false,
+      active: filters.redactedOnly,
     },
   ];
   return (
@@ -109,9 +109,9 @@ export function KpiStrip({
           <button
             key={action}
             type="button"
-            aria-label={`${label}: ${value}${action === "scrubbed" ? "; metric only" : "; filter queue"}`}
+            aria-label={`${label}: ${value}; filter queue`}
             onClick={() => onFilter(action)}
-            className={`min-w-0 rounded-xl border border-l-2 bg-card text-left text-card-foreground transition hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${accents[action]} ${active ? "border-ring/50 ring-2 ring-ring" : "border-border"}`}
+            className={`min-w-0 cursor-pointer rounded-xl border border-l-2 bg-card text-left text-card-foreground transition hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${accents[action]} ${active ? "border-ring/50 ring-2 ring-ring" : "border-border"}`}
           >
             <CardContent className="p-3.5">
               <p className="flex items-center gap-1.5 truncate text-xs font-medium text-muted-foreground">

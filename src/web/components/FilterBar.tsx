@@ -14,6 +14,7 @@ export type QueueFilters = {
   search: string;
   issueType: string;
   whoActs: string;
+  redactedOnly: boolean;
 };
 export function FilterBar({
   filters,
@@ -25,7 +26,10 @@ export function FilterBar({
   const update = (partial: Partial<QueueFilters>) =>
     onChange({ ...filters, ...partial });
   const active = Boolean(
-    filters.search || filters.issueType || filters.whoActs,
+    filters.search ||
+      filters.issueType ||
+      filters.whoActs ||
+      filters.redactedOnly,
   );
   return (
     <section className="flex flex-wrap items-center gap-2 rounded-xl border border-border bg-card p-3">
@@ -103,7 +107,14 @@ export function FilterBar({
         <Button
           variant="ghost"
           className="ml-auto"
-          onClick={() => onChange({ search: "", issueType: "", whoActs: "" })}
+          onClick={() =>
+            onChange({
+              search: "",
+              issueType: "",
+              whoActs: "",
+              redactedOnly: false,
+            })
+          }
         >
           <X className="size-4" /> Clear all
         </Button>

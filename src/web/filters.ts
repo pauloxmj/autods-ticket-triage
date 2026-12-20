@@ -39,6 +39,7 @@ export type TicketFilters = {
   search: string;
   issueType: string;
   whoActs: string;
+  redactedOnly?: boolean;
 };
 export function visibleTickets<T extends DashboardTicket>(
   tickets: T[],
@@ -56,7 +57,8 @@ export function visibleTickets<T extends DashboardTicket>(
           ticket.error_shown ?? "",
         ].some((value) => value.toLowerCase().includes(query))) &&
       (!filters.issueType || ticket.issueTypes.includes(filters.issueType)) &&
-      (!filters.whoActs || ticket.whoActs === filters.whoActs),
+      (!filters.whoActs || ticket.whoActs === filters.whoActs) &&
+      (!filters.redactedOnly || ticket.redactions_applied.length > 0),
   );
 }
 export function ticketsForRole<T extends DashboardTicket>(

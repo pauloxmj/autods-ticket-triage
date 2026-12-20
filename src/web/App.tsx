@@ -25,6 +25,7 @@ export function App() {
     search: "",
     issueType: "",
     whoActs: "",
+    redactedOnly: false,
   });
   const [mobileView, setMobileView] = useState<MobileView>("list");
   const [drafts, setDrafts] = useState<Record<string, string>>({});
@@ -65,8 +66,16 @@ export function App() {
     if (nextTicket) setOpenedId(nextTicket.ticket_id);
   }
   function filterFromKpi(action: KpiAction) {
-    if (action === "scrubbed") return;
-    const base = { ...filters, issueType: "", whoActs: "" };
+    const base = {
+      ...filters,
+      issueType: "",
+      whoActs: "",
+      redactedOnly: false,
+    };
+    if (action === "scrubbed") {
+      changeFilters({ ...base, redactedOnly: !filters.redactedOnly });
+      return;
+    }
     if (action === "customer") base.whoActs = "customer";
     if (action === "agent") base.whoActs = "agent";
     if (action === "dev") base.issueType = "platform_bug";
@@ -74,7 +83,7 @@ export function App() {
     changeFilters(base);
   }
   return (
-    <main className="mx-auto flex min-h-screen max-w-[1600px] flex-col gap-5 px-4 py-5 md:px-8">
+    <main className="mx-auto flex min-h-screen max-w-[1600px] flex-col gap-5 px-4 py-5 md:px-8 lg:h-dvh lg:min-h-0 lg:overflow-hidden">
       <HeaderBar
         role={role}
         total={dashboard.tickets.length}
@@ -87,11 +96,16 @@ export function App() {
         filters={filters}
         onFilter={filterFromKpi}
         onFilterBugs={() =>
-          changeFilters({ ...filters, issueType: "platform_bug", whoActs: "" })
+          changeFilters({
+            ...filters,
+            issueType: "platform_bug",
+            whoActs: "",
+            redactedOnly: false,
+          })
         }
       />
       <FilterBar filters={filters} onChange={changeFilters} />
-      <Card className="grid min-h-[540px] flex-1 grid-rows-1 overflow-hidden lg:h-[calc(100vh-19rem)] lg:grid-cols-[minmax(320px,0.85fr)_minmax(0,1.4fr)]">
+      <Card className="grid h-[calc(100dvh-22rem)] min-h-[320px] grid-rows-1 overflow-hidden lg:h-auto lg:min-h-0 lg:flex-1 lg:grid-cols-[minmax(320px,0.85fr)_minmax(0,1.4fr)]">
         <section
           className={`min-h-0 border-b lg:flex lg:flex-col lg:border-b-0 lg:border-r ${mobileView === "list" ? "flex flex-col" : "hidden"}`}
         >
