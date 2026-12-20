@@ -1,8 +1,8 @@
 {
   "meta": {
-    "generated_at": "2026-12-20T02:25:38.696Z",
+    "generated_at": "2026-12-20T03:07:02.059Z",
     "model": "stub",
-    "prompt_version": "phase1-2",
+    "prompt_version": "v1-gemini-ready",
     "total_tickets": 200,
     "total_input_tokens": 0,
     "total_output_tokens": 0,

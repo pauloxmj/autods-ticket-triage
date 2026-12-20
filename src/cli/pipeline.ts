@@ -5,10 +5,11 @@ import {
   LlmTriageResponseSchema,
   type TicketRow,
   type TriageOutput,
+  type TriageRecord,
 } from "../core/schemas.js";
 import { extractDeterministicSignals } from "../core/signals.js";
 import type { LlmClient } from "../llm/types.js";
-import { runWithConcurrency, withRetry } from "./withRetry.js";
+import { CONCURRENCY, runWithConcurrency, withRetry } from "./withRetry.js";
 
 async function triageSingleTicket(
   ticket: TicketRow,
@@ -50,21 +51,11 @@ async function triageSingleTicket(
   };
 }
 
-export async function runTriagePipeline({
-  tickets,
-  guideMarkdown,
-  llmClient,
-  clock,
-}: {
-  tickets: TicketRow[];
-  guideMarkdown: string;
-  llmClient: LlmClient;
-  clock: () => Date;
-}): Promise<TriageOutput> {
-  const results = await runWithConcurrency(tickets, (ticket) =>
-    triageSingleTicket(ticket, guideMarkdown, llmClient),
-  );
-  const records = results.map(({ ticket, redacted, modifiers, resolved }) => ({
+function toTriageRecord(
+  result: Awaited<ReturnType<typeof triageSingleTicket>>,
+): TriageRecord {
+  const { ticket, redacted, modifiers, resolved } = result;
+  return {
     ticket_id: ticket.ticket_id,
     created_at: ticket.created_at,
     store_name: ticket.store_name,
@@ -80,12 +71,54 @@ export async function runTriagePipeline({
     redactions_applied: redacted.redactionsApplied,
     ...resolved,
     ...modifiers,
-  }));
+  };
+}
+
+export async function runTriagePipeline({
+  tickets,
+  guideMarkdown,
+  llmClient,
+  clock,
+  concurrency = CONCURRENCY,
+  delayMs = 0,
+  onTicketDone,
+}: {
+  tickets: TicketRow[];
+  guideMarkdown: string;
+  llmClient: LlmClient;
+  clock: () => Date;
+  concurrency?: number;
+  delayMs?: number;
+  onTicketDone?: (
+    completed: number,
+    total: number,
+    ticketId: string,
+    record: TriageRecord,
+  ) => void | Promise<void>;
+}): Promise<TriageOutput> {
+  let completed = 0;
+  const results = await runWithConcurrency(
+    tickets,
+    async (ticket) => {
+      const result = await triageSingleTicket(ticket, guideMarkdown, llmClient);
+      completed += 1;
+      await onTicketDone?.(
+        completed,
+        tickets.length,
+        ticket.ticket_id,
+        toTriageRecord(result),
+      );
+      return result;
+    },
+    concurrency,
+    delayMs,
+  );
+  const records = results.map(toTriageRecord);
   return {
     meta: {
       generated_at: clock().toISOString(),
       model: results[0]?.model ?? "unknown",
-      prompt_version: "phase1-2",
+      prompt_version: "v1-gemini-ready",
       total_tickets: records.length,
       total_input_tokens: results.reduce((n, r) => n + r.usage.inputTokens, 0),
       total_output_tokens: results.reduce(

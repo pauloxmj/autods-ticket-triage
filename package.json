@@ -8,7 +8,7 @@
     "build": "tsc -p tsconfig.build.json",
     "lint": "biome check .",
     "test": "vitest run",
-    "triage": "pnpm build && node dist/cli/runTriage.js",
+    "triage": "pnpm build && node --env-file-if-exists=.env dist/cli/runTriage.js",
     "eval": "pnpm build && node dist/cli/runEval.js",
     "dev": "vite",
     "web:build": "vite build",

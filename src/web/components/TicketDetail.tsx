@@ -140,18 +140,20 @@ export function TicketDetail({
           {ticket.internalNote}
         </p>
         {ticket.issueTypes.includes("platform_bug") && (
-          <Alert variant="destructive" className="mt-3">
+          <Alert variant="destructive" className="mt-3 flex items-start gap-3">
             <AlertTriangle className="size-4 shrink-0" />
-            <AlertTitle>Dev escalation packet</AlertTitle>
-            <AlertDescription>
-              {bugs.count} reports · earliest {bugs.earliestCreatedAt ?? "—"}
-              <br />
-              {Object.entries(bugs.errorCounts)
-                .map(([e, n]) => `${e}: ${n}`)
-                .join(" · ")}
-              <br />
-              Examples: {bugs.sampleTicketIds.join(", ")}
-            </AlertDescription>
+            <div className="min-w-0">
+              <AlertTitle>Dev escalation packet</AlertTitle>
+              <AlertDescription>
+                {bugs.count} reports · earliest {bugs.earliestCreatedAt ?? "—"}
+                <br />
+                {Object.entries(bugs.errorCounts)
+                  .map(([e, n]) => `${e}: ${n}`)
+                  .join(" · ")}
+                <br />
+                Examples: {bugs.sampleTicketIds.join(", ")}
+              </AlertDescription>
+            </div>
           </Alert>
         )}
       </section>
