@@ -7,10 +7,9 @@ const styles = cva(
     variants: {
       variant: {
         default: "border-transparent bg-primary text-primary-foreground",
-        secondary: "border-transparent bg-secondary text-secondary-foreground",
+        secondary: "border-border/80 bg-secondary text-secondary-foreground",
         outline: "text-foreground",
-        destructive:
-          "border-transparent bg-destructive text-white dark:text-background",
+        destructive: "border-transparent bg-destructive text-white",
         dev: "border-rose-500/25 bg-rose-500/12 text-rose-700 dark:text-rose-300",
         agent:
           "border-amber-500/30 bg-amber-500/12 text-amber-800 dark:text-amber-300",
@@ -19,7 +18,7 @@ const styles = cva(
         customer:
           "border-sky-500/25 bg-sky-500/12 text-sky-700 dark:text-sky-300",
         redacted:
-          "border-emerald-500/25 bg-emerald-500/12 text-emerald-700 dark:text-emerald-300",
+          "border-emerald-500/25 bg-emerald-500/12 text-emerald-800 dark:text-emerald-300",
       },
     },
     defaultVariants: { variant: "secondary" },

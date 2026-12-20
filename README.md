@@ -19,10 +19,10 @@ Open the role-aware morning queue, inspect account-data diagnoses, review the gu
 ```sh
 pnpm install && pnpm dev
 pnpm typecheck && pnpm lint && pnpm test
-pnpm triage && pnpm eval
+pnpm triage -- --out /tmp/stub.json && pnpm eval -- --in /tmp/stub.json --out /tmp/stub-eval.md
 ```
 
-The first command opens the committed 200-ticket `gemini-3.5-flash-lite` result without an API key. Triage defaults to the offline stub. To run Gemini, copy `.env.example` to `.env`, add a Google AI Studio key, set `LLM_PROVIDER=gemini`, then run the same triage command. `pnpm triage -- --only-labels` runs the 20 labeled tickets; `--out <path>` selects an output file. The eval command supports `--in <path>` and `--out <path>`.
+The first command opens the committed 200-ticket `gemini-3.5-flash-lite` result without an API key. Triage defaults to the offline stub. The stub command writes to `/tmp` so it cannot replace the committed Gemini output. See [Running with Anthropic Claude or Google Gemini](#running-with-anthropic-claude-or-google-gemini) below for provider setup and other run options.
 
 ## Running with Anthropic Claude or Google Gemini
 
@@ -78,5 +78,7 @@ AI tools assisted with architecture and PRD review, TypeScript/React implementat
 Verification performed: strict TypeScript typecheck; Biome lint; ten Vitest suites, including dataset-backed secret redaction and all seven narrative password-change guards; 20/20 lead-label evaluation; serialized-output checks for secret/email leakage; manual review of all 200 drafts; and a production Vite build. The Google AI Studio free tier was used only because the exercise data is synthetic. Production use should follow the paid-provider privacy, retention, and RBAC plan in Part 1.
 
 **What works:** Deterministic multi-issue triage, pre-LLM redaction, 20/20 labeled classification/owner agreement, and a clickable role-scoped mockup over 200 tickets.
+
 **Biggest risk:** A correct diagnosis can still produce incomplete or inconsistent draft prose; keep human review and sampled QA in the loop.
+
 **Where I used AI:** Architecture/PRD review, implementation assistance, and the synthetic 200-ticket Gemini 3.5 Flash-Lite evaluation.

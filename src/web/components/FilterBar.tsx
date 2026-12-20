@@ -40,7 +40,7 @@ export function FilterBar({
           placeholder="Search tickets, stores, messages, errors…"
           value={filters.search}
           onChange={(event) => update({ search: event.target.value })}
-          className={`bg-card pl-9 ${filters.search ? "pr-10" : ""}`}
+          className={`pl-9 ${filters.search ? "pr-10" : ""}`}
         />
         {filters.search && (
           <Button

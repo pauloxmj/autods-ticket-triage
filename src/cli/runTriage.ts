@@ -104,7 +104,7 @@ async function main() {
     },
   });
   await writeFile(outPath, JSON.stringify(output, null, 2));
-  await unlink(progressPath);
+  if (tickets.length > 0) await unlink(progressPath);
   console.log(`Processed ${output.tickets.length} tickets.`);
 }
 main().catch((error) => {

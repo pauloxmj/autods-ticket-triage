@@ -13,11 +13,13 @@ import { Moon, Shield, Sun } from "lucide-react";
 
 export function HeaderBar({
   role,
+  roleCount,
   total,
   model,
   onRoleChange,
 }: {
   role: DashboardRole;
+  roleCount: number;
   total: number;
   model: string;
   onRoleChange: (role: DashboardRole) => void;
@@ -33,7 +35,10 @@ export function HeaderBar({
           Morning Triage
         </h1>
         <p className="mt-1 text-xs text-muted-foreground tabular-nums">
-          {total} tickets <span aria-hidden="true">·</span> {model}
+          {role === "Team Lead"
+            ? `${total} tickets`
+            : `${roleCount} of ${total} tickets`}{" "}
+          <span aria-hidden="true">·</span> {model}
         </p>
       </div>
       <div className="flex min-w-0 flex-wrap items-center gap-2.5">

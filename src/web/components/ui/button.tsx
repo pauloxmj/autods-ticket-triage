@@ -9,9 +9,10 @@ const styles = cva(
       variant: {
         default: "bg-primary text-primary-foreground hover:bg-primary/90",
         destructive:
-          "bg-destructive text-white hover:bg-destructive/90 dark:text-background",
-        outline: "border border-input bg-background hover:bg-muted",
-        ghost: "hover:bg-muted",
+          "bg-destructive text-white hover:bg-rose-800 dark:bg-rose-600 dark:text-white dark:hover:bg-rose-700",
+        outline:
+          "border border-input bg-background text-foreground hover:bg-muted",
+        ghost: "text-foreground hover:bg-muted",
         secondary:
           "bg-secondary text-secondary-foreground hover:bg-secondary/80",
       },

@@ -1,6 +1,7 @@
 import { Badge } from "@/web/components/ui/badge";
 import { issueLabel, ownerLabel } from "@/web/filters";
 import { ShieldCheck } from "lucide-react";
+import { useEffect, useRef } from "react";
 import type { DashboardTicket } from "../filters.js";
 const ownerVariant = {
   dev: "dev",
@@ -19,6 +20,15 @@ export function TicketList({
   showAgent: boolean;
   onOpen: (id: string) => void;
 }) {
+  const activeRef = useRef<HTMLButtonElement>(null);
+  const mounted = useRef(false);
+  useEffect(() => {
+    if (!mounted.current) {
+      mounted.current = true;
+      return;
+    }
+    if (openedId) activeRef.current?.scrollIntoView({ block: "nearest" });
+  }, [openedId]);
   return (
     <div className="divide-y divide-border">
       {tickets.map((ticket) => {
@@ -27,9 +37,10 @@ export function TicketList({
           <button
             type="button"
             key={ticket.ticket_id}
+            ref={active ? activeRef : undefined}
             aria-current={active ? "true" : undefined}
             onClick={() => onOpen(ticket.ticket_id)}
-            className={`w-full cursor-pointer border-l-2 p-4 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring ${active ? "border-l-ring bg-accent/60" : "border-l-transparent hover:bg-muted/50"}`}
+            className={`w-full cursor-pointer p-4 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring ${active ? "border-l-[3px] border-l-ring bg-accent/80" : "border-l-[3px] border-l-transparent hover:bg-muted/70"}`}
           >
             <div className="flex items-center gap-2">
               <span className="font-mono text-xs font-semibold text-foreground">

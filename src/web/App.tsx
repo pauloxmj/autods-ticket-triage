@@ -49,6 +49,40 @@ export function App() {
   const activeIndex = shownTickets.findIndex(
     (ticket) => ticket.ticket_id === openedId,
   );
+  useEffect(() => {
+    function handleKeyDown(event: KeyboardEvent) {
+      if (
+        event.defaultPrevented ||
+        event.altKey ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.repeat
+      )
+        return;
+      const target = event.target;
+      if (
+        target instanceof Element &&
+        target.closest(
+          "input, textarea, select, [role='combobox'], [role='listbox'], [role='option'], [contenteditable]:not([contenteditable='false'])",
+        )
+      )
+        return;
+      const key = event.key.toLowerCase();
+      const offset =
+        key === "j" || key === "arrowdown"
+          ? 1
+          : key === "k" || key === "arrowup"
+            ? -1
+            : 0;
+      if (!offset) return;
+      const nextTicket = shownTickets[activeIndex + offset];
+      if (!nextTicket) return;
+      event.preventDefault();
+      setOpenedId(nextTicket.ticket_id);
+    }
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [activeIndex, shownTickets]);
   function changeRole(nextRole: DashboardRole) {
     setRole(nextRole);
     setMobileView("list");
@@ -76,16 +110,26 @@ export function App() {
       changeFilters({ ...base, redactedOnly: !filters.redactedOnly });
       return;
     }
-    if (action === "customer") base.whoActs = "customer";
-    if (action === "agent") base.whoActs = "agent";
-    if (action === "dev") base.issueType = "platform_bug";
-    if (action === "billing") base.whoActs = "billing_team";
+    if (action === "total") {
+      changeFilters({ ...base, search: "" });
+      return;
+    }
+    if (action === "customer")
+      base.whoActs = filters.whoActs === "customer" ? "" : "customer";
+    if (action === "agent")
+      base.whoActs = filters.whoActs === "agent" ? "" : "agent";
+    if (action === "dev")
+      base.issueType =
+        filters.issueType === "platform_bug" ? "" : "platform_bug";
+    if (action === "billing")
+      base.whoActs = filters.whoActs === "billing_team" ? "" : "billing_team";
     changeFilters(base);
   }
   return (
     <main className="mx-auto flex min-h-screen max-w-[1600px] flex-col gap-5 px-4 py-5 md:px-8 lg:h-dvh lg:min-h-0 lg:overflow-hidden">
       <HeaderBar
         role={role}
+        roleCount={roleTickets.length}
         total={dashboard.tickets.length}
         model={dashboard.meta.model}
         onRoleChange={changeRole}
@@ -105,14 +149,14 @@ export function App() {
         }
       />
       <FilterBar filters={filters} onChange={changeFilters} />
-      <Card className="grid h-[calc(100dvh-22rem)] min-h-[320px] grid-rows-1 overflow-hidden lg:h-auto lg:min-h-0 lg:flex-1 lg:grid-cols-[minmax(320px,0.85fr)_minmax(0,1.4fr)]">
+      <Card className="grid grid-rows-1 overflow-clip lg:min-h-0 lg:flex-1 lg:grid-cols-[minmax(320px,0.85fr)_minmax(0,1.4fr)]">
         <section
-          className={`min-h-0 border-b border-border lg:flex lg:flex-col lg:border-b-0 lg:border-r ${mobileView === "list" ? "flex flex-col" : "hidden"}`}
+          className={`border-b border-border lg:flex lg:min-h-0 lg:flex-col lg:border-b-0 lg:border-r ${mobileView === "list" ? "flex flex-col" : "hidden"}`}
         >
           <div className="sticky top-0 z-10 border-b border-border bg-card/95 px-4 py-3 text-sm font-semibold">
             Showing {shownTickets.length} of {roleTickets.length}
           </div>
-          <div className="workbench-scroll min-h-0 flex-1 overflow-y-auto">
+          <div className="workbench-scroll max-h-[65dvh] overflow-y-auto lg:max-h-none lg:min-h-0 lg:flex-1">
             <TicketList
               tickets={shownTickets}
               openedId={openedId}
@@ -127,12 +171,14 @@ export function App() {
           </div>
         </section>
         <section
-          className={`min-h-0 ${mobileView === "detail" ? "block" : "hidden"} lg:block`}
+          className={`${mobileView === "detail" ? "block" : "hidden"} lg:min-h-0 lg:block`}
         >
           {opened ? (
-            <div className="workbench-scroll h-full overflow-y-auto">
+            <div
+              key={opened.ticket_id}
+              className="workbench-scroll lg:h-full lg:overflow-y-auto"
+            >
               <TicketDetail
-                key={opened.ticket_id}
                 ticket={opened}
                 bugs={summary}
                 draft={drafts[opened.ticket_id] ?? opened.draftReply}
@@ -160,6 +206,8 @@ export function App() {
                 canNext={
                   activeIndex >= 0 && activeIndex < shownTickets.length - 1
                 }
+                position={activeIndex + 1}
+                totalCount={shownTickets.length}
               />
             </div>
           ) : (

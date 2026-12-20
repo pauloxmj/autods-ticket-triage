@@ -44,7 +44,11 @@ export function KpiStrip({
       action: "total",
       label: "Total",
       value: kpis.total,
-      active: !filters.issueType && !filters.whoActs && !filters.redactedOnly,
+      active:
+        !filters.search &&
+        !filters.issueType &&
+        !filters.whoActs &&
+        !filters.redactedOnly,
     },
     {
       action: "customer",
@@ -89,7 +93,7 @@ export function KpiStrip({
             <AlertTitle>
               Active platform incident · {kpis.dev} reports
             </AlertTitle>
-            <AlertDescription className="truncate">
+            <AlertDescription>
               Earliest {bugs.earliestCreatedAt ?? "—"} ·{" "}
               {Object.entries(bugs.errorCounts)
                 .map(([error, count]) => `${error}: ${count}`)

@@ -47,7 +47,7 @@ An audit of all 200 tickets in `tickets.csv` shows that **187 of 200 tickets (93
 * **Benchmark Agreement:** ≥ 95% exact match on `issue_type` and `who_acts` across all 20 rows in `lead_labels.csv` (target: 20/20 \= 100%).  
 * **Secret Leakage Rate:** 0% (zero passwords, store keys, or payment cards in LLM payloads, logs, stored JSON, or generated drafts).  
 * **Batch Runtime:** ≤ 60 seconds for 200 tickets (bounded concurrency \= 10).  
-* **Unit Cost Efficiency:** \< \$0.001 per ticket (\< \$15/month LLM spend at 500 tickets/day; target \~\$2.91/month on Anthropic Claude Haiku 5.5).
+* **Unit Cost Efficiency:** \< \$0.001 per ticket (\< \$15/month LLM spend at 500 tickets/day; target \~\$2.91/month on Anthropic Claude Haiku 5.5; the pre-run estimate, with measured 200-ticket projections of \$3.19/month base / \$3.34/month buffered, is documented in [docs/plan-and-cost.md](plan-and-cost.md)).
 
 # **4\. Architecture & Engineering Principles**
 

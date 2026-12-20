@@ -36,8 +36,14 @@ function Field({
     <div
       className={`rounded-lg p-2.5 ${warning ? "border border-amber-500/35 bg-amber-500/12 text-amber-900 dark:text-amber-200" : "border border-border bg-muted/50"}`}
     >
-      <span className="text-xs text-muted-foreground">{label}</span>
-      <strong className="block text-sm tabular-nums">{value}</strong>
+      <span
+        className={`text-xs ${warning ? "text-amber-800 dark:text-amber-300" : "text-muted-foreground"}`}
+      >
+        {label}
+      </span>
+      <strong className="block break-words text-sm tabular-nums">
+        {value}
+      </strong>
     </div>
   );
 }
@@ -54,6 +60,8 @@ export function TicketDetail({
   onNext,
   canPrevious,
   canNext,
+  position,
+  totalCount,
 }: {
   ticket: TriageRecord;
   bugs: BugSummary;
@@ -66,6 +74,8 @@ export function TicketDetail({
   onNext: () => void;
   canPrevious: boolean;
   canNext: boolean;
+  position: number;
+  totalCount: number;
 }) {
   const [copied, setCopied] = useState<"reply" | "dev" | null>(null);
   const [copyError, setCopyError] = useState("");
@@ -102,11 +112,19 @@ export function TicketDetail({
   return (
     <article className="space-y-5 p-4 sm:p-5 lg:p-6">
       <header className="sticky top-0 z-10 -mx-4 -mt-4 space-y-3 border-b border-border bg-card/95 px-4 py-3 backdrop-blur sm:-mx-5 sm:-mt-5 sm:px-5 lg:-mx-6 lg:-mt-6 lg:px-6">
-        <div className="flex items-center justify-between gap-2 lg:hidden">
-          <Button variant="ghost" size="sm" onClick={onBack}>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <Button
+            variant="ghost"
+            size="sm"
+            className="lg:hidden"
+            onClick={onBack}
+          >
             <ArrowLeft className="size-4" /> Back to queue
           </Button>
-          <div className="flex gap-1">
+          <div className="ml-auto flex items-center gap-1">
+            <span className="px-1 text-xs tabular-nums text-muted-foreground">
+              {position} / {totalCount}
+            </span>
             <Button
               variant="outline"
               size="sm"
@@ -144,6 +162,7 @@ export function TicketDetail({
         </div>
         <p className="text-xs text-muted-foreground sm:text-sm">
           {ticket.store_name} · {ticket.platform} · {ticket.supplier} ·{" "}
+          {ticket.assigned_agent} ·{" "}
           <span className="tabular-nums">{ticket.created_at}</span>
         </p>
       </header>
@@ -152,7 +171,7 @@ export function TicketDetail({
         <h3 id="telemetry-title" className="text-sm font-semibold">
           Account telemetry
         </h3>
-        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-[1fr_1fr_0.9fr_1.6fr]">
           <Field
             label="Store status"
             value={ticket.store_status}
@@ -189,6 +208,10 @@ export function TicketDetail({
               {issueLabel(issue)}
             </Badge>
           ))}
+          {ticket.isVague && <Badge variant="outline">Vague message</Badge>}
+          {ticket.reconnectAttemptsExhausted && (
+            <Badge variant="agent">2x failed reconnect</Badge>
+          )}
         </div>
         <ul className="list-disc space-y-1 pl-5 text-sm text-muted-foreground">
           {ticket.guideLinesUsed.map((line) => (
@@ -266,17 +289,22 @@ export function TicketDetail({
 
       <section aria-labelledby="draft-title" className="space-y-2">
         <div className="flex items-center justify-between gap-3">
-          <h3 id="draft-title" className="text-sm font-semibold">
+          <label
+            id="draft-title"
+            htmlFor="draft-reply-input"
+            className="text-sm font-semibold"
+          >
             Draft reply
-          </h3>
+          </label>
           <span className="text-xs tabular-nums text-muted-foreground">
             {draft.length} characters
           </span>
         </div>
         <Textarea
+          id="draft-reply-input"
           value={draft}
           onChange={(event) => onDraftChange(event.target.value)}
-          className="min-h-36 bg-card"
+          className="min-h-36 bg-background"
         />
         <div className="flex flex-wrap items-center gap-2">
           <Button onClick={() => void copyText(draft, "reply")}>
