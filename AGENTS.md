@@ -1,4 +1,4 @@
-# AGENTS.md — AutoDS Product Ticket Triage
+# AGENTS.md — Product Ticket Triage
 
 ## Source of Truth (Read Before Editing)
 - `docs/PRD.md` — architecture, schemas, edge cases, and deliverable scope

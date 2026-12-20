@@ -21,7 +21,7 @@ export function HeaderBar({
     <header className="flex flex-wrap items-center justify-between gap-4">
       <div>
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-sky-700">
-          AutoDS · Support Operations
+          Ticket Triage · Support Operations
         </p>
         <h1 className="mt-1 text-2xl font-bold tracking-tight">
           Morning triage

@@ -1,4 +1,4 @@
-# AutoDS Product Ticket Triage
+# Ticket Triage
 
 > **[Live Morning Triage Demo](https://ticket-triage-pi.vercel.app/)**
 
