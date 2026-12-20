@@ -10,11 +10,15 @@ const styles = cva(
         secondary: "border-transparent bg-secondary text-secondary-foreground",
         outline: "text-foreground",
         destructive: "border-transparent bg-destructive text-white",
-        dev: "border-transparent bg-rose-100 text-rose-800",
-        agent: "border-transparent bg-amber-100 text-amber-900",
-        billing: "border-transparent bg-violet-100 text-violet-800",
-        customer: "border-transparent bg-sky-100 text-sky-800",
-        redacted: "border-transparent bg-emerald-100 text-emerald-800",
+        dev: "border-rose-500/25 bg-rose-500/12 text-rose-700 dark:text-rose-300",
+        agent:
+          "border-amber-500/30 bg-amber-500/12 text-amber-800 dark:text-amber-300",
+        billing:
+          "border-violet-500/25 bg-violet-500/12 text-violet-700 dark:text-violet-300",
+        customer:
+          "border-sky-500/25 bg-sky-500/12 text-sky-700 dark:text-sky-300",
+        redacted:
+          "border-emerald-500/25 bg-emerald-500/12 text-emerald-700 dark:text-emerald-300",
       },
     },
     defaultVariants: { variant: "secondary" },

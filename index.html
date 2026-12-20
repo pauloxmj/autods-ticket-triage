@@ -1,5 +1,21 @@
 <!doctype html>
 <html lang="en">
-  <head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Ticket Triage Morning View</title></head>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ticket Triage Morning View</title>
+    <script>
+      (() => {
+        let theme = "dark";
+        try {
+          const saved = localStorage.getItem("triage-theme");
+          if (saved === "dark" || saved === "light") theme = saved;
+        } catch {
+          // Restricted storage keeps the dark default.
+        }
+        document.documentElement.classList.toggle("dark", theme === "dark");
+      })();
+    </script>
+  </head>
   <body><div id="root"></div><script type="module" src="/src/web/main.tsx"></script></body>
 </html>

@@ -18,6 +18,23 @@ export type DashboardRole =
   | "Agent B"
   | "Agent C"
   | "Agent D";
+const issueLabels: Record<string, string> = {
+  store_disconnected: "Store disconnected",
+  supplier_removed: "Supplier removed",
+  variant_limit: "Variant limit",
+  plan_limit: "Plan limit",
+  platform_bug: "Platform bug",
+  not_tech_billing: "Billing question",
+  unclear_needs_info: "Needs more info",
+};
+export function issueLabel(value: string): string {
+  return issueLabels[value] ?? value.replaceAll("_", " ");
+}
+export function ownerLabel(value: string): string {
+  return value === "billing_team"
+    ? "Billing team"
+    : value.charAt(0).toUpperCase() + value.slice(1);
+}
 export type TicketFilters = {
   search: string;
   issueType: string;

@@ -1,4 +1,5 @@
 import { Badge } from "@/web/components/ui/badge";
+import { issueLabel, ownerLabel } from "@/web/filters";
 import { ShieldCheck } from "lucide-react";
 import type { DashboardTicket } from "../filters.js";
 const ownerVariant = {
@@ -20,55 +21,68 @@ export function TicketList({
 }) {
   return (
     <div className="divide-y divide-border">
-      {tickets.map((ticket) => (
-        <button
-          type="button"
-          key={ticket.ticket_id}
-          aria-current={ticket.ticket_id === openedId ? "true" : undefined}
-          onClick={() => onOpen(ticket.ticket_id)}
-          className={`w-full border-l-2 p-4 text-left text-foreground hover:bg-muted/50 ${ticket.ticket_id === openedId ? "border-l-ring bg-accent" : "border-l-transparent bg-card"}`}
-        >
-          <div className="flex items-center justify-between gap-2">
-            <span className="font-semibold text-foreground">
-              {ticket.ticket_id}{" "}
-              <span className="font-normal text-muted-foreground">
-                · {ticket.created_at}
+      {tickets.map((ticket) => {
+        const active = ticket.ticket_id === openedId;
+        return (
+          <button
+            type="button"
+            key={ticket.ticket_id}
+            aria-current={active ? "true" : undefined}
+            onClick={() => onOpen(ticket.ticket_id)}
+            className={`w-full border-l-2 p-4 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring ${active ? "border-l-ring bg-accent/60" : "border-l-transparent hover:bg-muted/50"}`}
+          >
+            <div className="flex items-center gap-2">
+              <span className="font-mono text-xs font-semibold text-foreground">
+                {ticket.ticket_id}
               </span>
-            </span>
-            {ticket.redactions_applied.length > 0 && (
-              <ShieldCheck
-                aria-label="Sensitive content scrubbed"
-                className="size-4 text-emerald-600"
-              />
-            )}
-          </div>
-          <div className="mt-1 flex flex-wrap items-center gap-1.5">
-            <span className="font-medium">{ticket.store_name}</span>
-            <span className="text-muted-foreground">{ticket.platform}</span>
-            {ticket.issueTypes.map((issue) => (
-              <Badge key={issue} variant="secondary">
-                {issue}
+              <span className="min-w-0 flex-1 truncate text-xs tabular-nums text-muted-foreground">
+                {ticket.created_at}
+              </span>
+              {ticket.redactions_applied.length > 0 && (
+                <ShieldCheck
+                  aria-label="Sensitive content scrubbed"
+                  className="size-4 shrink-0 text-emerald-600 dark:text-emerald-400"
+                />
+              )}
+              <Badge
+                variant={
+                  ownerVariant[ticket.whoActs as keyof typeof ownerVariant] ??
+                  "secondary"
+                }
+              >
+                {ownerLabel(ticket.whoActs)}
               </Badge>
-            ))}
-            <Badge
-              variant={
-                ownerVariant[ticket.whoActs as keyof typeof ownerVariant] ??
-                "secondary"
-              }
-            >
-              {ticket.whoActs}
-            </Badge>
-            {showAgent && (
-              <span className="ml-auto text-xs text-muted-foreground">
-                {ticket.assigned_agent}
+            </div>
+            <div className="mt-2 flex min-w-0 items-center gap-2">
+              <span className="truncate text-sm font-medium">
+                {ticket.store_name}
               </span>
-            )}
-          </div>
-          <p className="mt-2 truncate text-sm text-muted-foreground">
-            {ticket.sanitized_message}
-          </p>
-        </button>
-      ))}
+              <span className="shrink-0 rounded-md bg-muted px-1.5 py-0.5 text-[11px] text-muted-foreground">
+                {ticket.platform}
+              </span>
+              {showAgent && (
+                <span className="ml-auto shrink-0 truncate text-xs text-muted-foreground">
+                  {ticket.assigned_agent}
+                </span>
+              )}
+            </div>
+            <p className="mt-2 truncate text-xs text-muted-foreground">
+              {ticket.sanitized_message}
+            </p>
+            <div className="mt-2 flex flex-wrap gap-1.5">
+              {ticket.issueTypes.map((issue) => (
+                <Badge
+                  key={issue}
+                  variant="secondary"
+                  className="px-2 py-0.5 text-[11px]"
+                >
+                  {issueLabel(issue)}
+                </Badge>
+              ))}
+            </div>
+          </button>
+        );
+      })}
     </div>
   );
 }

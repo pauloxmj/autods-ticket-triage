@@ -2,15 +2,20 @@ import type { TriageOutput, TriageRecord } from "@/core/schemas.js";
 import { Alert, AlertDescription, AlertTitle } from "@/web/components/ui/alert";
 import { Badge } from "@/web/components/ui/badge";
 import { Button } from "@/web/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "@/web/components/ui/card";
+import { Card, CardContent } from "@/web/components/ui/card";
 import { Textarea } from "@/web/components/ui/textarea";
-import { AlertTriangle, Check, Copy, ShieldCheck } from "lucide-react";
+import { issueLabel, ownerLabel } from "@/web/filters";
+import {
+  AlertTriangle,
+  ArrowLeft,
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  Copy,
+  ShieldCheck,
+} from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+
 type BugSummary = TriageOutput["meta"]["bug_summary"];
 const ownerVariant = {
   dev: "dev",
@@ -22,28 +27,47 @@ function Field({
   label,
   value,
   warning,
-}: { label: string; value: string | number; warning: boolean }) {
+}: {
+  label: string;
+  value: string | number;
+  warning: boolean;
+}) {
   return (
     <div
-      className={`rounded-lg p-2 ${warning ? "bg-amber-100 text-amber-950" : "bg-muted/60"}`}
+      className={`rounded-lg p-2.5 ${warning ? "border border-amber-500/35 bg-amber-500/12 text-amber-900 dark:text-amber-200" : "border border-border bg-muted/50"}`}
     >
       <span className="text-xs text-muted-foreground">{label}</span>
-      <strong className="block text-sm">{value}</strong>
+      <strong className="block text-sm tabular-nums">{value}</strong>
     </div>
   );
 }
+
 export function TicketDetail({
   ticket,
   bugs,
   draft,
   onDraftChange,
+  isEdited,
+  onResetDraft,
+  onBack,
+  onPrevious,
+  onNext,
+  canPrevious,
+  canNext,
 }: {
   ticket: TriageRecord;
   bugs: BugSummary;
   draft: string;
   onDraftChange: (value: string) => void;
+  isEdited: boolean;
+  onResetDraft: () => void;
+  onBack: () => void;
+  onPrevious: () => void;
+  onNext: () => void;
+  canPrevious: boolean;
+  canNext: boolean;
 }) {
-  const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useState<"reply" | "dev" | null>(null);
   const [copyError, setCopyError] = useState("");
   const copiedTimeout = useRef<number | null>(null);
   useEffect(
@@ -54,45 +78,81 @@ export function TicketDetail({
     [],
   );
   const parts = ticket.sanitized_message.split(/(\[REDACTED_[A-Z_]+\])/g);
-  async function copyReply() {
+  async function copyText(value: string, kind: "reply" | "dev") {
     try {
-      await navigator.clipboard.writeText(draft);
+      await navigator.clipboard.writeText(value);
       setCopyError("");
-      setCopied(true);
+      setCopied(kind);
       if (copiedTimeout.current !== null)
         window.clearTimeout(copiedTimeout.current);
-      copiedTimeout.current = window.setTimeout(() => setCopied(false), 1400);
+      copiedTimeout.current = window.setTimeout(() => setCopied(null), 1400);
     } catch {
       setCopyError(
-        "Clipboard access failed. Select and copy the reply manually.",
+        "Clipboard access failed. Select and copy the text manually.",
       );
     }
   }
+  const devPacket = [
+    `Ticket: ${ticket.ticket_id}`,
+    `Error: ${ticket.error_shown ?? "Unknown"}`,
+    `Affected reports: ${bugs.count}`,
+    `Earliest report: ${bugs.earliestCreatedAt ?? "Unknown"}`,
+    `Sample ticket IDs: ${bugs.sampleTicketIds.join(", ") || "None"}`,
+  ].join("\n");
   return (
-    <article className="space-y-5 p-5 md:p-7">
-      <header>
+    <article className="space-y-5 p-4 sm:p-5 lg:p-6">
+      <header className="sticky top-0 z-10 -mx-4 -mt-4 space-y-3 border-b border-border bg-card/95 px-4 py-3 backdrop-blur sm:-mx-5 sm:-mt-5 sm:px-5 lg:-mx-6 lg:-mt-6 lg:px-6">
+        <div className="flex items-center justify-between gap-2 lg:hidden">
+          <Button variant="ghost" size="sm" onClick={onBack}>
+            <ArrowLeft className="size-4" /> Back to queue
+          </Button>
+          <div className="flex gap-1">
+            <Button
+              variant="outline"
+              size="sm"
+              aria-label="Previous ticket"
+              disabled={!canPrevious}
+              onClick={onPrevious}
+            >
+              <ChevronLeft className="size-4" /> Prev
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              aria-label="Next ticket"
+              disabled={!canNext}
+              onClick={onNext}
+            >
+              Next <ChevronRight className="size-4" />
+            </Button>
+          </div>
+        </div>
         <div className="flex flex-wrap items-center gap-2">
-          <h2 className="text-2xl font-bold">{ticket.ticket_id}</h2>
+          <h2 className="font-mono text-xl font-bold sm:text-2xl">
+            {ticket.ticket_id}
+          </h2>
           <Badge
             variant={
               ownerVariant[ticket.whoActs as keyof typeof ownerVariant] ??
               "secondary"
             }
           >
-            {ticket.whoActs}
+            {ownerLabel(ticket.whoActs)}
           </Badge>
           <Badge variant="outline">{ticket.language}</Badge>
+          {isEdited && <Badge variant="secondary">Edited</Badge>}
         </div>
-        <p className="mt-1 text-muted-foreground">
+        <p className="text-xs text-muted-foreground sm:text-sm">
           {ticket.store_name} · {ticket.platform} · {ticket.supplier} ·{" "}
-          {ticket.created_at}
+          <span className="tabular-nums">{ticket.created_at}</span>
         </p>
       </header>
-      <Card>
-        <CardHeader>
-          <CardTitle>Account telemetry</CardTitle>
-        </CardHeader>
-        <CardContent className="grid grid-cols-2 gap-2 pt-0 md:grid-cols-4">
+
+      <section aria-labelledby="telemetry-title" className="space-y-3">
+        <h3 id="telemetry-title" className="text-sm font-semibold">
+          Account telemetry
+        </h3>
+        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
           <Field
             label="Store status"
             value={ticket.store_status}
@@ -113,34 +173,20 @@ export function TicketDetail({
             value={ticket.error_shown ?? "None"}
             warning={Boolean(ticket.error_shown)}
           />
-        </CardContent>
-      </Card>
-      <section>
-        <h3 className="mb-2 font-semibold">Sanitized customer message</h3>
-        <p className="whitespace-pre-line rounded-xl border bg-card p-4 leading-7">
-          {parts.map((part, idx) =>
-            part.startsWith("[REDACTED_") ? (
-              <Badge key={`${ticket.ticket_id}-${idx}`} variant="redacted">
-                {part}
-              </Badge>
-            ) : (
-              part
-            ),
-          )}
-        </p>
-        {ticket.redactions_applied.length > 0 && (
-          <p className="mt-2 flex items-center gap-1 text-xs text-emerald-700">
-            <ShieldCheck className="size-4" />
-            Sensitive details were scrubbed before processing.
-          </p>
-        )}
+        </div>
       </section>
-      <section>
-        <h3 className="mb-2 font-semibold">AI triage diagnosis</h3>
-        <div className="mb-2 flex flex-wrap gap-2">
+
+      <section
+        aria-labelledby="diagnosis-title"
+        className="space-y-3 rounded-xl border border-border bg-card p-4"
+      >
+        <h3 id="diagnosis-title" className="text-sm font-semibold">
+          AI triage diagnosis
+        </h3>
+        <div className="flex flex-wrap gap-2">
           {ticket.issueTypes.map((issue) => (
             <Badge key={issue} variant="secondary">
-              {issue}
+              {issueLabel(issue)}
             </Badge>
           ))}
         </div>
@@ -149,40 +195,106 @@ export function TicketDetail({
             <li key={line}>{line}</li>
           ))}
         </ul>
-        <p className="mt-3 rounded-lg bg-muted p-3 text-sm text-muted-foreground">
-          {ticket.internalNote}
-        </p>
+        <div className="rounded-lg bg-muted/60 p-3">
+          <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+            Internal note
+          </p>
+          <p className="text-sm">{ticket.internalNote}</p>
+        </div>
         {ticket.issueTypes.includes("platform_bug") && (
-          <Alert variant="destructive" className="mt-3 flex items-start gap-3">
+          <Alert
+            variant="destructive"
+            className="flex flex-wrap items-start gap-3"
+          >
             <AlertTriangle className="size-4 shrink-0" />
-            <div className="min-w-0">
-              <AlertTitle>Dev escalation packet</AlertTitle>
+            <div className="min-w-0 flex-1">
+              <AlertTitle>Dev Escalation Packet</AlertTitle>
               <AlertDescription>
                 {bugs.count} reports · earliest {bugs.earliestCreatedAt ?? "—"}
                 <br />
                 {Object.entries(bugs.errorCounts)
-                  .map(([e, n]) => `${e}: ${n}`)
+                  .map(([error, count]) => `${error}: ${count}`)
                   .join(" · ")}
                 <br />
-                Examples: {bugs.sampleTicketIds.join(", ")}
+                Examples: {bugs.sampleTicketIds.join(", ") || "—"}
               </AlertDescription>
             </div>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => void copyText(devPacket, "dev")}
+            >
+              {copied === "dev" ? (
+                <Check className="size-4" />
+              ) : (
+                <Copy className="size-4" />
+              )}
+              {copied === "dev" ? "Copied" : "Copy Dev Packet"}
+            </Button>
           </Alert>
         )}
       </section>
-      <section>
-        <h3 className="mb-2 font-semibold">Draft reply</h3>
+
+      <section aria-labelledby="message-title" className="space-y-2">
+        <h3 id="message-title" className="text-sm font-semibold">
+          Sanitized customer message
+        </h3>
+        <Card className="shadow-none">
+          <CardContent className="whitespace-pre-line p-4 text-sm leading-7">
+            {parts.map((part, index) =>
+              part.startsWith("[REDACTED_") ? (
+                <Badge
+                  key={`${ticket.ticket_id}-${index}`}
+                  variant="redacted"
+                  className="mx-0.5 font-mono text-[11px]"
+                >
+                  {part}
+                </Badge>
+              ) : (
+                part
+              ),
+            )}
+          </CardContent>
+        </Card>
+        {ticket.redactions_applied.length > 0 && (
+          <p className="flex items-center gap-1.5 text-xs text-emerald-700 dark:text-emerald-300">
+            <ShieldCheck className="size-4" /> Sensitive details were scrubbed
+            before processing.
+          </p>
+        )}
+      </section>
+
+      <section aria-labelledby="draft-title" className="space-y-2">
+        <div className="flex items-center justify-between gap-3">
+          <h3 id="draft-title" className="text-sm font-semibold">
+            Draft reply
+          </h3>
+          <span className="text-xs tabular-nums text-muted-foreground">
+            {draft.length} characters
+          </span>
+        </div>
         <Textarea
           value={draft}
-          onChange={(e) => onDraftChange(e.target.value)}
-          className="min-h-32"
+          onChange={(event) => onDraftChange(event.target.value)}
+          className="min-h-36 bg-card"
         />
-        <Button className="mt-2" onClick={copyReply}>
-          {copied ? <Check /> : <Copy />}
-          {copied ? "Copied!" : "Copy Reply"}
-        </Button>
+        <div className="flex flex-wrap items-center gap-2">
+          <Button onClick={() => void copyText(draft, "reply")}>
+            {copied === "reply" ? (
+              <Check className="size-4" />
+            ) : (
+              <Copy className="size-4" />
+            )}
+            {copied === "reply" ? "Copied!" : "Copy Reply"}
+          </Button>
+          {isEdited && (
+            <Button variant="outline" onClick={onResetDraft}>
+              Reset Draft
+            </Button>
+          )}
+        </div>
         {copyError && (
-          <output className="mt-2 block text-sm text-destructive">
+          <output className="block text-sm text-destructive">
             {copyError}
           </output>
         )}

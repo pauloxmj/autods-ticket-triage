@@ -1,7 +1,23 @@
 <!doctype html>
 <html lang="en">
-  <head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Ticket Triage Morning View</title>  <script type="module" crossorigin src="/assets/index-H4uV2DB9.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-ugvhVt6F.css">
-</head>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ticket Triage Morning View</title>
+    <script>
+      (() => {
+        let theme = "dark";
+        try {
+          const saved = localStorage.getItem("triage-theme");
+          if (saved === "dark" || saved === "light") theme = saved;
+        } catch {
+          // Restricted storage keeps the dark default.
+        }
+        document.documentElement.classList.toggle("dark", theme === "dark");
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-CSrhT_XE.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-Bl-4QYI9.css">
+  </head>
   <body><div id="root"></div></body>
 </html>

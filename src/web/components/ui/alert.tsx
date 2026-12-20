@@ -6,7 +6,7 @@ const styles = cva("relative w-full rounded-lg border p-4", {
     variant: {
       default: "bg-card text-card-foreground",
       destructive:
-        "border-destructive/50 text-destructive [&>svg]:text-destructive",
+        "border-destructive/40 bg-destructive/10 text-rose-800 dark:text-rose-200 [&>svg]:text-destructive",
     },
   },
   defaultVariants: { variant: "default" },
