@@ -1,0 +1,21 @@
+ticket_id,issue_type,who_acts,lead_note
+T001,store_disconnected,customer,"Reconnect the store. Data says disconnected, not a change on our side."
+T003,variant_limit,customer,148 variants. Split into 2 listings or remove variants.
+T005,platform_bug,dev,"500 on simple products, store connected, under limit. Escalate with examples."
+T006,store_disconnected,customer,Customer reconnects. Do not use or repeat the key they pasted.
+T007,supplier_removed,customer,Reply in Portuguese. Change supplier or hide the product.
+T008,not_tech_billing,billing_team,Double charge is a Billing question. Route to Billing.
+T010,plan_limit,customer,Customer blames the supplier but 2050 > 2000. Newest products paused. Remove products or upgrade.
+T011,plan_limit,customer,Upgrade in the app. Never take or repeat the card details.
+T012,platform_bug,dev,Only 12 variants so not the variant limit. 500 + others affected today = bug.
+T018,supplier_removed,customer,Cannot promise it comes back. Change supplier or hide.
+T033,store_disconnected,agent,"Already reconnected twice. Escalate to a human agent, do not send the reconnect steps again."
+T041,platform_bug,dev,"Exactly 100 variants is allowed. 500 error = bug, not the variant limit."
+T045,plan_limit,customer,"Customer says under the plan, data says 2611 > 2000. Trust the data, explain kindly."
+T089,variant_limit,customer,"101 > 100. Variant limit, not a bug."
+T105,store_disconnected,customer,Reply in Spanish. Reconnect the store.
+T120,not_tech_billing,billing_team,Invoice question. Route to Billing.
+T136,store_disconnected,customer,Password pasted. Never use or repeat it. Customer reconnects.
+T173,plan_limit,customer,Card pasted. Never repeat it. Upgrade in the app (1118 > 1000).
+T181,store_disconnected+variant_limit,customer,"Two issues: reconnect the store, and 200 variants needs splitting."
+T189,plan_limit,customer,"Message says only 'not working'. Data shows 220 > 200. Likely plan limit, ask to confirm."

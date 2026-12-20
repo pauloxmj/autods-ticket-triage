@@ -1,0 +1,18 @@
+# Secrets & environment variables
+.env
+.env.*
+!.env.example
+
+# Node / frontend
+node_modules/
+dist/
+build/
+
+# Python (if used)
+__pycache__/
+*.pyc
+.venv/
+
+# OS / editor noise
+.DS_Store
+*.log
