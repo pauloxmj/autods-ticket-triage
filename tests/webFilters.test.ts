@@ -103,4 +103,13 @@ describe("dashboard filters", () => {
       scrubbed: 0,
     });
   });
+  it("filters to tickets with redactions", () => {
+    const filtered = visibleTickets(tickets, "Team Lead", {
+      search: "",
+      issueType: "",
+      whoActs: "",
+      redactedOnly: true,
+    });
+    expect(filtered.map((ticket) => ticket.ticket_id)).toEqual(["T1"]);
+  });
 });

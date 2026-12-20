@@ -76,7 +76,7 @@ async function main() {
   );
   const concurrency = integerSetting(
     process.env.LLM_CONCURRENCY,
-    provider === "gemini" ? 1 : 10,
+    provider === "gemini" ? 1 : provider === "anthropic" ? 5 : 10,
     false,
   );
   const delayMs = integerSetting(

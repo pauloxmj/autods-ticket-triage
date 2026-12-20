@@ -1,7 +1,7 @@
 import { TriageError } from "../core/errors.js";
 import { LlmModifiersSchema } from "../core/schemas.js";
 import type { LlmClient, LlmTriageInput, LlmTriageResponse } from "./types.js";
-import { buildPrompt } from "./types.js";
+import { SYSTEM_INSTRUCTION, buildPrompt } from "./types.js";
 
 type GeminiClientOptions = {
   apiKey: string;
@@ -17,7 +17,6 @@ type GeminiResponse = {
     thoughtsTokenCount?: number;
   };
 };
-const systemInstruction = `Return ONLY a JSON object with exactly these keys and types: isBilling boolean; reconnectAttemptsExhausted boolean; isVague boolean; language canonical ISO-639-1 code (en, pt, es, de, fr); draftReply string in the customer's language (written for a support ticket, not live chat); internalNote concise string. Set isVague=true whenever the customer message itself is very short or non-specific (e.g., "not working", "???"), even if account data shows a likely cause—in that case explain the likely cause from Account data and end with one short confirmation question. Address every signal listed in Signals (including multi-issue tickets) and trust Account data over customer guesses. Follow every guide rule: do not promise restocks or bug ETAs, do not accept card details or credentials, do not resend reconnect steps after two failed attempts, and for billing tickets state that you are routing the ticket to the Billing team rather than telling the customer to open a new request.`;
 
 function retryAfterMs(
   value: string | null,
@@ -91,7 +90,7 @@ async function postGenerate(
       signal: AbortSignal.timeout(30_000),
       headers: { "x-goog-api-key": apiKey, "Content-Type": "application/json" },
       body: JSON.stringify({
-        systemInstruction: { parts: [{ text: systemInstruction }] },
+        systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
         contents: [{ role: "user", parts: [{ text: buildPrompt(input) }] }],
         generationConfig: {
           responseMimeType: "application/json",

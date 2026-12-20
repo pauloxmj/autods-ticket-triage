@@ -42,7 +42,7 @@ async function main() {
     `- **Owner accuracy:** ${ownerMatches}/${labels.length} (${(result.whoActsAccuracy * 100).toFixed(1)}%).`,
     `- **Combined accuracy:** ${combinedMatches}/${labels.length} (${(result.combinedAccuracy * 100).toFixed(1)}%).`,
     `- **Differences vs. lead_labels.csv:** ${mismatches.length ? mismatches.map((row) => row.ticket_id).join(", ") : "None (0 mismatches on classification or action owner)."}`,
-    `- **${output.meta.total_tickets}-ticket run:** ${output.meta.model}; ${output.meta.total_input_tokens.toLocaleString()} input tokens; ${output.meta.total_output_tokens.toLocaleString()} output tokens; actual free-tier spend $${output.meta.total_cost_usd.toFixed(4)}. Paid-tier equivalents: $${geminiCost.toFixed(4)} on Gemini 3.5 Flash-Lite or $${haikuCost.toFixed(4)} on Claude Haiku 5.5.`,
+    `- **${output.meta.total_tickets}-ticket run:** ${output.meta.model}; ${output.meta.total_input_tokens.toLocaleString()} input tokens; ${output.meta.total_output_tokens.toLocaleString()} output tokens; ${output.meta.total_cost_usd > 0 ? `actual spend $${output.meta.total_cost_usd.toFixed(4)}` : `actual spend $0.0000 (paid-tier equivalents: $${geminiCost.toFixed(4)} on Gemini 3.5 Flash-Lite or $${haikuCost.toFixed(4)} on Claude Haiku 5.5)`}.`,
     "",
   ].join("\n");
   await writeFile(target, `${result.markdown}\n${footer}`);
