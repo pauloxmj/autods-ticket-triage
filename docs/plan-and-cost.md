@@ -1,0 +1,64 @@
+# Part 1 — Morning Support Triage Plan
+
+## What the Team Lead needs
+
+The lead needs one morning view that replaces four repetitive checks: store connection, supplier availability, plan capacity, and the product page. It should show what the account data says is wrong, who acts next, and a safe draft reply. Agents should see only assigned tickets; engineering should receive real platform failures instead of customer-fixable noise. Sensitive credentials and payment data must not be retained. Management also needs a predictable cost per ticket.
+
+## Questions and working assumptions
+
+| Question before building | Working assumption |
+|---|---|
+| Standalone page or helpdesk sidebar? | Use a standalone static mockup now; keep the pipeline helpdesk-agnostic. |
+| Is reconnect-attempt history available? | It is absent from the CSV, so detect “already reconnected twice” in customer text. Ask developers for an optional `reconnect_attempts_24h` field. |
+| Who owns a ticket with several issues? | Resolve precedence as `dev` > `agent` > `billing_team` > `customer`, while addressing every issue. |
+| Should phone numbers be scrubbed? | Yes. Scrub phone signatures before the LLM, and exclude customer email/name from prompts and the static output. |
+| When is a bug spike active? | Show an incident at three or more `platform_bug` tickets, with earliest time and two examples. |
+| How should billing handoff read? | Send a brief note in the customer’s language that the ticket was routed to Billing; do not answer billing questions in Tech. |
+
+## System parts, data flow, and data model
+
+```text
+CSV -> Boundary Parser -> Pre-LLM Secret Redactor -> Deterministic Signal Extractor
+    -> Injected LLM Modifiers & Drafter -> Pure Resolver & Leak Guard
+    -> output/triage_results.json + output/comparison_table.md -> Morning Mockup
+```
+
+The LLM returns only text-derived modifiers. Deterministic code owns final issue types, routing, and guide citations. The current batch contains 200 tickets. The measured run used `gemini-3.5-flash-lite` and recorded 265,045 input tokens and 31,938 output tokens.
+
+| Table | Primary key | Main fields |
+|---|---|---|
+| `users` | `user_id` | `name`, `email`, `role` (`lead`, `agent`, `admin`), `is_active` |
+| `tickets` | `ticket_id` | `created_at`, `assigned_agent_id` (FK), store/platform/supplier, `sanitized_message`, `redactions_applied`, `account_snapshot` |
+| `triage_results` | `result_id` | `ticket_id` (FK), prompt/model, `issue_types`, `who_acts`, guide lines, language, draft/internal note, token/cost fields, agent corrections, timestamp |
+
+The production tables retain sanitized intake only; raw customer messages and secrets are never written. Incident summaries are computed from triage results instead of a separate incident table.
+
+## Build order and quality loop
+
+1. **Phase 1:** schema validation, in-memory redaction, deterministic rules, and unit tests. This removes the immediate secret exposure risk and handles the deterministic account-data portion at no API cost.
+2. **Phase 2:** injected LLM client and the 20-ticket `data/lead_labels.csv` evaluation.
+3. **Phase 3:** 200-ticket batch and the clickable morning mockup.
+4. **Phase 4:** request the diagnostic endpoint, then run a chatbot in shadow mode before considering autonomous customer-action branches.
+
+The current benchmark agrees with the lead on **20/20 (100.0%)** issue types, action owners, and combined matches. Keep this as a CI gate and expand the gold set quarterly to 100+ confirmed tickets. Record `agent_corrected_issue` and `agent_edited_draft` so classification and wording corrections can be monitored separately. Review 15–20 stratified tickets weekly, emphasizing compound, escalated, and multilingual cases. The manual audit of 200 drafts found prose gaps despite zero classification errors: T152 omitted one of its three actions; T011/T173 mixed Billing wording with a self-serve plan upgrade; T161 had a minor typo. Version the guide and prompt and retain the prompt version with each result.
+
+## Secrets and personal data
+
+**Prohibited secrets**—card numbers, adjacent expiry/CVV, store/API keys, and standalone or paired passwords—are redacted in memory before an LLM call, log, or file write. Narrative password-change statements remain intact because they explain connection failures. The pipeline checks generated drafts and notes with `assertNoSecretLeak`. The observed run redacted eight tickets: T006/T185 keys, T011/T173 payment details, T136 admin credentials, and T018/T063/T102 phone numbers. The output contained zero secret or email leaks, and all seven narrative password-change cases were preserved. Only redaction-kind flags are stored.
+
+Customer PII is handled separately from credentials: `customer_email` and `customer_name` are excluded from LLM input and output JSON; phone numbers are scrubbed. Production should encrypt PII at rest, enforce server-side JWT/session RBAC, apply retention limits, and use a paid API agreement with zero-training/ZDR terms. Google AI Studio’s free tier was used only because this assignment dataset is synthetic.
+
+## Cost at 500 tickets per day
+
+The production recommendation is **Claude Haiku 5.5** at $0.10 input and $0.50 output per million tokens. Observed averages were 1,325.2 input and 159.7 output tokens per ticket.
+
+`((1,325.2 / 1,000,000) × $0.10 + (159.7 / 1,000,000) × $0.50) = $0.000212/ticket` (approximately $0.000223 with a 5% retry buffer). At 500 tickets/day and 15,000/month, that is **$0.106/day**, **$3.19/month base**, or **$3.34/month buffered**.
+
+| Model | Base/month | With 5% buffer/month |
+|---|---:|---:|
+| Claude Haiku 5.5 | $3.19 | $3.34 |
+| Gemini 3.1 Flash-Lite | $8.56 | $8.99 |
+| GPT-5 mini | $9.76 | $10.25 |
+| Paid Gemini 3.5 Flash-Lite (measured model) | $11.95 | $12.55 |
+
+The test run itself cost **$0.0000** on the free tier. At measured token volume, paid-tier equivalents are about $0.1594 for Gemini 3.5 Flash-Lite or $0.0425 for Claude Haiku 5.5 per 200-ticket run. The injected `LlmClient` keeps provider switching to an adapter/configuration change. A multi-turn chatbot at roughly 2.5× tokens would cost about $7.98/month on Haiku before infrastructure; basic hosting and managed PostgreSQL add approximately $20–$50/month.

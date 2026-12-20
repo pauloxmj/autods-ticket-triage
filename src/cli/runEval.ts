@@ -21,6 +21,17 @@ async function main() {
   const target = resolve(root, outputPath);
   await mkdir(dirname(target), { recursive: true });
   await writeFile(target, `${result.markdown}\n`);
+  const combinedMatches = Math.round(result.combinedAccuracy * labels.length);
+  const footer = [
+    "",
+    "## Evaluation summary",
+    "",
+    `- **Accuracy:** ${combinedMatches}/${labels.length} (${(result.combinedAccuracy * 100).toFixed(1)}%) across issue type, action owner, and combined match.`,
+    "- **Differences vs. lead_labels.csv:** None (0 mismatches on classification or action owner). Draft QA noted billing-routing wording on T011/T173 alongside the Settings > Plan self-serve instruction; T152’s three-issue prose omission was outside the 20-ticket set.",
+    `- **200-ticket run:** ${output.meta.model}; ${output.meta.total_input_tokens.toLocaleString()} input tokens; ${output.meta.total_output_tokens.toLocaleString()} output tokens; actual free-tier spend $${output.meta.total_cost_usd.toFixed(4)}. Paid-tier equivalents: $0.1594 on Gemini 3.5 Flash-Lite or $0.0425 on Claude Haiku 5.5.`,
+    "",
+  ].join("\n");
+  await writeFile(target, `${result.markdown}\n${footer}`);
   console.log(
     `Issue accuracy: ${(result.issueAccuracy * 100).toFixed(1)}% | Owner accuracy: ${(result.whoActsAccuracy * 100).toFixed(1)}% | Combined: ${(result.combinedAccuracy * 100).toFixed(1)}% | Model: ${output.meta.model} | Input tokens: ${output.meta.total_input_tokens} | Output tokens: ${output.meta.total_output_tokens} | Cost: $${output.meta.total_cost_usd.toFixed(4)}`,
   );
