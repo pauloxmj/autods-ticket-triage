@@ -110,6 +110,7 @@ export function KpiStrip({
             key={action}
             type="button"
             aria-label={`${label}: ${value}; filter queue`}
+            aria-pressed={active}
             onClick={() => onFilter(action)}
             className={`min-w-0 cursor-pointer rounded-xl border border-l-2 bg-card text-left text-card-foreground transition hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${accents[action]} ${active ? "border-ring/50 ring-2 ring-ring" : "border-border"}`}
           >

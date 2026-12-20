@@ -103,6 +103,16 @@ export function FilterBar({
           </SelectContent>
         </Select>
       </div>
+      {filters.redactedOnly && (
+        <Button
+          variant="secondary"
+          size="sm"
+          aria-label="Remove Secrets scrubbed filter"
+          onClick={() => update({ redactedOnly: false })}
+        >
+          Secrets scrubbed <X className="size-3.5" />
+        </Button>
+      )}
       {active && (
         <Button
           variant="ghost"

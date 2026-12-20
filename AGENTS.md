@@ -33,4 +33,4 @@ Run and pass all applicable checks before reporting done:
 1. `pnpm typecheck`
 2. `pnpm lint`
 3. `pnpm test`
-4. `pnpm triage && pnpm eval` (when pipeline or schemas change)
+4. `pnpm triage -- --out /tmp/triage-stub.json && pnpm eval -- --in /tmp/triage-stub.json --out /tmp/eval-stub.md` (when pipeline or schemas change; do not overwrite committed `output/triage_results.json` with stub data)

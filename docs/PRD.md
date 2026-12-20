@@ -249,7 +249,7 @@ With mean customer message length at **75.6 characters** (max 155\) and determin
 
 * **Primary Model Recommendation:** **Anthropic Claude Haiku 5.5 (`claude-haiku-5-5`)** at **\~\$2.91/month** for 15,000 tickets (\~\$0.04 for the 200-ticket benchmark run). For asynchronous batch backfills or offline evaluations, Anthropic's Batch API halves token pricing to **\$1.46/month** (\$0.019 for 200 tickets), and prompt caching (\$0.01/1M cache reads) can cut repeated system-prompt input spend further. Because the pipeline injects `LlmClient`, switching to **Gemini 3.1 Flash-Lite (\$7.99/month)** or **GPT-5 mini (\$9.41/month)** is a single-adapter configuration change.  
 * **Chatbot & Infrastructure Overhead:** When expanding to the Part 3 multi-turn chatbot (\~2.5× token usage per conversation vs. single-shot ticket triage), estimated monthly LLM spend is **\~\$7.28/month** on Claude Haiku 5.5 (\~\$19.98/month on Gemini 3.1 Flash-Lite). Basic production hosting and managed PostgreSQL add roughly **\$20–\$50/month** in fixed infrastructure overhead.  
-* **Measured Run Verification:** Estimates above will be updated with exact observed token totals and actual USD spend once the live 200-ticket run completes.
+* **Measured Run Verification:** The completed 200-ticket measured run used 265,045 input and 31,938 output tokens. See [docs/plan-and-cost.md](plan-and-cost.md) for the methodology and Claude Haiku 5.5 estimate of $3.19/month base or $3.34/month with a 5% buffer.
 
 # **9\. Phased Rollout Plan & Ongoing Quality Loop**
 

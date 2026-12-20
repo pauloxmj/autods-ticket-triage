@@ -17,10 +17,11 @@ export function evaluateAgainstLeadLabels(
   const issue = rows.filter((r) => r.issue_match).length;
   const who = rows.filter((r) => r.who_match).length;
   const combined = rows.filter((r) => r.issue_match && r.who_match).length;
+  const denominator = rows.length || 1;
   return {
-    issueAccuracy: issue / rows.length,
-    whoActsAccuracy: who / rows.length,
-    combinedAccuracy: combined / rows.length,
+    issueAccuracy: issue / denominator,
+    whoActsAccuracy: who / denominator,
+    combinedAccuracy: combined / denominator,
     rows,
     markdown: `| Ticket | Expected issue | Actual issue | Expected owner | Actual owner | Match |\n|---|---|---|---|---|---|\n${rows.map((r) => `| ${r.ticket_id} | ${r.expected_issue} | ${r.actual_issue} | ${r.expected_who} | ${r.actual_who} | ${r.issue_match && r.who_match ? "✓" : "✗"} |`).join("\n")}`,
   };

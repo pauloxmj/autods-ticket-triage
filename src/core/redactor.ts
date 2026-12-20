@@ -27,7 +27,7 @@ export function redactMessage(raw: string) {
       match,
       user: string,
       _word: string,
-      _separator: string,
+      separator: string,
       spaceOnly: string,
       dq: string,
       sq: string,
@@ -36,7 +36,14 @@ export function redactMessage(raw: string) {
       const value = dq ?? sq ?? plain ?? "";
       const paired = Boolean(user);
       const unquotedValue = dq || sq ? value : value.replace(/[.?!]+$/, "");
-      if (spaceOnly && !paired && !passwordLike.test(unquotedValue))
+      if (
+        !dq &&
+        !sq &&
+        /^\s+(?:is|é|es)\s+$/i.test(separator) &&
+        !passwordLike.test(unquotedValue)
+      )
+        return match;
+      if (!paired && spaceOnly && !passwordLike.test(unquotedValue))
         return match;
       tokens.push(value);
       if (user) tokens.push(user);
@@ -51,9 +58,13 @@ export function redactMessage(raw: string) {
     "api_key",
   );
   text = text.replace(
-    /\b(?:api\s+key|access\s+key|key|token|secret)(?:\s*[:=]\s*|\s+is\s+)([^\s,;]+)/gi,
-    (_match, secret: string) => {
+    /\b(?:api\s+key|access\s+key|key|token|secret)(\s*[:=]\s*|\s+(?:is|é|es)\s+)([^\s,;]+)/gi,
+    (match, separator: string, secret: string) => {
       if (secret.startsWith("[REDACTED_")) return secret;
+      if (/^\s+(?:is|é|es)\s+$/i.test(separator)) {
+        const value = secret.replace(/[.?!]+$/, "");
+        if (!passwordLike.test(value)) return match;
+      }
       tokens.push(secret);
       mark("api_key");
       return "[REDACTED_API_KEY]";

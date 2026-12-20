@@ -7,6 +7,12 @@ const labels = [
 ];
 
 describe("lead label evaluator", () => {
+  it("returns zero accuracy when there are no labels", () => {
+    const result = evaluateAgainstLeadLabels([], []);
+    expect(result.issueAccuracy).toBe(0);
+    expect(result.whoActsAccuracy).toBe(0);
+    expect(result.combinedAccuracy).toBe(0);
+  });
   it("reports exact matches and renders a markdown table", () => {
     const result = evaluateAgainstLeadLabels(
       [

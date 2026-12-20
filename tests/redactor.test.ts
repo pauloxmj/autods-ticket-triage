@@ -149,6 +149,17 @@ describe("redactor", () => {
       ),
     ).not.toThrow();
   });
+  it("preserves status words after unquoted password and API key prose", () => {
+    for (const input of [
+      "my password is expired",
+      "my store access key is invalid",
+    ]) {
+      const result = redactMessage(input);
+      expect(result.sanitizedMessage).toBe(input);
+      expect(result.redactedTokens).toEqual([]);
+    }
+    expect(() => assertNoSecretLeak("Your connection expired.")).not.toThrow();
+  });
   it("preserves prose punctuation and date timestamps while redacting phones", () => {
     for (const input of [
       "I changed my password yesterday.",
