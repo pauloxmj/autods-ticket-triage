@@ -1,0 +1,21 @@
+{
+  "name": "autods-ticket-triage",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc -p tsconfig.build.json",
+    "lint": "biome check .",
+    "test": "vitest run",
+    "triage": "pnpm build && node dist/cli/runTriage.js",
+    "eval": "pnpm build && node dist/cli/runEval.js"
+  },
+  "dependencies": { "csv-parse": "^5.6.0", "zod": "^3.24.0" },
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.4",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0",
+    "vitest": "^2.1.0"
+  }
+}

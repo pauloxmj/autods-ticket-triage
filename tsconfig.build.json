@@ -1,0 +1,7 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "rootDir": "src"
+  },
+  "include": ["src/core/**/*.ts", "src/llm/**/*.ts", "src/cli/**/*.ts"]
+}
