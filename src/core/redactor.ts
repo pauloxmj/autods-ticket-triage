@@ -1,32 +1,81 @@
 import { TriageError } from "./errors.js";
 export type RedactionKind = "card" | "api_key" | "credentials" | "phone";
+const passwordWords = "password|passwd|pwd|senha|contraseña";
+const passwordLike = /[0-9!@#$%^&*+=~|<>/\\_-]/;
+
 export function redactMessage(raw: string) {
   let text = raw;
   const kinds: RedactionKind[] = [];
   const tokens: string[] = [];
+  const mark = (kind: RedactionKind) => {
+    if (!kinds.includes(kind)) kinds.push(kind);
+  };
   const swap = (re: RegExp, label: string, kind: RedactionKind) => {
     text = text.replace(re, (m) => {
       tokens.push(m);
-      if (!kinds.includes(kind)) kinds.push(kind);
+      mark(kind);
       return label;
     });
   };
-  swap(
-    /\b(?:\d[ -]*?){13,19}\b(?:\s*,?\s*exp(?:iry)?\s*[:=]?\s*\d{1,2}\/\d{2,4})?(?:\s*,?\s*(?:cvv|cvc)\s*[:=]?\s*\d{3,4})?/gi,
-    "[REDACTED_CARD]",
-    "card",
+  const credentials = new RegExp(
+    `\\b(?:user(?:name)?\\s+([^\\s,;]+)\\s*,?\\s*)?(${passwordWords})(\\s*[:=]\\s*|\\s+(?:is|é|es)\\s+|(\\s+))(?:"([^"]+)"|'([^']+)'|([^\\s,;]+))`,
+    "gi",
   );
+  text = text.replace(
+    credentials,
+    (
+      match,
+      user: string,
+      _word: string,
+      _separator: string,
+      spaceOnly: string,
+      dq: string,
+      sq: string,
+      plain: string,
+    ) => {
+      const value = dq ?? sq ?? plain ?? "";
+      const paired = Boolean(user);
+      const unquotedValue = dq || sq ? value : value.replace(/[.?!]+$/, "");
+      if (spaceOnly && !paired && !passwordLike.test(unquotedValue))
+        return match;
+      tokens.push(value);
+      if (user) tokens.push(user);
+      mark("credentials");
+      return "[REDACTED_CREDENTIALS]";
+    },
+  );
+  swap(/\b(?:\d[ -]*?){13,19}\b/gi, "[REDACTED_CARD]", "card");
   swap(
-    /\b(?:FAKEKEY-[A-Za-z0-9-]+|(?:shpat|shpca|sk_live|pk_live)_[A-Za-z0-9_-]+|(?:key|token|secret)\s*[:=]\s*[^\s,;]+)/gi,
+    /\b(?:FAKEKEY-[A-Za-z0-9-]+|(?:shpat|shpca|sk_live|pk_live)_[A-Za-z0-9_-]+)/gi,
     "[REDACTED_API_KEY]",
     "api_key",
   );
-  swap(
-    /\b(?:user(?:name)?\s+\S+\s*,?\s*)?(?:password|pwd)(?!\s+(?:yesterday|today|recently|last\b|change\b|changed\b|reset\b|updated\b))\s*[:=]?\s*(?!changed\b|change\b|reset\b|updated\b)(?:"[^"]+"|'[^']+'|[^\s,;]+)/gi,
-    "[REDACTED_CREDENTIALS]",
-    "credentials",
+  text = text.replace(
+    /\b(?:api\s+key|access\s+key|key|token|secret)(?:\s*[:=]\s*|\s+is\s+)([^\s,;]+)/gi,
+    (_match, secret: string) => {
+      if (secret.startsWith("[REDACTED_")) return secret;
+      tokens.push(secret);
+      mark("api_key");
+      return "[REDACTED_API_KEY]";
+    },
   );
-  swap(/\+?\d[\d ()-]{7,}\d/g, "[REDACTED_PHONE]", "phone");
+  swap(/\b(?:cvv|cvc)\s*[:=]?\s*\d{3,4}\b/gi, "[REDACTED_CARD]", "card");
+  swap(
+    /\bexp(?:iry)?\s*[:=]?\s*\d{1,2}\/\d{2,4}\b/gi,
+    "[REDACTED_CARD]",
+    "card",
+  );
+  text = text.replace(/\+?\d[\d ()-]{7,}\d/g, (match) => {
+    if (
+      /^(?:\d{4}[-/]\d{2}[-/]\d{2}|\d{2}\/\d{2}\/\d{4}|\d{2}-\d{2}-\d{4})(?:\s+\d{2})?$/.test(
+        match,
+      )
+    )
+      return match;
+    tokens.push(match);
+    mark("phone");
+    return "[REDACTED_PHONE]";
+  });
   return {
     sanitizedMessage: text,
     redactionsApplied: kinds,
@@ -38,10 +87,15 @@ export function assertNoSecretLeak(
   extractedTokens: string[] = [],
 ): void {
   const risky =
-    /(?:FAKEKEY-|shpat_|shpca_|sk_live_|pk_live_)\S+|\b(?:\d[ -]*?){13,19}\b|\b(?:password|pwd)\s*[:=]\s*\S+|\b(?:cvv|cvc)\s*[:=]?\s*\d{3,4}\b|\bexp(?:iry)?\s*[:=]?\s*\d{1,2}\/\d{2,4}\b/i;
+    /(?:FAKEKEY-|shpat_|shpca_|sk_live_|pk_live_)\S+|\b(?:\d[ -]*?){13,19}\b|\b(?:cvv|cvc)\s*[:=]?\s*\d{3,4}\b|\bexp(?:iry)?\s*[:=]?\s*\d{1,2}\/\d{2,4}\b|\b(?:api\s+key|access\s+key|key|token|secret|password|passwd|pwd|senha|contraseña)\s*[:=]\s*(?!\[REDACTED_)[^\s,;]+/i.test(
+      text,
+    ) ||
+    /\b(?:api\s+key|access\s+key|key|token|secret|password|passwd|pwd|senha|contraseña)\s+(?:is|é|es)\s+(?!\[REDACTED_)(?=[^\s,;]*[0-9!@#$%^&*+=~|<>/\\_-])[^\s,;]+/i.test(
+      text,
+    );
   if (
-    risky.test(text) ||
-    extractedTokens.some((t) => t.length > 3 && text.includes(t))
+    risky ||
+    extractedTokens.some((token) => token.length > 3 && text.includes(token))
   )
     throw new TriageError("SECRET_LEAK", "Secret detected in generated text.");
 }

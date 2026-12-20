@@ -11,8 +11,10 @@ export function isRetryableError(error: unknown): boolean {
   if (error.code !== "LLM_ERROR") return false;
   if (/perday|daily[ -]?quota|quota.*per day/i.test(error.message))
     return false;
-  if (error.httpStatus === undefined) return true;
-  return error.httpStatus === 429 || error.httpStatus >= 500;
+  return (
+    error.httpStatus === 429 ||
+    (error.httpStatus !== undefined && error.httpStatus >= 500)
+  );
 }
 async function wait(ms: number) {
   if (ms > 0) await new Promise((resolve) => setTimeout(resolve, ms));
@@ -31,12 +33,11 @@ export async function runWithConcurrency<T, R>(
       while (next < items.length) {
         const i = next++;
         const item = items[i];
-        const start = nextStart;
-        nextStart += Math.max(0, delayMs);
+        const start = Math.max(nextStart, Date.now());
+        nextStart = start + Math.max(0, delayMs);
         await wait(start - Date.now());
         if (item !== undefined) {
           out[i] = await worker(item);
-          nextStart = Math.max(nextStart, Date.now() + Math.max(0, delayMs));
         }
       }
     }),
@@ -57,10 +58,15 @@ export async function withRetry<T>(
       error = e;
       if (!isRetryable(e)) throw e;
       const backoffs = [5000, 15000, 30000];
-      const retryDelay =
+      const baseDelay =
         e instanceof TriageError && e.retryAfterMs !== undefined
           ? e.retryAfterMs
           : (delayMs ?? backoffs[i] ?? 30000);
+      const retryDelay =
+        delayMs !== undefined ||
+        (e instanceof TriageError && e.retryAfterMs !== undefined)
+          ? baseDelay
+          : baseDelay * (0.8 + Math.random() * 0.4);
       if (i + 1 < attempts) await wait(retryDelay);
     }
   }

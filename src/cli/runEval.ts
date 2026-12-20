@@ -20,15 +20,29 @@ async function main() {
   const result = evaluateAgainstLeadLabels(output.tickets, labels);
   const target = resolve(root, outputPath);
   await mkdir(dirname(target), { recursive: true });
-  await writeFile(target, `${result.markdown}\n`);
-  const combinedMatches = Math.round(result.combinedAccuracy * labels.length);
+  const issueMatches = result.rows.filter((row) => row.issue_match).length;
+  const ownerMatches = result.rows.filter((row) => row.who_match).length;
+  const combinedMatches = result.rows.filter(
+    (row) => row.issue_match && row.who_match,
+  ).length;
+  const mismatches = result.rows.filter(
+    (row) => !row.issue_match || !row.who_match,
+  );
+  const geminiCost =
+    (output.meta.total_input_tokens * 0.3) / 1_000_000 +
+    (output.meta.total_output_tokens * 2.5) / 1_000_000;
+  const haikuCost =
+    (output.meta.total_input_tokens * 0.1) / 1_000_000 +
+    (output.meta.total_output_tokens * 0.5) / 1_000_000;
   const footer = [
     "",
     "## Evaluation summary",
     "",
-    `- **Accuracy:** ${combinedMatches}/${labels.length} (${(result.combinedAccuracy * 100).toFixed(1)}%) across issue type, action owner, and combined match.`,
-    "- **Differences vs. lead_labels.csv:** None (0 mismatches on classification or action owner). Draft QA noted billing-routing wording on T011/T173 alongside the Settings > Plan self-serve instruction; T152’s three-issue prose omission was outside the 20-ticket set.",
-    `- **200-ticket run:** ${output.meta.model}; ${output.meta.total_input_tokens.toLocaleString()} input tokens; ${output.meta.total_output_tokens.toLocaleString()} output tokens; actual free-tier spend $${output.meta.total_cost_usd.toFixed(4)}. Paid-tier equivalents: $0.1594 on Gemini 3.5 Flash-Lite or $0.0425 on Claude Haiku 5.5.`,
+    `- **Issue accuracy:** ${issueMatches}/${labels.length} (${(result.issueAccuracy * 100).toFixed(1)}%).`,
+    `- **Owner accuracy:** ${ownerMatches}/${labels.length} (${(result.whoActsAccuracy * 100).toFixed(1)}%).`,
+    `- **Combined accuracy:** ${combinedMatches}/${labels.length} (${(result.combinedAccuracy * 100).toFixed(1)}%).`,
+    `- **Differences vs. lead_labels.csv:** ${mismatches.length ? mismatches.map((row) => row.ticket_id).join(", ") : "None (0 mismatches on classification or action owner)."}`,
+    `- **${output.meta.total_tickets}-ticket run:** ${output.meta.model}; ${output.meta.total_input_tokens.toLocaleString()} input tokens; ${output.meta.total_output_tokens.toLocaleString()} output tokens; actual free-tier spend $${output.meta.total_cost_usd.toFixed(4)}. Paid-tier equivalents: $${geminiCost.toFixed(4)} on Gemini 3.5 Flash-Lite or $${haikuCost.toFixed(4)} on Claude Haiku 5.5.`,
     "",
   ].join("\n");
   await writeFile(target, `${result.markdown}\n${footer}`);

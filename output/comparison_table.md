@@ -23,6 +23,8 @@
 
 ## Evaluation summary
 
-- **Accuracy:** 20/20 (100.0%) across issue type, action owner, and combined match.
-- **Differences vs. lead_labels.csv:** None (0 mismatches on classification or action owner). Draft QA noted billing-routing wording on T011/T173 alongside the Settings > Plan self-serve instruction; T152’s three-issue prose omission was outside the 20-ticket set.
+- **Issue accuracy:** 20/20 (100.0%).
+- **Owner accuracy:** 20/20 (100.0%).
+- **Combined accuracy:** 20/20 (100.0%).
+- **Differences vs. lead_labels.csv:** None (0 mismatches on classification or action owner).
 - **200-ticket run:** gemini-3.5-flash-lite; 265,045 input tokens; 31,938 output tokens; actual free-tier spend $0.0000. Paid-tier equivalents: $0.1594 on Gemini 3.5 Flash-Lite or $0.0425 on Claude Haiku 5.5.

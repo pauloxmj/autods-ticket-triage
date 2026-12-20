@@ -10,7 +10,7 @@ import {
 } from "@/web/components/ui/card";
 import { Textarea } from "@/web/components/ui/textarea";
 import { AlertTriangle, Check, Copy, ShieldCheck } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 type BugSummary = TriageOutput["meta"]["bug_summary"];
 const ownerVariant = {
   dev: "dev",
@@ -35,17 +35,33 @@ function Field({
 export function TicketDetail({
   ticket,
   bugs,
-}: { ticket: TriageRecord; bugs: BugSummary }) {
-  const [draft, setDraft] = useState(ticket.draftReply);
+  draft,
+  onDraftChange,
+}: {
+  ticket: TriageRecord;
+  bugs: BugSummary;
+  draft: string;
+  onDraftChange: (value: string) => void;
+}) {
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState("");
+  const copiedTimeout = useRef<number | null>(null);
+  useEffect(
+    () => () => {
+      if (copiedTimeout.current !== null)
+        window.clearTimeout(copiedTimeout.current);
+    },
+    [],
+  );
   const parts = ticket.sanitized_message.split(/(\[REDACTED_[A-Z_]+\])/g);
   async function copyReply() {
     try {
       await navigator.clipboard.writeText(draft);
       setCopyError("");
       setCopied(true);
-      window.setTimeout(() => setCopied(false), 1400);
+      if (copiedTimeout.current !== null)
+        window.clearTimeout(copiedTimeout.current);
+      copiedTimeout.current = window.setTimeout(() => setCopied(false), 1400);
     } catch {
       setCopyError(
         "Clipboard access failed. Select and copy the reply manually.",
@@ -95,10 +111,7 @@ export function TicketDetail({
           <Field
             label="Error"
             value={ticket.error_shown ?? "None"}
-            warning={Boolean(
-              ticket.error_shown?.includes("500") ||
-                ticket.error_shown === "Product unavailable at source",
-            )}
+            warning={Boolean(ticket.error_shown)}
           />
         </CardContent>
       </Card>
@@ -161,7 +174,7 @@ export function TicketDetail({
         <h3 className="mb-2 font-semibold">Draft reply</h3>
         <Textarea
           value={draft}
-          onChange={(e) => setDraft(e.target.value)}
+          onChange={(e) => onDraftChange(e.target.value)}
           className="min-h-32"
         />
         <Button className="mt-2" onClick={copyReply}>

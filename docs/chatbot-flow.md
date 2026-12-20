@@ -35,16 +35,16 @@ All matching deterministic signals are retained in guide order. Owner precedence
 
 ## Deterministic versus flexible
 
-| Must run identically every time | Why |
+| Category | Behavior | Why |
 |---|---|
-| Redact credentials, cards, and phones before model calls or storage | Prevents disclosure and retention of prohibited data. |
-| Read-only diagnostics lookup and numeric comparisons (`> 100`, `> plan limit`) | Account facts, not customer guesses, determine root cause. |
-| Retain every matching signal and apply routing precedence | Compound tickets must not lose an issue or owner. |
-| Negative policy rules: no restock promise, no bug ETA, no card handling | Prevents unsafe or unsupported commitments. |
-| Leak-check generated text and route API failures to a human | Keeps secrets out of replies and avoids guessing. |
-| Billing and reconnect handoffs | Prevents the Tech bot from doing work owned by another team or repeating failed steps. |
-| Empathy, sentence order, and concise phrasing | Natural wording can change without changing the diagnosis. |
-| Multilingual wording and one clarifying question’s phrasing | The reply should fit the customer while preserving the same branch. |
+| Deterministic | Redact credentials, cards, and phones before model calls or storage | Prevents disclosure and retention of prohibited data. |
+| Deterministic | Read-only diagnostics lookup and numeric comparisons (`> 100`, `> plan limit`) | Account facts, not customer guesses, determine root cause. |
+| Deterministic | Retain every matching signal and apply routing precedence | Compound tickets must not lose an issue or owner. |
+| Deterministic | Negative policy rules: no restock promise, no bug ETA, no card handling | Prevents unsafe or unsupported commitments. |
+| Deterministic | Leak-check generated text and route API failures to a human | Keeps secrets out of replies and avoids guessing. |
+| Deterministic | Billing and reconnect handoffs | Prevents the Tech bot from doing work owned by another team or repeating failed steps. |
+| Flexible | Empathy, sentence order, and concise phrasing | Natural wording can change without changing the diagnosis. |
+| Flexible | Multilingual wording and one clarifying question’s phrasing | The reply should fit the customer while preserving the same branch. |
 
 ## Test chats
 

@@ -19,18 +19,19 @@ export function TicketList({
   onOpen: (id: string) => void;
 }) {
   return (
-    <div className="divide-y divide-slate-100">
+    <div className="divide-y divide-border">
       {tickets.map((ticket) => (
         <button
           type="button"
           key={ticket.ticket_id}
+          aria-current={ticket.ticket_id === openedId ? "true" : undefined}
           onClick={() => onOpen(ticket.ticket_id)}
-          className={`w-full p-4 text-left hover:bg-slate-50 ${ticket.ticket_id === openedId ? "bg-sky-50/80" : "bg-white"}`}
+          className={`w-full border-l-2 p-4 text-left text-foreground hover:bg-muted/50 ${ticket.ticket_id === openedId ? "border-l-ring bg-accent" : "border-l-transparent bg-card"}`}
         >
           <div className="flex items-center justify-between gap-2">
-            <span className="font-semibold text-slate-900">
+            <span className="font-semibold text-foreground">
               {ticket.ticket_id}{" "}
-              <span className="font-normal text-slate-400">
+              <span className="font-normal text-muted-foreground">
                 · {ticket.created_at}
               </span>
             </span>
@@ -43,7 +44,7 @@ export function TicketList({
           </div>
           <div className="mt-1 flex flex-wrap items-center gap-1.5">
             <span className="font-medium">{ticket.store_name}</span>
-            <span className="text-slate-400">{ticket.platform}</span>
+            <span className="text-muted-foreground">{ticket.platform}</span>
             {ticket.issueTypes.map((issue) => (
               <Badge key={issue} variant="secondary">
                 {issue}
@@ -58,12 +59,12 @@ export function TicketList({
               {ticket.whoActs}
             </Badge>
             {showAgent && (
-              <span className="ml-auto text-xs text-slate-500">
+              <span className="ml-auto text-xs text-muted-foreground">
                 {ticket.assigned_agent}
               </span>
             )}
           </div>
-          <p className="mt-2 truncate text-sm text-slate-500">
+          <p className="mt-2 truncate text-sm text-muted-foreground">
             {ticket.sanitized_message}
           </p>
         </button>

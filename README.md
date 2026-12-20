@@ -26,7 +26,7 @@ The first command opens the committed 200-ticket `gemini-3.5-flash-lite` result 
 
 ## Evaluation and measured run
 
-The saved Gemini run processed 200 synthetic exercise tickets with 265,045 input tokens and 31,938 output tokens. Spend recorded by the free tier was $0.0000. On `data/lead_labels.csv`, all 20 labels matched on issue type, action owner, and combined result. The comparison table includes token/cost telemetry and the prose-only findings from the manual draft audit.
+The saved Gemini run processed 200 synthetic exercise tickets with 265,045 input tokens and 31,938 output tokens. Spend recorded by the free tier was $0.0000. On `data/lead_labels.csv`, all 20 labels matched on issue type, action owner, and combined result. The comparison table includes token and cost telemetry.
 
 The 200-draft review found no classification errors, but found wording issues: T152’s draft omitted one action in a three-issue ticket; T011 and T173 mentioned Billing routing alongside the Settings > Plan self-serve instruction; T161 had a minor “Reconnected” typo. The resolver still recorded the correct classifications and guide lines. This is why draft QA remains part of the review loop.
 
@@ -34,7 +34,7 @@ The 200-draft review found no classification errors, but found wording issues: T
 
 AI tools assisted with architecture and PRD review, TypeScript/React implementation in VS Code, and the `gemini-3.5-flash-lite` run over the synthetic 200-ticket dataset. Provider output does not own issue classification or routing; deterministic code does.
 
-Verification performed: strict TypeScript typecheck; Biome lint; six Vitest suites, including dataset-backed secret redaction and all seven narrative password-change guards; 20/20 lead-label evaluation; serialized-output checks for secret/email leakage; manual review of all 200 drafts; and a production Vite build. The Google AI Studio free tier was used only because the exercise data is synthetic. Production use should follow the paid-provider privacy, retention, and RBAC plan in Part 1.
+Verification performed: strict TypeScript typecheck; Biome lint; nine Vitest suites, including dataset-backed secret redaction and all seven narrative password-change guards; 20/20 lead-label evaluation; serialized-output checks for secret/email leakage; manual review of all 200 drafts; and a production Vite build. The Google AI Studio free tier was used only because the exercise data is synthetic. Production use should follow the paid-provider privacy, retention, and RBAC plan in Part 1.
 
 **What works:** Deterministic multi-issue triage, pre-LLM redaction, 20/20 labeled classification/owner agreement, and a clickable role-scoped mockup over 200 tickets.
 **Biggest risk:** A correct diagnosis can still produce incomplete or inconsistent draft prose; keep human review and sampled QA in the loop.

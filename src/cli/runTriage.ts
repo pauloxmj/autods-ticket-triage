@@ -91,7 +91,7 @@ async function main() {
   const output = await runTriagePipeline({
     tickets,
     guideMarkdown,
-    llmClient: createClient(provider, { delayMs: 0 }),
+    llmClient: createClient(provider),
     clock: () => new Date(),
     concurrency,
     delayMs,

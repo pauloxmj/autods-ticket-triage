@@ -20,14 +20,25 @@ export const TicketRowSchema = z.object({
     z.string().nullable(),
   ),
   assigned_agent: z.string().min(1),
-  message: z.string(),
+  message: z.string().min(1),
 });
 export type TicketRow = z.infer<typeof TicketRowSchema>;
 export const LlmModifiersSchema = z.object({
   isBilling: z.boolean(),
   reconnectAttemptsExhausted: z.boolean(),
   isVague: z.boolean(),
-  language: z.string().regex(/^[a-z]{2}(-[A-Z]{2})?$/),
+  language: z
+    .string()
+    .transform((value) => {
+      const trimmed = value.trim();
+      const parts = trimmed.split("-");
+      if (parts.length > 2) return trimmed;
+      const [language, region] = parts;
+      return region === undefined
+        ? (language?.toLowerCase() ?? trimmed)
+        : `${language?.toLowerCase() ?? ""}-${region.toUpperCase()}`;
+    })
+    .pipe(z.string().regex(/^[a-z]{2}(-[A-Z]{2})?$/)),
   draftReply: z.string(),
   internalNote: z.string(),
 });

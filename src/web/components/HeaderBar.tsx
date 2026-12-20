@@ -36,7 +36,7 @@ export function HeaderBar({
           value={role}
           onValueChange={(value) => onRoleChange(value as DashboardRole)}
         >
-          <SelectTrigger className="w-52">
+          <SelectTrigger aria-label="Viewing as role" className="w-52">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>

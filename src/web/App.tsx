@@ -1,3 +1,4 @@
+import { summarizeBugIncidents } from "@/core/resolver.js";
 import type { TriageOutput } from "@/core/schemas.js";
 import { FilterBar, type QueueFilters } from "@/web/components/FilterBar";
 import { HeaderBar } from "@/web/components/HeaderBar";
@@ -34,26 +35,13 @@ export function App() {
   const [openedId, setOpenedId] = useState(
     dashboard.tickets[0]?.ticket_id ?? "",
   );
+  const [drafts, setDrafts] = useState<Record<string, string>>({});
   useEffect(() => {
     if (!shownTickets.some((ticket) => ticket.ticket_id === openedId))
       setOpenedId(shownTickets[0]?.ticket_id ?? "");
   }, [openedId, shownTickets]);
   const opened = shownTickets.find((ticket) => ticket.ticket_id === openedId);
-  const bugs = roleTickets.filter((ticket) =>
-    ticket.issueTypes.includes("platform_bug"),
-  );
-  const summary = {
-    ...dashboard.meta.bug_summary,
-    count: bugs.length,
-    earliestCreatedAt:
-      bugs.map((ticket) => ticket.created_at).sort()[0] ?? null,
-    errorCounts: bugs.reduce<Record<string, number>>((counts, ticket) => {
-      const error = ticket.error_shown ?? "unknown";
-      counts[error] = (counts[error] ?? 0) + 1;
-      return counts;
-    }, {}),
-    sampleTicketIds: bugs.slice(0, 2).map((ticket) => ticket.ticket_id),
-  };
+  const summary = summarizeBugIncidents(roleTickets);
   return (
     <main className="mx-auto max-w-[1600px] space-y-5 px-4 py-5 md:px-8">
       <HeaderBar
@@ -91,7 +79,11 @@ export function App() {
             <TicketDetail
               key={opened.ticket_id}
               ticket={opened}
-              bugs={dashboard.meta.bug_summary}
+              bugs={summary}
+              draft={drafts[opened.ticket_id] ?? opened.draftReply}
+              onDraftChange={(value) =>
+                setDrafts((prev) => ({ ...prev, [opened.ticket_id]: value }))
+              }
             />
           ) : (
             <p className="p-8 text-muted-foreground">

@@ -7,7 +7,6 @@ type GeminiClientOptions = {
   apiKey: string;
   model: string;
   fetchFn?: typeof fetch;
-  delayMs?: number;
 };
 type GeminiPart = { text?: unknown; thought?: boolean };
 type GeminiResponse = {
@@ -97,6 +96,25 @@ async function postGenerate(
         generationConfig: {
           responseMimeType: "application/json",
           temperature: 0.1,
+          responseSchema: {
+            type: "OBJECT",
+            properties: {
+              isBilling: { type: "BOOLEAN" },
+              reconnectAttemptsExhausted: { type: "BOOLEAN" },
+              isVague: { type: "BOOLEAN" },
+              language: { type: "STRING" },
+              draftReply: { type: "STRING" },
+              internalNote: { type: "STRING" },
+            },
+            required: [
+              "isBilling",
+              "reconnectAttemptsExhausted",
+              "isVague",
+              "language",
+              "draftReply",
+              "internalNote",
+            ],
+          },
         },
       }),
     },
@@ -110,8 +128,6 @@ export class GeminiClient implements LlmClient {
   }
 
   async triageTicket(input: LlmTriageInput): Promise<LlmTriageResponse> {
-    if (this.options.delayMs && this.options.delayMs > 0)
-      await new Promise((resolve) => setTimeout(resolve, this.options.delayMs));
     const response = await postGenerate(
       input,
       this.options.apiKey,

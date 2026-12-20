@@ -3,7 +3,7 @@ import { GeminiClient } from "./geminiClient.js";
 import { StubLlmClient } from "./stubClient.js";
 export function createClient(
   provider = process.env.LLM_PROVIDER?.trim() || "stub",
-  geminiOptions?: { apiKey?: string; model?: string; delayMs?: number },
+  geminiOptions?: { apiKey?: string; model?: string },
 ) {
   if (provider === "stub") return new StubLlmClient();
   if (provider === "gemini") {
@@ -18,7 +18,6 @@ export function createClient(
       model:
         geminiOptions?.model ??
         (process.env.GEMINI_MODEL?.trim() || "gemini-3.5-flash-lite"),
-      delayMs: geminiOptions?.delayMs,
     });
   }
   throw new TriageError(
