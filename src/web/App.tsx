@@ -69,7 +69,7 @@ export function App() {
         }
       />
       <FilterBar filters={filters} onChange={setFilters} />
-      <Card className="grid min-h-[650px] overflow-hidden lg:grid-cols-[minmax(320px,0.85fr)_minmax(0,1.4fr)]">
+      <Card className="grid min-h-162.5 overflow-hidden lg:grid-cols-[minmax(320px,0.85fr)_minmax(0,1.4fr)]">
         <section className="max-h-[80vh] overflow-y-auto border-b lg:border-b-0 lg:border-r">
           <div className="sticky top-0 z-10 border-b bg-card/95 px-4 py-3 text-sm font-semibold">
             Showing {shownTickets.length} of {roleTickets.length}
