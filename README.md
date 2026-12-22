@@ -22,7 +22,7 @@ pnpm typecheck && pnpm lint && pnpm test
 pnpm eval
 ```
 
-The first command opens the committed, redacted 200-ticket `gemini-3.5-flash-lite` result without an API key. `pnpm eval` checks the committed result against the lead labels. Running `pnpm triage` requires a local CSV: pass `--in <path/to/tickets.csv>` or place `tickets.csv` in `data/`. Raw `data/tickets.csv` is intentionally excluded from Git as local raw input. Triage defaults to the offline stub. See [Running with Anthropic Claude or Google Gemini](#running-with-anthropic-claude-or-google-gemini) below for provider setup and other run options.
+The synthetic 200-ticket exercise dataset (`data/tickets.csv`) is included, so `pnpm triage` and all 12 test suites run out of the box on a fresh clone. Reviewers can test any custom CSV file with `--in <path/to/tickets.csv>` (CLI) or **Import CSV / JSON** in the local `pnpm dev` UI. The first command opens the committed, redacted `gemini-3.5-flash-lite` result without an API key, and `pnpm eval` checks the committed result against the lead labels. Triage defaults to the offline stub. See [Running with Anthropic Claude or Google Gemini](#running-with-anthropic-claude-or-google-gemini) below for provider setup and other run options.
 
 ## Launching the UI locally (testing your own dataset)
 
@@ -40,10 +40,10 @@ The first command opens the committed, redacted 200-ticket `gemini-3.5-flash-lit
 No API key is needed:
 
 ```sh
-pnpm triage -- --in ./path/to/tickets.csv --out /tmp/stub.json && pnpm eval -- --in /tmp/stub.json --out /tmp/stub-eval.md
+pnpm triage -- --out /tmp/stub.json && pnpm eval -- --in /tmp/stub.json --out /tmp/stub-eval.md
 ```
 
-Provide a local CSV with `--in <path/to/tickets.csv>` or place it at `data/tickets.csv` (the default CLI input). The output path is under `/tmp`, so this example cannot replace the committed Gemini result.
+Uses `data/tickets.csv` by default, or pass `--in <path/to/tickets.csv>` to run against a custom CSV. The output path is under `/tmp`, so this example cannot replace the committed Gemini result.
 
 ### Anthropic Claude API
 
@@ -84,7 +84,7 @@ The committed 200-ticket output used Gemini’s free tier because no Anthropic A
 
 AI tools assisted with architecture and PRD review, TypeScript/React implementation in VS Code, and the `gemini-3.5-flash-lite` run over the synthetic 200-ticket dataset. Provider output does not own issue classification or routing; deterministic code does.
 
-Verification performed: strict TypeScript typecheck; Biome lint; twelve Vitest suites, including self-contained redactor, signal, pipeline, and import tests plus optional local dataset checks; 20/20 lead-label evaluation; serialized-output checks for secret/email leakage; manual review of all 200 drafts; and a production Vite build. The Google AI Studio free tier was used only because the exercise data is synthetic. Production use should follow the paid-provider privacy, retention, and RBAC plan in Part 1.
+Verification performed: strict TypeScript typecheck; Biome lint; twelve Vitest suites, including self-contained redactor, signal, pipeline, and import tests plus full 200-ticket synthetic dataset checks; 20/20 lead-label evaluation; serialized-output checks for secret/email leakage; manual review of all 200 drafts; and a production Vite build. The Google AI Studio free tier was used only because the exercise data is synthetic. Production use should follow the paid-provider privacy, retention, and RBAC plan in Part 1.
 
 **What works:** Deterministic multi-issue triage, pre-LLM redaction, 20/20 labeled classification/owner agreement, and a clickable role-scoped mockup over 200 tickets.
 

@@ -3,7 +3,7 @@
 ## Source of Truth (Read Before Editing)
 - `docs/PRD.md` — architecture, schemas, edge cases, and deliverable scope
 - `data/product-issues-guide.md` — single source of truth for ticket triage rules
-- `data/tickets.csv` (200 tickets; local-only, gitignored) & `data/lead_labels.csv` (20 ground-truth labels)
+- `data/tickets.csv` (200 synthetic tickets) & `data/lead_labels.csv` (20 ground-truth labels)
 
 ## Architecture Rules
 - **Single-owner hybrid pipeline:** Deterministic code in `src/core/` owns final `issueTypes`, `whoActs`, and `guideLinesUsed`. The LLM returns only text-derived modifiers (`isBilling`, `reconnectAttemptsExhausted`, `isVague`, `language`, `draftReply`, `internalNote`).
@@ -33,4 +33,4 @@ Run and pass all applicable checks before reporting done:
 1. `pnpm typecheck`
 2. `pnpm lint`
 3. `pnpm test`
-4. `pnpm triage -- --in data/tickets.csv --out /tmp/triage-stub.json && pnpm eval -- --in /tmp/triage-stub.json --out /tmp/eval-stub.md` (when pipeline or schemas change; `data/tickets.csv` is an optional local input; never overwrite committed `output/triage_results.json` with stub data)
+4. `pnpm triage -- --in data/tickets.csv --out /tmp/triage-stub.json && pnpm eval -- --in /tmp/triage-stub.json --out /tmp/eval-stub.md` (when pipeline or schemas change; never overwrite committed `output/triage_results.json` with stub data)

@@ -3,9 +3,6 @@
 .env.*
 !.env.example
 
-# Local raw input data (keep out of remote repo)
-data/tickets.csv
-
 # Node / frontend
 node_modules/
 dist/
