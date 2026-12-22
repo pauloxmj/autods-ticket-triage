@@ -47,7 +47,7 @@ An audit of all 200 tickets in `tickets.csv` shows that **187 of 200 tickets (93
 * **Benchmark Agreement:** ≥ 95% exact match on `issue_type` and `who_acts` across all 20 rows in `lead_labels.csv` (target: 20/20 \= 100%).  
 * **Secret Leakage Rate:** 0% (zero passwords, store keys, or payment cards in LLM payloads, logs, stored JSON, or generated drafts).  
 * **Batch Runtime:** ≤ 60 seconds for 200 tickets (bounded concurrency \= 10).  
-* **Unit Cost Efficiency:** \< \$0.001 per ticket (\< \$15/month LLM spend at 500 tickets/day; target \~\$2.91/month on Anthropic Claude Haiku 5.5; the pre-run estimate, with measured 200-ticket projections of \$3.19/month base / \$3.34/month buffered, is documented in [docs/plan-and-cost.md](plan-and-cost.md)).
+* **Unit Cost Efficiency:** \< \$0.001 per ticket (\< \$15/month LLM spend at 500 tickets/day; target \~\$2.91/month on Anthropic Claude Haiku 5.5; the pre-run estimate, with measured 200-ticket projections of \$3.08/month base / \$3.23/month buffered, is documented in [docs/plan-and-cost.md](plan-and-cost.md)).
 
 # **4\. Architecture & Engineering Principles**
 
@@ -249,7 +249,7 @@ With mean customer message length at **75.6 characters** (max 155\) and determin
 
 * **Primary Model Recommendation:** **Anthropic Claude Haiku 5.5 (`claude-haiku-5-5`)** at **\~\$2.91/month** for 15,000 tickets (\~\$0.04 for the 200-ticket benchmark run). For asynchronous batch backfills or offline evaluations, Anthropic's Batch API halves token pricing to **\$1.46/month** (\$0.019 for 200 tickets), and prompt caching (\$0.01/1M cache reads) can cut repeated system-prompt input spend further. Because the pipeline injects `LlmClient`, switching to **Gemini 3.1 Flash-Lite (\$7.99/month)** or **GPT-5 mini (\$9.41/month)** is a single-adapter configuration change.  
 * **Chatbot & Infrastructure Overhead:** When expanding to the Part 3 multi-turn chatbot (\~2.5× token usage per conversation vs. single-shot ticket triage), estimated monthly LLM spend is **\~\$7.28/month** on Claude Haiku 5.5 (\~\$19.98/month on Gemini 3.1 Flash-Lite). Basic production hosting and managed PostgreSQL add roughly **\$20–\$50/month** in fixed infrastructure overhead.  
-* **Measured Run Verification:** The completed 200-ticket measured run used 265,045 input and 31,938 output tokens. See [docs/plan-and-cost.md](plan-and-cost.md) for the methodology and Claude Haiku 5.5 estimate of $3.19/month base or $3.34/month with a 5% buffer.
+* **Measured Run Verification:** The completed 200-ticket measured run used 276,781 input and 26,772 output tokens. See [docs/plan-and-cost.md](plan-and-cost.md) for the methodology and Claude Haiku 5.5 estimate of $3.08/month base or $3.23/month with a 5% buffer.
 
 # **9\. Phased Rollout Plan & Ongoing Quality Loop**
 

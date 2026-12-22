@@ -72,13 +72,13 @@ Progress is checkpointed to `<output>.progress.jsonl`; after a transient `503`/`
 
 ## Evaluation and measured run
 
-The saved Gemini run processed 200 synthetic exercise tickets with 265,045 input tokens and 31,938 output tokens. Spend recorded by the free tier was $0.0000. On `data/lead_labels.csv`, all 20 labels matched on issue type, action owner, and combined result. The comparison table includes token and cost telemetry.
+The saved Gemini run processed 200 synthetic exercise tickets with 276,781 input tokens and 26,772 output tokens. Spend recorded by the free tier was $0.0000. On `data/lead_labels.csv`, all 20 labels matched on issue type, action owner, and combined result. The comparison table includes token and cost telemetry.
 
-The 200-draft review found no classification errors, but found wording issues: T152’s draft omitted one action in a three-issue ticket; T011 and T173 mentioned Billing routing alongside the Settings > Plan self-serve instruction; T161 had a minor “Reconnected” typo. The resolver still recorded the correct classifications and guide lines. This is why draft QA remains part of the review loop.
+The 200-draft review of the `v2-hybrid-checklist` run found zero classification errors, complete multi-issue coverage (including all three actions in T152), and clean self-serve `plan_limit` drafts on redacted card tickets (T011, T173). Minor wording issues remained: T059 echoed raw schema field names (`products_in_monitoring`, `plan_product_limit`), T173 referred to "chat" instead of a ticket, and T076/T192 contained minor wording typos. This is why draft QA remains part of the review loop.
 
 ### Recommended Claude model & estimated cost
 
-The committed 200-ticket output used Gemini’s free tier because no Anthropic API key was available. The `AnthropicClient` is built and unit-tested for immediate drop-in use. Claude Haiku 5.5 is recommended at an estimated **$0.0425 per 200-ticket run**, or **$3.19/month base / $3.34/month with a 5% buffer** at 500 tickets per day. This estimate applies Claude rates to Gemini’s measured token volume, so provider tokenizer differences may shift the actual cost; see the methodology and comparison in [docs/plan-and-cost.md](docs/plan-and-cost.md).
+The committed 200-ticket output used Gemini’s free tier because no Anthropic API key was available. The `AnthropicClient` is built and unit-tested for immediate drop-in use. Claude Haiku 5.5 is recommended at an estimated **$0.0411 per 200-ticket run**, or **$3.08/month base / $3.23/month with a 5% buffer** at 500 tickets per day. This estimate applies Claude rates to Gemini’s measured token volume, so provider tokenizer differences may shift the actual cost; see the methodology and comparison in [docs/plan-and-cost.md](docs/plan-and-cost.md).
 
 ## AI use and verification
 
@@ -90,4 +90,4 @@ Verification performed: strict TypeScript typecheck; Biome lint; twelve Vitest s
 
 **Biggest risk:** A correct diagnosis can still produce incomplete or inconsistent draft prose; keep human review and sampled QA in the loop.
 
-**Where I used AI:** Architecture/PRD review, implementation assistance, and the synthetic 200-ticket Gemini 3.5 Flash-Lite evaluation.
+**Where I used AI:** Architecture/PRD review, implementation assistance, and the 200-ticket Gemini 3.5 Flash-Lite evaluation.
