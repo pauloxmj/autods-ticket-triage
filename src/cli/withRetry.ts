@@ -17,7 +17,7 @@ export function isRetryableError(error: unknown): boolean {
   );
 }
 async function wait(ms: number, signal?: AbortSignal) {
-  if (ms <= 0) return;
+  if (ms <= 0 || signal?.aborted) return;
   await new Promise<void>((resolve) => {
     const finish = () => {
       signal?.removeEventListener("abort", finish);
@@ -74,12 +74,13 @@ export async function withRetry<T>(
       return await fn();
     } catch (e) {
       error = e;
+      if (signal?.aborted) throw e;
       if (!isRetryable(e)) throw e;
       const backoffs = [5000, 15000, 30000, 60000, 90000];
       const baseDelay =
         e instanceof TriageError && e.retryAfterMs !== undefined
           ? e.retryAfterMs
-          : (delayMs ?? backoffs[i] ?? 30000);
+          : (delayMs ?? backoffs[i] ?? 90000);
       const retryDelay =
         delayMs !== undefined ||
         (e instanceof TriageError && e.retryAfterMs !== undefined)

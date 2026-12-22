@@ -23,7 +23,9 @@ import dashboardData from "../../output/triage_results.json" with {
 
 const dashboard = dashboardData as TriageOutput;
 const isLocalDev = import.meta.env.DEV;
-const loadImportData = () => import("@/web/lib/importData");
+const loadImportData = isLocalDev
+  ? () => import("@/web/lib/importData")
+  : undefined;
 type MobileView = "list" | "detail";
 type DataSource = {
   kind: "committed" | "csv" | "json";
@@ -204,6 +206,7 @@ export function App() {
     setOpenedId(data.tickets[0]?.ticket_id ?? "");
   }
   async function handleFileUpload(file: File) {
+    if (!loadImportData) return;
     importController.current?.abort();
     importController.current = null;
     const startedAt = performance.now();
@@ -254,7 +257,7 @@ export function App() {
     }
   }
   async function processStagedCsv() {
-    if (!stagedCsv || !isLocalDev) return;
+    if (!stagedCsv || !isLocalDev || !loadImportData) return;
     const config = await refreshLocalConfig();
     if (!config?.ready) {
       setImportError(
@@ -367,7 +370,7 @@ export function App() {
             : undefined
         }
         isImporting={isLocalDev && importStatus.state === "loading"}
-        onFileUpload={handleFileUpload}
+        onFileUpload={isLocalDev ? handleFileUpload : undefined}
         onResetData={
           isLocalDev && dataSource.kind !== "committed" ? resetData : undefined
         }

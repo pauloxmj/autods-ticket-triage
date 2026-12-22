@@ -40,7 +40,7 @@ async function triageSingleTicket(
         },
         signal,
       ),
-    4,
+    undefined,
     undefined,
     undefined,
     signal,

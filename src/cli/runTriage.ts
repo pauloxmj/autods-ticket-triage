@@ -131,7 +131,10 @@ async function main() {
         await readFile(progressPath, "utf8"),
         config.model,
       );
-      resumedEntries = parsed.entries;
+      const ticketIds = new Set(tickets.map((ticket) => ticket.ticket_id));
+      resumedEntries = parsed.entries.filter((entry) =>
+        ticketIds.has(entry.record.ticket_id),
+      );
       console.log(
         `Resuming: ${resumedEntries.length}/${tickets.length} tickets loaded from ${progressPath}.`,
       );

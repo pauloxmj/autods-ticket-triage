@@ -60,6 +60,24 @@ describe("retry and concurrency", () => {
     ).rejects.toBeInstanceOf(TriageError);
     expect(calls).toBe(3);
   });
+  it("does not retry or sleep when the signal is aborted during a failure", async () => {
+    const controller = new AbortController();
+    let calls = 0;
+    await expect(
+      withRetry(
+        async () => {
+          calls += 1;
+          controller.abort();
+          throw llmError(503, "aborted request");
+        },
+        6,
+        undefined,
+        undefined,
+        controller.signal,
+      ),
+    ).rejects.toThrow("aborted request");
+    expect(calls).toBe(1);
+  });
   it("preserves input order when workers resolve out of order", async () => {
     const result = await runWithConcurrency(
       [20, 1, 10],

@@ -26,11 +26,11 @@ The first command opens the committed, redacted 200-ticket `gemini-3.5-flash-lit
 
 ## Launching the UI locally (testing your own dataset)
 
-**Static builds (including Vercel):** Reviewers can browse the committed, redacted 200-ticket Gemini run or upload a pre-triaged JSON file. Both paths work without an API key. Raw CSV processing stays in the local development UI.
+**Hosted Vercel demo:** Read-only view of the committed, redacted 200-ticket Gemini run (no API key needed; import and local LLM processing controls are excluded from the Vercel production build).
 
-**Run the UI locally:** Clone the repo, run `pnpm install && pnpm dev`, and open `http://localhost:5173`.
+**Run the UI locally (`pnpm install && pnpm dev`):** click **Import CSV / JSON** in the header to load a pre-triaged JSON file or stage a CSV and click **Process with Local LLM** via the local Vite dev middleware (`/api/local-triage/run`).
 
-- Click **Import CSV / JSON** in the header. JSON triage results load directly in both static builds and local development, without an API key. In local `pnpm dev`, CSV files are validated and staged first; choose **Process with Local LLM** to send the rows to the Vite dev server middleware at `/api/local-triage/run`. The middleware reads `.env` on your machine and uses the configured Anthropic, Gemini, or offline stub provider. API keys stay server-side and are never sent to the browser. Configure `.env` as described below, then use **Refresh configuration** if you changed it while the UI was open.
+- The middleware reads `.env` on your machine and uses the configured Anthropic, Gemini, or offline stub provider. API keys stay server-side and are never sent to the browser. Configure `.env` as described below, then use **Refresh configuration** if you changed it while the UI was open.
 - The local server scrubs secrets before any provider call and streams ticket progress back to the UI. Download the completed run as JSON when processing finishes. Raw CSV processing and the `/api/local-triage` middleware are development-only and do not ship in the Vercel build.
 
 ## Running with Anthropic Claude or Google Gemini
