@@ -1,4 +1,4 @@
-# Part 1 — Morning support triage plan
+# Part 1: Morning support triage plan
 
 ## What the team lead needs
 
@@ -31,26 +31,26 @@ Code owns the black-and-white account checks: connection state, supplier errors,
 | `tickets` | `ticket_id` | Created time, assigned user, store/platform/supplier, sanitized message, redaction flags, and account snapshot. |
 | `triage_results` | `result_id` | Ticket, model/prompt version, issues, owner, guide lines, language, draft/note, token/cost totals, agent corrections, and timestamp. |
 
-Production stores only sanitized intake, never raw messages or secrets. Encrypt personal data at rest and enforce server-side access on every query. The mockup is a static demonstration, not production authentication.
+In production, we would only save the scrubbed message, never raw customer text or secrets. Encrypt personal data at rest and enforce server-side access on every query. The mockup just simulates roles in the browser; real login and permissions would live on the server.
 
 ## What to build first
 
-1. Validate CSV rows, redact secrets in memory, write the deterministic rules, and test them. That addresses the immediate exposure risk and handles account facts without model cost.
-2. Add the injected LLM client and test it against the 20 labeled tickets.
+1. Validate CSV rows, redact secrets in memory, write the rule checks in code, and test them. That addresses the immediate exposure risk and handles account facts without model cost.
+2. Connect the AI step and test it against the 20 labeled tickets.
 3. Process the full 200-ticket set and build the morning queue.
 4. Request the diagnostic API, then run the chatbot in shadow mode before allowing customer actions.
 
 ## Accuracy and ongoing review
 
-The current run agrees with `data/lead_labels.csv` on **20/20 (100%)** issue types, owners, and combined results. Keep this benchmark in CI, capture agent label corrections and draft edits separately, review 15–20 varied tickets each week, and expand the labeled set toward 100+ confirmed tickets. Version the guide and prompt with each result.
+The current run agrees with `data/lead_labels.csv` on **20/20 (100%)** issue types, owners, and combined results. Keep this benchmark in CI, capture agent label corrections and draft edits separately, review 15-20 varied tickets each week, and expand the labeled set toward 100+ confirmed tickets. Version the guide and prompt with each result.
 
-I also read the drafts. The classifications were right, multi-issue coverage included all three actions in T152, and the redacted card-upgrade cases T011/T173 got self-serve plan guidance. Wording still needs a person: T059 exposed internal field names, T173 said “chat” instead of ticket, and T076/T192 had small typos.
+I also reviewed the generated drafts. The classifications were right, multi-issue coverage included all three actions in T152, and the redacted card-upgrade cases T011/T173 got self-serve plan guidance. Wording still needs a person: T059 exposed internal field names, T173 said "chat" instead of ticket, and T076/T192 had small typos.
 
 ## Secrets and personal data
 
 Scrub card numbers and nearby expiry/CVV, store/API keys, standalone or paired passwords, and phone numbers in memory before any model call, log, or write. Check model output for leaks before saving it, and never repeat a secret in a draft. Preserve narrative password changes because they can explain a connection problem.
 
-In this run, eight tickets had secrets or phone numbers scrubbed (T006/T185 keys, T011/T173 card details, T136 admin credentials, and T018/T063/T102 phones). All seven narrative password mentions stayed intact. Emails and names were excluded from model prompts and mockup JSON; the saved output had zero secret or email leaks. In production I would add encryption at rest, server-side RBAC, retention limits, and a paid provider agreement with zero-data-retention (ZDR) terms.
+In this run, eight tickets had secrets or phone numbers scrubbed (T006/T185 keys, T011/T173 card details, T136 admin credentials, and T018/T063/T102 phones). All seven narrative password mentions stayed intact. Emails and names were excluded from model prompts and mockup JSON; the saved output had zero secret or email leaks. In production I would add encryption at rest, server-side RBAC, retention limits, and a paid AI plan that doesn't store or train on customer data (zero data retention).
 
 ## Cost at 500 tickets per day
 
@@ -65,11 +65,11 @@ The measured 200-ticket Gemini run used 276,781 input and 26,772 output tokens: 
 
 | Model at measured volume | Estimated monthly base / +5% |
 |---|---:|
-| Claude Haiku 5.5 — recommended | **$3.08 / $3.23** |
+| Claude Haiku 5.5 (recommended) | **$3.08 / $3.23** |
 | Claude Haiku 4.5 | $30.80 / $32.34 |
 | Claude Sonnet 5.5 | $61.60 / $64.68 |
 | Gemini 3.1 Flash-Lite | about $8.20 base |
 
-GPT-5 mini is about $9.21/month base; paid Gemini 3.5 Flash-Lite is about $11.25/month base. A chatbot using roughly 2.5× the tokens would cost about **$7.70/month** on Haiku. Hosting and managed database costs add roughly **$20–$50/month**.
+GPT-5 mini is about $9.21/month base; paid Gemini 3.5 Flash-Lite is about $11.25/month base. A chatbot using roughly 2.5× the tokens would cost about **$7.70/month** on Haiku. Hosting and managed database costs add roughly **$20-$50/month**.
 
-Google AI Studio's free tier ran the synthetic exercise, so measured spend was **$0.0000**. Claude estimates apply Anthropic list prices to Gemini's measured volume; different tokenizers and tool schemas can shift the result by ±10–15%. `AnthropicClient` uses native fetch and is ready to run with `ANTHROPIC_API_KEY`.
+Google AI Studio's free tier ran the synthetic exercise, so measured spend was **$0.0000**. Claude estimates apply Anthropic list prices to Gemini's measured volume; different tokenizers and tool schemas can shift the result by ±10-15%. The Anthropic integration is already built and tested, so switching over just takes an `ANTHROPIC_API_KEY`.

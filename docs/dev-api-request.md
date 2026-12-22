@@ -1,21 +1,28 @@
-# Part 4 — Developer Request: Support Diagnostics Endpoint
+# Part 4: Developer Request (Support Diagnostics Endpoint)
 
-**To:** AutoDS Backend Engineering  
-**Subject:** Read-only account diagnostics for support triage
+**To:** Backend Team  
+**Subject:** Read-only account info endpoint for the support bot
 
-Hi team,
+Hey team,
 
-Support agents currently inspect store connection, plan usage, supplier/product status, and errors across several screens. Customers often describe the symptom accurately but guess the root cause incorrectly. A read-only snapshot would let the triage workflow trust account state, resolve compound issues, and avoid sending customer-fixable cases to Engineering.
+We're setting up the support chatbot to handle common product issues (disconnected stores, plan limits, variant limits, supplier removals, and 500 errors). Right now the bot can only see what the customer writes, and customers often guess the wrong cause, which leads to wrong fixes or unnecessary escalations to dev.
 
-Could you provide:
+Could we get a simple read-only internal endpoint so the bot can check the account and product state before replying?
+
+### Endpoint & inputs
 
 ```http
 GET /internal/v1/support/accounts/{account_id}/diagnostics?store_id={store_id}&product_id={product_id}
-Authorization: Bearer <service-token>
-X-Correlation-Id: <request-id>
 ```
 
-`account_id` is required. `store_id` and `product_id` are optional. The endpoint should return only the requested tenant’s account/store/product state, with a stable response schema and timestamps in UTC.
+- `account_id` (required): the customer's account ID.
+- `store_id` (optional): included when we know which store they're asking about.
+- `product_id` (optional): included when the chat is about a specific product or failed import.
+- Internal service auth only, returning data strictly for that account.
+
+### Example JSON response
+
+Here are the fields the bot needs to follow the support guide:
 
 ```json
 {
@@ -23,37 +30,37 @@ X-Correlation-Id: <request-id>
   "store": {
     "store_id": "store_456",
     "store_status": "disconnected",
-    "disconnected_reason": "App permissions changed",
     "last_sync_at": "2026-12-20T02:15:00Z",
     "reconnect_attempts_24h": 2
   },
   "monitoring": {
     "products_in_monitoring": 2050,
-    "plan_product_limit": 2000,
-    "paused_products_count": 50
+    "plan_product_limit": 2000
   },
   "product": {
     "product_id": "prod_789",
     "variant_count": 12,
     "supplier_status": "available",
-    "last_error_code": "IMPORT_500",
-    "last_error_message": "Unexpected error (500)"
+    "last_error": "Unexpected error (500)"
   }
 }
 ```
 
-`reconnect_attempts_24h` is optional if attempt history is already recorded; otherwise the bot will ask the customer. Please exclude cross-tenant/global outage aggregation so this endpoint remains scoped to account and product state.
+If `product_id` isn't passed, `product` can just be `null`. Also, `reconnect_attempts_24h` is totally optional. If we already track recent reconnect attempts, great. If not, the bot can just ask the customer.
 
-Expected errors:
+### Error cases
 
-- `400 Bad Request`: invalid identifiers or query parameters.
-- `401 Unauthorized` / `403 Forbidden`: missing or insufficient service authorization.
-- `404 Not Found`: account, store, or product does not exist for this tenant.
-- `429 Too Many Requests`: caller should back off; the bot should hand off if recovery is unsuccessful.
-- `503 Service Unavailable` / `504 Gateway Timeout`: the bot must hand off to a human rather than guess.
+- `400`: invalid or missing ID.
+- `401` / `403`: auth issue with the bot's service token.
+- `404`: account, store, or product wasn't found.
+- `429`: rate limited. The bot will retry briefly, then hand off to an agent if it still fails.
+- `500` / `503` / timeouts: the bot won't guess what's wrong; it will hand the chat straight to a human agent.
 
-At 500 chats/day and approximately 1.5–2 lookups per chat, expected volume is about 750–1,000 calls/day: roughly 0.01 requests/second averaged over a day and under 5 requests/second during outage spikes. A 30–60 second TTL cache for store/plan fields is optional; product errors should remain fresh enough to diagnose current failures.
+### Expected call volume
 
-Thanks,
+Around **500 chats/day** with **1-2 lookups per chat** (roughly **750-1,000 calls/day** total). Traffic will be pretty light most of the time, with occasional small bursts if a bunch of users hit an error at once. Caching store and plan info for a minute is fine if it helps, as long as product errors stay fresh.
 
+Let me know if any of these fields are tricky to pull or live in a different service, happy to adjust!
+
+Thanks,  
 Paulo
