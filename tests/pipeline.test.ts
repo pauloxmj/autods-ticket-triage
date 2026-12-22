@@ -1,10 +1,16 @@
 import { existsSync, readFileSync } from "node:fs";
 import { parse } from "csv-parse/sync";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { runTriagePipeline } from "../src/cli/pipeline.js";
+import { parseCheckpointLines } from "../src/cli/runTriage.js";
 import { evaluateAgainstLeadLabels } from "../src/core/evaluator.js";
-import { type TicketRow, TicketRowSchema } from "../src/core/schemas.js";
+import {
+  type CheckpointEntry,
+  type TicketRow,
+  TicketRowSchema,
+} from "../src/core/schemas.js";
 import { StubLlmClient } from "../src/llm/stubClient.js";
+import type { LlmTriageInput } from "../src/llm/types.js";
 
 function makeTicket(
   ticket_id: string,
@@ -29,7 +35,92 @@ function makeTicket(
   });
 }
 
+function only<T>(items: T[]): T {
+  const item = items[0];
+  if (item === undefined) throw new Error("Expected one test item.");
+  return item;
+}
+
 describe("offline pipeline", () => {
+  it("resumes completed tickets, preserves input order, and aggregates usage", async () => {
+    const tickets = [makeTicket("T-1"), makeTicket("T-2"), makeTicket("T-3")];
+    const base = await runTriagePipeline({
+      tickets: [only(tickets)],
+      guideMarkdown: "",
+      llmClient: new StubLlmClient(),
+      clock: () => new Date("2027-01-12T00:00:00Z"),
+    });
+    const resumed: CheckpointEntry = {
+      record: only(base.tickets),
+      usage: { inputTokens: 7, outputTokens: 3, costUsd: 0.2 },
+      model: "resume-model",
+    };
+    const triageTicket = vi.fn(async (_input: LlmTriageInput) => ({
+      modifiers: {
+        isBilling: false,
+        reconnectAttemptsExhausted: false,
+        isVague: false,
+        language: "en",
+        draftReply: "Thanks.",
+        internalNote: "Review.",
+      },
+      usage: { inputTokens: 11, outputTokens: 5, costUsd: 0.4 },
+      model: "new-model",
+    }));
+    const result = await runTriagePipeline({
+      tickets,
+      guideMarkdown: "",
+      llmClient: { triageTicket },
+      resumedEntries: [resumed],
+      clock: () => new Date("2027-01-12T00:00:00Z"),
+    });
+    expect(triageTicket.mock.calls.map(([input]) => input.ticket_id)).toEqual([
+      "T-2",
+      "T-3",
+    ]);
+    expect(result.tickets.map((ticket) => ticket.ticket_id)).toEqual([
+      "T-1",
+      "T-2",
+      "T-3",
+    ]);
+    expect(result.meta.total_input_tokens).toBe(29);
+    expect(result.meta.total_output_tokens).toBe(13);
+    expect(result.meta.total_cost_usd).toBeCloseTo(1);
+  });
+
+  it("parses checkpoint entries, legacy records, duplicates, and truncated lines", async () => {
+    const generated = await runTriagePipeline({
+      tickets: [makeTicket("T-CP")],
+      guideMarkdown: "",
+      llmClient: new StubLlmClient(),
+      clock: () => new Date("2027-01-12T00:00:00Z"),
+    });
+    const record = only(generated.tickets);
+    const first: CheckpointEntry = {
+      record,
+      usage: { inputTokens: 1, outputTokens: 2, costUsd: 0.1 },
+      model: "first",
+    };
+    const latest: CheckpointEntry = {
+      ...first,
+      usage: { inputTokens: 9, outputTokens: 8, costUsd: 0.7 },
+      model: "latest",
+    };
+    const parsed = parseCheckpointLines(
+      [
+        JSON.stringify(first),
+        JSON.stringify(record),
+        JSON.stringify(latest),
+        "{truncated",
+      ].join("\n"),
+      "fallback-model",
+    );
+    expect(parsed.entries).toHaveLength(1);
+    expect(parsed.entries[0]).toEqual(latest);
+    expect(parsed.legacyCount).toBe(1);
+    expect(parsed.skippedLines).toBe(1);
+  });
+
   it("redacts synthetic secrets, aggregates incidents, and evaluates labels", async () => {
     const tickets = [
       makeTicket("T-SECRET", {

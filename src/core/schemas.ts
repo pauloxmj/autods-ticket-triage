@@ -75,6 +75,12 @@ export const TriageRecordSchema = z.object({
   ...LlmModifiersSchema.shape,
 });
 export type TriageRecord = z.infer<typeof TriageRecordSchema>;
+export const CheckpointEntrySchema = z.object({
+  record: TriageRecordSchema,
+  usage: LlmUsageSchema,
+  model: z.string().min(1),
+});
+export type CheckpointEntry = z.infer<typeof CheckpointEntrySchema>;
 export const BugSummarySchema = z.object({
   count: z.number(),
   earliestCreatedAt: z.string().nullable(),

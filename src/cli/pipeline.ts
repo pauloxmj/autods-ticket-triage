@@ -2,6 +2,7 @@ import { TriageError } from "../core/errors.js";
 import { assertNoSecretLeak, redactMessage } from "../core/redactor.js";
 import { resolveTriage, summarizeBugIncidents } from "../core/resolver.js";
 import {
+  type CheckpointEntry,
   LlmTriageResponseSchema,
   type TicketRow,
   type TriageOutput,
@@ -92,6 +93,7 @@ export async function runTriagePipeline({
   delayMs = 0,
   signal,
   onTicketDone,
+  resumedEntries = [],
 }: {
   tickets: TicketRow[];
   guideMarkdown: string;
@@ -105,11 +107,22 @@ export async function runTriagePipeline({
     total: number,
     ticketId: string,
     record: TriageRecord,
+    entry: CheckpointEntry,
   ) => void | Promise<void>;
+  resumedEntries?: CheckpointEntry[];
 }): Promise<TriageOutput> {
-  let completed = 0;
-  const results = await runWithConcurrency(
-    tickets,
+  const ticketIds = new Set(tickets.map((ticket) => ticket.ticket_id));
+  const completedMap = new Map<string, CheckpointEntry>();
+  for (const entry of resumedEntries) {
+    if (ticketIds.has(entry.record.ticket_id))
+      completedMap.set(entry.record.ticket_id, entry);
+  }
+  let completed = completedMap.size;
+  const pending = tickets.filter(
+    (ticket) => !completedMap.has(ticket.ticket_id),
+  );
+  await runWithConcurrency(
+    pending,
     async (ticket) => {
       const result = await triageSingleTicket(
         ticket,
@@ -117,32 +130,45 @@ export async function runTriagePipeline({
         llmClient,
         signal,
       );
+      const entry: CheckpointEntry = {
+        record: toTriageRecord(result),
+        usage: result.usage,
+        model: result.model,
+      };
+      completedMap.set(ticket.ticket_id, entry);
       completed += 1;
       await onTicketDone?.(
         completed,
         tickets.length,
         ticket.ticket_id,
-        toTriageRecord(result),
+        entry.record,
+        entry,
       );
-      return result;
+      return entry;
     },
     concurrency,
     delayMs,
     signal,
   );
-  const records = results.map(toTriageRecord);
+  const orderedEntries = tickets.map((ticket) =>
+    completedMap.get(ticket.ticket_id),
+  );
+  const entries = orderedEntries.filter(
+    (entry): entry is CheckpointEntry => entry !== undefined,
+  );
+  const records = entries.map((entry) => entry.record);
   return {
     meta: {
       generated_at: clock().toISOString(),
-      model: results[0]?.model ?? "unknown",
+      model: entries[0]?.model ?? "unknown",
       prompt_version: "v2-hybrid-checklist",
       total_tickets: records.length,
-      total_input_tokens: results.reduce((n, r) => n + r.usage.inputTokens, 0),
-      total_output_tokens: results.reduce(
+      total_input_tokens: entries.reduce((n, r) => n + r.usage.inputTokens, 0),
+      total_output_tokens: entries.reduce(
         (n, r) => n + r.usage.outputTokens,
         0,
       ),
-      total_cost_usd: results.reduce((n, r) => n + r.usage.costUsd, 0),
+      total_cost_usd: entries.reduce((n, r) => n + r.usage.costUsd, 0),
       bug_summary: summarizeBugIncidents(records),
     },
     tickets: records,

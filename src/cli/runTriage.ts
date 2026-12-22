@@ -1,15 +1,16 @@
-import {
-  appendFile,
-  mkdir,
-  readFile,
-  rm,
-  unlink,
-  writeFile,
-} from "node:fs/promises";
+import { appendFile, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { parse } from "csv-parse/sync";
 import { TriageError } from "../core/errors.js";
-import { type TicketRow, TicketRowSchema } from "../core/schemas.js";
+import {
+  type CheckpointEntry,
+  CheckpointEntrySchema,
+  type TicketRow,
+  TicketRowSchema,
+  TriageRecordSchema,
+} from "../core/schemas.js";
+import type { TriageOutput } from "../core/schemas.js";
 import { createClient, describeProviderConfig } from "../llm/createClient.js";
 import { runTriagePipeline } from "./pipeline.js";
 
@@ -53,20 +54,56 @@ async function loadTickets(
   return tickets.filter((ticket) => ids.has(ticket.ticket_id));
 }
 
+export function parseCheckpointLines(
+  content: string,
+  fallbackModel: string,
+): { entries: CheckpointEntry[]; legacyCount: number; skippedLines: number } {
+  const byId = new Map<string, CheckpointEntry>();
+  let legacyCount = 0;
+  let skippedLines = 0;
+  for (const line of content.split("\n")) {
+    if (!line.trim()) continue;
+    let value: unknown;
+    try {
+      value = JSON.parse(line);
+    } catch {
+      skippedLines += 1;
+      continue;
+    }
+    const entry = CheckpointEntrySchema.safeParse(value);
+    if (entry.success) {
+      byId.set(entry.data.record.ticket_id, entry.data);
+      continue;
+    }
+    const record = TriageRecordSchema.safeParse(value);
+    if (record.success) {
+      byId.set(record.data.ticket_id, {
+        record: record.data,
+        usage: { inputTokens: 0, outputTokens: 0, costUsd: 0 },
+        model: fallbackModel,
+      });
+      legacyCount += 1;
+    } else skippedLines += 1;
+  }
+  return { entries: [...byId.values()], legacyCount, skippedLines };
+}
+
 function parseArgs(args: string[]) {
   let input: string | undefined;
   let out: string | undefined;
   let onlyLabels = false;
+  let resume = false;
   for (let i = 0; i < args.length; i += 1) {
     if (args[i] === "--") continue;
     if (args[i] === "--in" && args[i + 1]) {
       input = args[++i];
     } else if (args[i] === "--only-labels") onlyLabels = true;
+    else if (args[i] === "--resume") resume = true;
     else if (args[i] === "--out" && args[i + 1]) {
       out = args[++i];
     } else throw new Error(`Unknown or incomplete argument: ${args[i]}`);
   }
-  return { input, out, onlyLabels };
+  return { input, out, onlyLabels, resume };
 }
 async function main() {
   const root = process.cwd();
@@ -87,27 +124,62 @@ async function main() {
   const progressPath = `${outPath}.progress.jsonl`;
   await mkdir(dirname(outPath), { recursive: true });
   let progressWrites = Promise.resolve();
-  await rm(progressPath, { force: true });
-  const output = await runTriagePipeline({
-    tickets,
-    guideMarkdown,
-    llmClient: createClient(config.provider, { env: process.env }),
-    clock: () => new Date(),
-    concurrency: config.concurrency,
-    delayMs: config.delayMs,
-    onTicketDone: async (done, total, ticketId, record) => {
-      progressWrites = progressWrites.then(() =>
-        appendFile(progressPath, `${JSON.stringify(record)}\n`),
+  let resumedEntries: CheckpointEntry[] = [];
+  if (args.resume) {
+    try {
+      const parsed = parseCheckpointLines(
+        await readFile(progressPath, "utf8"),
+        config.model,
       );
-      await progressWrites;
-      console.log(`[${done}/${total}] ${ticketId} done`);
-    },
-  });
+      resumedEntries = parsed.entries;
+      console.log(
+        `Resuming: ${resumedEntries.length}/${tickets.length} tickets loaded from ${progressPath}.`,
+      );
+      if (parsed.legacyCount)
+        console.warn(
+          `Warning: ${parsed.legacyCount} legacy checkpoint lines do not contain token counts.`,
+        );
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
+      console.log(
+        `No existing checkpoint found at ${progressPath}; starting fresh.`,
+      );
+    }
+  } else await rm(progressPath, { force: true });
+  let output: TriageOutput;
+  try {
+    output = await runTriagePipeline({
+      tickets,
+      guideMarkdown,
+      llmClient: createClient(config.provider, { env: process.env }),
+      clock: () => new Date(),
+      concurrency: config.concurrency,
+      delayMs: config.delayMs,
+      resumedEntries,
+      onTicketDone: async (done, total, ticketId, _record, entry) => {
+        progressWrites = progressWrites.then(() =>
+          appendFile(progressPath, `${JSON.stringify(entry)}\n`),
+        );
+        await progressWrites;
+        console.log(`[${done}/${total}] ${ticketId} done`);
+      },
+    });
+  } catch (error) {
+    console.error(
+      `Progress saved to ${progressPath}. Re-run with --resume to continue from where it stopped.`,
+    );
+    throw error;
+  }
   await writeFile(outPath, JSON.stringify(output, null, 2));
-  if (tickets.length > 0) await unlink(progressPath);
+  await rm(progressPath, { force: true });
   console.log(`Processed ${output.tickets.length} tickets.`);
 }
-main().catch((error) => {
-  console.error(error);
-  process.exitCode = 1;
-});
+if (
+  process.argv[1] &&
+  resolve(process.argv[1]) === fileURLToPath(import.meta.url)
+) {
+  main().catch((error) => {
+    console.error(error);
+    process.exitCode = 1;
+  });
+}

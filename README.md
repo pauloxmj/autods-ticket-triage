@@ -58,6 +58,8 @@ pnpm triage -- --out /tmp/claude-all.json && pnpm eval -- --in /tmp/claude-all.j
 
 `AnthropicClient` uses native `fetch`, forced `submit_triage` tool use for strict JSON, ephemeral prompt caching on the guide block, and automatic per-ticket USD cost calculation.
 
+Progress is checkpointed to `<output>.progress.jsonl` during runs. If a transient `503`/`429` spike interrupts a batch, rerun the same command with `--resume` to continue from the last completed ticket.
+
 ### Google Gemini API
 
 Set `LLM_PROVIDER=gemini`, `GEMINI_API_KEY=<your-key>`, `GEMINI_MODEL=gemini-3.5-flash-lite`, `LLM_CONCURRENCY=1`, and `LLM_DELAY_MS=4500` to pace requests for the free tier. Then run:
@@ -65,6 +67,8 @@ Set `LLM_PROVIDER=gemini`, `GEMINI_API_KEY=<your-key>`, `GEMINI_MODEL=gemini-3.5
 ```sh
 pnpm triage -- --out /tmp/gemini-run.json && pnpm eval -- --in /tmp/gemini-run.json --out /tmp/gemini-run.md
 ```
+
+Progress is checkpointed to `<output>.progress.jsonl`; after a transient `503`/`429` spike, rerun the same command with `--resume` to continue from the last completed ticket.
 
 ## Evaluation and measured run
 

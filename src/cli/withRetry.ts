@@ -61,7 +61,7 @@ export async function runWithConcurrency<T, R>(
 }
 export async function withRetry<T>(
   fn: () => Promise<T>,
-  attempts = 4,
+  attempts = 6,
   delayMs?: number,
   isRetryable: (error: unknown) => boolean = isRetryableError,
   signal?: AbortSignal,
@@ -75,7 +75,7 @@ export async function withRetry<T>(
     } catch (e) {
       error = e;
       if (!isRetryable(e)) throw e;
-      const backoffs = [5000, 15000, 30000];
+      const backoffs = [5000, 15000, 30000, 60000, 90000];
       const baseDelay =
         e instanceof TriageError && e.retryAfterMs !== undefined
           ? e.retryAfterMs
