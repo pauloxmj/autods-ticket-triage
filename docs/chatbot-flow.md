@@ -14,18 +14,18 @@ Incoming message
 
 | Branch condition | Source | Action and customer guidance |
 |---|---|---|
-| `store_status == disconnected` or `error_shown == "Store connection lost"` | **Account Data (Deterministic)** | Customer reconnects in Settings > Stores > Reconnect. Say syncing resumes within an hour and nothing is lost. If the customer says they already reconnected twice, hand off to a human. |
-| Customer says they have already reconnected at least twice and the store is still disconnected | **Customer Message (NLU)** | Suppress another reconnect instruction and hand off to a human Tech agent. |
-| `error_shown == "Product unavailable at source"` | **Account Data (Deterministic)** | Customer changes supplier or hides the product. State that AutoDS cannot restore the supplier listing; never promise restock. |
-| `product_variants > 100` or the error says “too many variants” | **Account Data (Deterministic)** | Customer splits the listing or removes variants. Exactly 100 is allowed; a 500 error at 100 or fewer is not this branch. |
-| `products_in_monitoring > plan_product_limit` or error contains “plan limit” | **Account Data (Deterministic)** | Explain the actual counts. Customer removes products or upgrades in Settings > Plan; never take or repeat payment details. |
-| Error contains `(500)` not explained by another rule | **Account Data (Deterministic)** | Mark `platform_bug`, acknowledge AutoDS is investigating, make no ETA promise, and prepare a packet for dev through a human agent. Preserve this signal alongside other issues. |
-| No Tech signal and message indicates charges, refunds, invoices, or renewal-card help | **Customer Message (NLU)** | Route only to Billing; do not run a Tech diagnosis or answer the billing request. |
-| Message is vague after account checks, or still unclear after a clarification | **Customer Message (NLU)** | For a likely account-data cause, explain it and ask one short confirmation. If still unclear after one question, hand off to a human Tech agent. |
-| Diagnostics API times out or returns 5xx | **Account Data (Deterministic)** | Do not infer account status; hand off to a human Tech agent. |
-| Language of the reply | **Customer Message (NLU)** | Detect the customer’s language; keep canonical issue labels and internal notes in English. |
+| `store_status == disconnected` or `error_shown == "Store connection lost"` | **Account data** | Customer reconnects in Settings > Stores > Reconnect. Say syncing resumes within an hour and nothing is lost. If the customer says they already reconnected twice, hand off to a human. |
+| Customer says they have already reconnected at least twice and the store is still disconnected | **Customer message** | Suppress another reconnect instruction and hand off to a human Tech agent. |
+| `error_shown == "Product unavailable at source"` | **Account data** | Customer changes supplier or hides the product. State that AutoDS cannot restore the supplier listing; never promise restock. |
+| `product_variants > 100` or the error says “too many variants” | **Account data** | Customer splits the listing or removes variants. Exactly 100 is allowed; a 500 error at 100 or fewer is not this branch. |
+| `products_in_monitoring > plan_product_limit` or error contains “plan limit” | **Account data** | Explain the actual counts. Customer removes products or upgrades in Settings > Plan; never take or repeat payment details. |
+| Error contains `(500)` not explained by another rule | **Account data** | Mark `platform_bug`, acknowledge AutoDS is investigating, make no ETA promise, and prepare a packet for dev through a human agent. Preserve this signal alongside other issues. |
+| No Tech signal and message indicates charges, refunds, invoices, or renewal-card help | **Customer message** | Route only to Billing; do not run a Tech diagnosis or answer the billing request. |
+| Message is vague after account checks, or still unclear after a clarification | **Customer message** | For a likely account-data cause, explain it and ask one short confirmation. If still unclear after one question, hand off to a human Tech agent. |
+| Diagnostics API times out or returns 5xx | **Account data** | Do not infer account status; hand off to a human Tech agent. |
+| Language of the reply | **Customer message** | Detect the customer’s language; keep internal tags and notes in English. |
 
-All matching deterministic signals are retained in guide order. Owner precedence for compounds is **dev > agent > billing_team > customer**; the route does not remove lower-priority issues from the reply.
+All matching deterministic signals are retained in guide order. When a ticket has multiple issues, the highest-urgency owner takes it: **dev > agent > billing > customer**. The route does not remove lower-priority issues from the reply.
 
 ## Escalation and handoff
 
@@ -33,18 +33,18 @@ All matching deterministic signals are retained in guide order. Owner precedence
 - **Dev via Human Agent:** a 500 error remains unexplained by account limits or other guide rules. The packet contains the failing action, exact error, earliest observed time, one or two ticket examples, and affected count. The bot does not promise a resolution time.
 - **Billing Team:** the customer asks about charges, refunds, invoices, or a renewal card. Keep payment details out of the reply and route without attempting a Tech fix.
 
-## Deterministic versus flexible
+## Must run the same way every time vs. can be flexible
 
 | Category | Behavior | Why |
 |---|---|
-| Deterministic | Redact credentials, cards, and phones before model calls or storage | Prevents disclosure and retention of prohibited data. |
-| Deterministic | Read-only diagnostics lookup and numeric comparisons (`> 100`, `> plan limit`) | Account facts, not customer guesses, determine root cause. |
-| Deterministic | Retain every matching signal and apply routing precedence | Compound tickets must not lose an issue or owner. |
-| Deterministic | Negative policy rules: no restock promise, no bug ETA, no card handling | Prevents unsafe or unsupported commitments. |
-| Deterministic | Leak-check generated text and route API failures to a human | Keeps secrets out of replies and avoids guessing. |
-| Deterministic | Billing and reconnect handoffs | Prevents the Tech bot from doing work owned by another team or repeating failed steps. |
-| Flexible | Empathy, sentence order, and concise phrasing | Natural wording can change without changing the diagnosis. |
-| Flexible | Multilingual wording and one clarifying question’s phrasing | The reply should fit the customer while preserving the same branch. |
+| Must run the same way every time | Redact credentials, cards, and phones before model calls or storage | Prevents disclosure and retention of prohibited data. |
+| Must run the same way every time | Read-only diagnostics lookup and numeric comparisons (`> 100`, `> plan limit`) | Account facts, not customer guesses, determine root cause. |
+| Must run the same way every time | Retain every matching signal and apply routing precedence | Compound tickets must not lose an issue or owner. |
+| Must run the same way every time | Rules the bot must never break: no restock promise, no bug ETA, no card handling | Prevents unsafe or unsupported commitments. |
+| Must run the same way every time | Leak-check generated text and route API failures to a human | Keeps secrets out of replies and avoids guessing. |
+| Must run the same way every time | Billing and reconnect handoffs | Prevents the Tech bot from doing work owned by another team or repeating failed steps. |
+| Can be flexible | Empathy, sentence order, and concise phrasing | Natural wording can change without changing the diagnosis. |
+| Can be flexible | Multilingual wording and one clarifying question’s phrasing | The reply should fit the customer while preserving the same branch. |
 
 ## Test chats
 

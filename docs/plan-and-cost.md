@@ -1,73 +1,75 @@
-# Part 1 — Morning Support Triage Plan
+# Part 1 — Morning support triage plan
 
-## What the Team Lead needs
+## What the team lead needs
 
-The lead needs one morning view that replaces four repetitive checks: store connection, supplier availability, plan capacity, and the product page. It should show what the account data says is wrong, who acts next, and a safe draft reply. Agents should see only assigned tickets; engineering should receive real platform failures instead of customer-fixable noise. Sensitive credentials and payment data must not be retained. Management also needs a predictable cost per ticket.
+The team lead needs one morning queue that answers three questions: what is wrong, who should act, and what can we safely tell the customer? Today agents check store connection, supplier availability, plan capacity, and product errors across several screens. The queue should trust account facts over a customer's guess, keep agents on their assigned tickets, and send Engineering only actionable platform failures. It should also make review quality and cost visible.
 
-## Questions and working assumptions
+## Questions to answer before building
 
-| Question before building | Working assumption |
+| Question | Working assumption for this exercise |
 |---|---|
-| Standalone page or helpdesk sidebar? | Use a standalone static mockup now; keep the pipeline helpdesk-agnostic. |
-| Is reconnect-attempt history available? | It is absent from the CSV, so detect “already reconnected twice” in customer text. Ask developers for an optional `reconnect_attempts_24h` field. |
-| Who owns a ticket with several issues? | Resolve precedence as `dev` > `agent` > `billing_team` > `customer`, while addressing every issue. |
-| Should phone numbers be scrubbed? | Yes. Scrub phone signatures before the LLM, and exclude customer email/name from prompts and the static output. |
-| When is a bug spike active? | Show an incident at three or more `platform_bug` tickets, with earliest time and two examples. |
-| How should billing handoff read? | Send a brief note in the customer’s language that the ticket was routed to Billing; do not answer billing questions in Tech. |
+| Standalone morning view or helpdesk sidebar? | Build a standalone mockup; keep the pipeline independent of any helpdesk. |
+| Does account data track reconnect attempts? | The CSV does not, so detect two failed attempts in the message and ask for an optional `reconnect_attempts_24h` API field. |
+| Who owns a ticket with several issues? | First owner follows `dev` > `agent` > `billing_team` > `customer`, while the reply covers every issue. |
+| Should phone numbers be scrubbed? | Yes. Scrub phone numbers, and keep customer names and emails out of model input and mockup output. |
+| When should we flag a bug spike? | At three or more matching 500 errors on the same day; show the earliest time and two examples. |
+| What should a Billing handoff say? | Send a short note in the customer's language that the ticket went to Billing; do not try to answer the billing question. |
 
-## System parts, data flow, and data model
+## Parts, data flow, and data model
 
 ```text
-CSV -> Boundary Parser -> Pre-LLM Secret Redactor -> Deterministic Signal Extractor
-    -> Injected LLM Modifiers & Drafter -> Pure Resolver & Leak Guard
-    -> output/triage_results.json + output/comparison_table.md -> Morning Mockup
+Read & check CSV -> Scrub secrets & phones -> Check account facts in code
+-> Ask AI for message intent & draft reply -> Combine final labels & double-check for leaks
+-> Save JSON & open morning view
 ```
 
-The LLM returns only text-derived modifiers. Deterministic code owns final issue types, routing, and guide citations. The current batch contains 200 tickets. The measured run used `gemini-3.5-flash-lite` and recorded 276,781 input tokens and 26,772 output tokens.
+Code owns the black-and-white account checks: connection state, supplier errors, variant and plan limits, and unexplained 500s. AI handles language, billing intent, repeated reconnects described in text, and reply writing. Code combines those text findings with account facts and owns the final issue labels, owner, and guide lines.
 
-| Table | Primary key | Main fields |
+| Table | Key | Main fields and purpose |
 |---|---|---|
-| `users` | `user_id` | `name`, `email`, `role` (`lead`, `agent`, `admin`), `is_active` |
-| `tickets` | `ticket_id` | `created_at`, `assigned_agent_id` (FK), store/platform/supplier, `sanitized_message`, `redactions_applied`, `account_snapshot` |
-| `triage_results` | `result_id` | `ticket_id` (FK), prompt/model, `issue_types`, `who_acts`, guide lines, language, draft/internal note, token/cost fields, agent corrections, timestamp |
+| `users` | `user_id` | Name, email, role (`lead`, `agent`, `admin`), active status; supports server-side access checks. |
+| `tickets` | `ticket_id` | Created time, assigned user, store/platform/supplier, sanitized message, redaction flags, and account snapshot. |
+| `triage_results` | `result_id` | Ticket, model/prompt version, issues, owner, guide lines, language, draft/note, token/cost totals, agent corrections, and timestamp. |
 
-The production tables retain sanitized intake only; raw customer messages and secrets are never written. Incident summaries are computed from triage results instead of a separate incident table.
+Production stores only sanitized intake, never raw messages or secrets. Encrypt personal data at rest and enforce server-side access on every query. The mockup is a static demonstration, not production authentication.
 
-## Build order and quality loop
+## What to build first
 
-1. **Phase 1:** schema validation, in-memory redaction, deterministic rules, and unit tests. This removes the immediate secret exposure risk and handles the deterministic account-data portion at no API cost.
-2. **Phase 2:** injected LLM client and the 20-ticket `data/lead_labels.csv` evaluation.
-3. **Phase 3:** 200-ticket batch and the clickable morning mockup.
-4. **Phase 4:** request the diagnostic endpoint, then run a chatbot in shadow mode before considering autonomous customer-action branches.
+1. Validate CSV rows, redact secrets in memory, write the deterministic rules, and test them. That addresses the immediate exposure risk and handles account facts without model cost.
+2. Add the injected LLM client and compare its text-derived modifiers with the 20 labeled tickets.
+3. Process the full 200-ticket set and build the morning queue.
+4. Request the diagnostic API, then run the chatbot in shadow mode before allowing customer actions.
 
-The current benchmark agrees with the lead on **20/20 (100.0%)** issue types, action owners, and combined matches. Keep this as a CI gate and expand the gold set quarterly to 100+ confirmed tickets. Record `agent_corrected_issue` and `agent_edited_draft` so classification and wording corrections can be monitored separately. Review 15–20 stratified tickets weekly, emphasizing compound, escalated, and multilingual cases. The manual audit of all 200 `v2-hybrid-checklist` drafts confirmed zero classification errors, complete multi-issue coverage (including all three actions in T152), and clean self-serve `plan_limit` handling on redacted card tickets (T011, T173), while catching minor prose flaws: T059 echoed raw schema field names (`products_in_monitoring`, `plan_product_limit`), T173 referred to "chat" instead of a ticket, and T076/T192 had minor wording typos. Version the guide and prompt and retain the prompt version with each result.
+## Accuracy and ongoing review
+
+The current run agrees with `data/lead_labels.csv` on **20/20 (100%)** issue types, owners, and combined results. Keep this benchmark in CI, capture agent label corrections and draft edits separately, review 15–20 varied tickets each week, and expand the labeled set toward 100+ confirmed tickets. Version the guide and prompt with each result.
+
+I also read all 200 drafts. The classifications were right, multi-issue coverage included all three actions in T152, and the redacted card-upgrade cases T011/T173 got self-serve plan guidance. Wording still needs a person: T059 exposed internal field names, T173 said “chat” instead of ticket, and T076/T192 had small typos.
 
 ## Secrets and personal data
 
-**Prohibited secrets**—card numbers, adjacent expiry/CVV, store/API keys, and standalone or paired passwords—are redacted in memory before an LLM call, log, or file write. Narrative password-change statements remain intact because they explain connection failures. The pipeline checks generated drafts and notes with `assertNoSecretLeak`. The observed run redacted eight tickets: T006/T185 keys, T011/T173 payment details, T136 admin credentials, and T018/T063/T102 phone numbers. The output contained zero secret or email leaks, and all seven narrative password-change cases were preserved. Only redaction-kind flags are stored.
+Scrub card numbers and nearby expiry/CVV, store/API keys, standalone or paired passwords, and phone numbers in memory before any model call, log, or write. Check model output for leaks before saving it, and never repeat a secret in a draft. Preserve narrative password changes because they can explain a connection problem.
 
-Customer PII is handled separately from credentials: `customer_email` and `customer_name` are excluded from LLM input and output JSON; phone numbers are scrubbed. Production should encrypt PII at rest, enforce server-side JWT/session RBAC, apply retention limits, and use a paid API agreement with zero-training/ZDR terms. Google AI Studio’s free tier was used only because this assignment dataset is synthetic.
+In this run, eight tickets had secrets or phone numbers scrubbed (T006/T185 keys, T011/T173 card details, T136 admin credentials, and T018/T063/T102 phones). All seven narrative password mentions stayed intact. Emails and names were excluded from model prompts and mockup JSON; the saved output had zero secret or email leaks. In production I would add encryption at rest, server-side RBAC, retention limits, and a paid provider agreement with zero-data-retention (ZDR) terms.
 
 ## Cost at 500 tickets per day
 
-### Recommended model
+I recommend **Claude Haiku 5.5 (`claude-haiku-5-5`)** at **$0.10 / 1M input tokens** and **$0.50 / 1M output tokens**, checked December 2026 against [Anthropic API pricing](https://claude.com/pricing#api). Code handles the final classification and routing, leaving the model a narrow text and drafting job.
 
-**Claude Haiku 5.5 (`claude-haiku-5-5`)** is the recommended model at **$0.10 / 1M input tokens** and **$0.50 / 1M output tokens** for prompts up to 100K tokens. Our measured prompts average about 1.4K input tokens. Since deterministic code in `src/core/` owns issue classification, thresholds, and routing, the model only extracts narrow text modifiers and drafts concise replies; Haiku 5.5 is the best speed-to-cost fit for that work. Rates are from [Anthropic’s Claude API pricing](https://claude.com/pricing#api), checked December 2026.
+The measured 200-ticket Gemini run used 276,781 input and 26,772 output tokens: **1,383.9 input / 133.9 output per ticket**. At the recommended rates:
 
-The measured 200-ticket Gemini run used **276,781 input tokens and 26,772 output tokens** (1,383.9 input and 133.9 output tokens per ticket). These totals are applied directly to each model’s standard uncached rates:
+- Per ticket: (1,383.9 × $0.10 + 133.9 × $0.50) / 1,000,000 = **$0.000205** base (**$0.000216** with +5%).
+- 200 tickets: **$0.0411**.
+- 500 tickets/day: **$0.1027/day**.
+- 15,000 tickets/month: **$3.08/month base** (**$3.23/month** with +5%); Anthropic Batch API is about **$1.54/month**.
 
-| Claude API model | Input / output per 1M | 200 tickets | 500 tickets/day | 15,000/month base | +5% buffer/month |
-|---|---:|---:|---:|---:|---:|
-| Haiku 5.5 (`claude-haiku-5-5`) | $0.10 / $0.50 | $0.0411 | $0.1027 | $3.08 | $3.23 |
-| Haiku 4.5 (`claude-haiku-4-5`) | $1.00 / $5.00 | $0.4106 | $1.0266 | $30.80 | $32.34 |
-| Sonnet 5.5 (`claude-sonnet-5-5`) | $2.00 / $10.00 | $0.8213 | $2.0532 | $61.60 | $64.68 |
-| Opus 5.5 (`claude-opus-5-5`) | $4.00 / $20.00 | $1.6426 | $4.1064 | $123.19 | $129.35 |
-| Fable 5.2 (`claude-fable-5-2`) | $8.00 / $40.00 | $3.2851 | $8.2128 | $246.38 | $258.70 |
+| Model at measured volume | Estimated monthly base / +5% |
+|---|---:|
+| Claude Haiku 5.5 — recommended | **$3.08 / $3.23** |
+| Claude Haiku 4.5 | $30.80 / $32.34 |
+| Claude Sonnet 5.5 | $61.60 / $64.68 |
+| Gemini 3.1 Flash-Lite | about $8.20 base |
 
-### Cost estimation methodology & disclaimer
+GPT-5 mini is about $9.21/month base; paid Gemini 3.5 Flash-Lite is about $11.25/month base. A chatbot using roughly 2.5× the tokens would cost about **$7.70/month** on Haiku. Hosting and managed database costs add roughly **$20–$50/month**.
 
-- **Why Gemini was used for the live benchmark:** Anthropic API access and credits were not available for this exercise. The live run used Google AI Studio’s free tier with `gemini-3.5-flash-lite`, so recorded spend was **$0.0000**. The tickets contain synthetic exercise data only.
-- **How Claude costs were estimated:** Anthropic’s published [Claude API list rates](https://claude.com/pricing#api) were applied to the measured Gemini token totals as a cross-provider proxy. The baseline assumes uncached standard rates; it does not include prompt-caching or Batch API discounts.
-- **Expected variance and live readiness:** Provider tokenizers differ, and Anthropic’s forced `submit_triage` tool use adds about 150–200 schema tokens per request. Actual Claude costs may vary by roughly ±10–15%. Anthropic Batch API can reduce spend by 50%, to about **$1.54/month base** on Haiku 5.5 at this volume. The zero-SDK, unit-tested `AnthropicClient` in `src/llm/anthropicClient.ts` is ready to run the same pipeline by setting `ANTHROPIC_API_KEY`.
-
-Alternatives at the same measured token volume are Gemini 3.1 Flash-Lite (~$8.20/month base), GPT-5 mini (~$9.21/month), and paid Gemini 3.5 Flash-Lite (~$11.25/month). A multi-turn chatbot at roughly 2.5× token usage would cost about $7.70/month on Haiku before infrastructure; basic hosting and managed PostgreSQL add approximately $20–$50/month.
+Google AI Studio's free tier ran the synthetic exercise, so measured spend was **$0.0000**. Claude estimates apply Anthropic list prices to Gemini's measured volume; different tokenizers and tool schemas can shift the result by ±10–15%. `AnthropicClient` uses native fetch and is ready to run with `ANTHROPIC_API_KEY`.

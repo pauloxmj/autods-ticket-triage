@@ -1,7 +1,7 @@
 # AGENTS.md — Product Ticket Triage
 
 ## Source of Truth (Read Before Editing)
-- `docs/PRD.md` — architecture, schemas, edge cases, and deliverable scope
+- `docs/internal/PRD.md` — architecture, schemas, edge cases, and deliverable scope
 - `data/product-issues-guide.md` — single source of truth for ticket triage rules
 - `data/tickets.csv` (200 synthetic tickets) & `data/lead_labels.csv` (20 ground-truth labels)
 

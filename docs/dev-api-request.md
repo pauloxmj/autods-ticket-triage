@@ -56,4 +56,4 @@ At 500 chats/day and approximately 1.5–2 lookups per chat, expected volume is 
 
 Thanks,
 
-CX AI Operations
+Paulo
