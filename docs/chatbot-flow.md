@@ -35,16 +35,14 @@ All matching deterministic signals are retained in guide order. When a ticket ha
 
 ## Must run the same way every time vs. can be flexible
 
-| Category | Behavior | Why |
-|---|---|
-| Must run the same way every time | Redact credentials, cards, and phones before model calls or storage | Prevents disclosure and retention of prohibited data. |
-| Must run the same way every time | Read-only diagnostics lookup and numeric comparisons (`> 100`, `> plan limit`) | Account facts, not customer guesses, determine root cause. |
-| Must run the same way every time | Retain every matching signal and apply routing precedence | Compound tickets must not lose an issue or owner. |
-| Must run the same way every time | Rules the bot must never break: no restock promise, no bug ETA, no card handling | Prevents unsafe or unsupported commitments. |
-| Must run the same way every time | Leak-check generated text and route API failures to a human | Keeps secrets out of replies and avoids guessing. |
-| Must run the same way every time | Billing and reconnect handoffs | Prevents the Tech bot from doing work owned by another team or repeating failed steps. |
-| Can be flexible | Empathy, sentence order, and concise phrasing | Natural wording can change without changing the diagnosis. |
-| Can be flexible | Multilingual wording and one clarifying question’s phrasing | The reply should fit the customer while preserving the same branch. |
+| Must run the same way every time | Can be flexible | Why |
+|---|---|---|
+| Redact credentials, cards, and phones before model calls or storage | Empathy, sentence order, and concise phrasing | Prevents disclosure while allowing a natural reply. |
+| Use read-only diagnostics and compare numeric limits (`> 100`, `> plan limit`) | Reply wording in the customer's language | Account facts determine the cause; wording can fit the customer. |
+| Retain every matching signal and apply routing precedence | How to phrase one clarifying question | Compound tickets keep every issue while the question can sound natural. |
+| Never promise restocks or bug ETAs, or handle card details | — | Prevents unsafe or unsupported commitments. |
+| Check generated text for leaks and route API failures to a human | — | Keeps secrets out of replies and avoids guessing. |
+| Hand off Billing requests and repeated reconnect failures | — | Keeps work with the right team and avoids repeating failed steps. |
 
 ## Test chats
 

@@ -44,7 +44,7 @@ Production stores only sanitized intake, never raw messages or secrets. Encrypt 
 
 The current run agrees with `data/lead_labels.csv` on **20/20 (100%)** issue types, owners, and combined results. Keep this benchmark in CI, capture agent label corrections and draft edits separately, review 15–20 varied tickets each week, and expand the labeled set toward 100+ confirmed tickets. Version the guide and prompt with each result.
 
-I also read all 200 drafts. The classifications were right, multi-issue coverage included all three actions in T152, and the redacted card-upgrade cases T011/T173 got self-serve plan guidance. Wording still needs a person: T059 exposed internal field names, T173 said “chat” instead of ticket, and T076/T192 had small typos.
+I also read the drafts. The classifications were right, multi-issue coverage included all three actions in T152, and the redacted card-upgrade cases T011/T173 got self-serve plan guidance. Wording still needs a person: T059 exposed internal field names, T173 said “chat” instead of ticket, and T076/T192 had small typos.
 
 ## Secrets and personal data
 
