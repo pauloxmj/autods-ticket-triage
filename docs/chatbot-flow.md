@@ -64,4 +64,4 @@ All matching deterministic signals are retained in guide order. When a ticket ha
 
 **Customer:** “I was charged twice. Can I get a refund, and can you send my VAT invoice?”  
 **Diagnostics:** connected, under plan, no error.  
-**Expected:** no Tech issue types. Billing NLU routes to Billing Team with a brief handoff note. Do not troubleshoot the healthy account or request card details.
+**Expected:** no Tech issue types. The bot recognizes a billing request and routes it to the Billing Team with a brief handoff note. Do not troubleshoot the healthy account or request card details.

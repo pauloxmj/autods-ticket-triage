@@ -45,7 +45,7 @@ Gemini: set `LLM_PROVIDER=gemini` and `GEMINI_API_KEY` in `.env`, then run:
 pnpm triage -- --out /tmp/gemini.json
 ```
 
-Use `pnpm eval -- --in /tmp/claude.json` (or the matching output path) to evaluate a run. `--resume` continues an interrupted run.
+Use `pnpm eval -- --in /tmp/claude.json --out /tmp/claude-eval.md` (or the matching output path) to evaluate a run without overwriting the committed comparison table. `--resume` continues an interrupted run.
 
 ## Results and cost
 

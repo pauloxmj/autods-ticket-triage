@@ -36,7 +36,7 @@ Production stores only sanitized intake, never raw messages or secrets. Encrypt 
 ## What to build first
 
 1. Validate CSV rows, redact secrets in memory, write the deterministic rules, and test them. That addresses the immediate exposure risk and handles account facts without model cost.
-2. Add the injected LLM client and compare its text-derived modifiers with the 20 labeled tickets.
+2. Add the injected LLM client and test it against the 20 labeled tickets.
 3. Process the full 200-ticket set and build the morning queue.
 4. Request the diagnostic API, then run the chatbot in shadow mode before allowing customer actions.
 
