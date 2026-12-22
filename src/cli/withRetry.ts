@@ -16,32 +16,47 @@ export function isRetryableError(error: unknown): boolean {
     (error.httpStatus !== undefined && error.httpStatus >= 500)
   );
 }
-async function wait(ms: number) {
-  if (ms > 0) await new Promise((resolve) => setTimeout(resolve, ms));
+async function wait(ms: number, signal?: AbortSignal) {
+  if (ms <= 0) return;
+  await new Promise<void>((resolve) => {
+    const finish = () => {
+      signal?.removeEventListener("abort", finish);
+      clearTimeout(timer);
+      resolve();
+    };
+    const timer = setTimeout(finish, ms);
+    signal?.addEventListener("abort", finish, {
+      once: true,
+    });
+  });
 }
 export async function runWithConcurrency<T, R>(
   items: T[],
   worker: (item: T) => Promise<R>,
   limit = CONCURRENCY,
   delayMs = 0,
+  signal?: AbortSignal,
 ): Promise<R[]> {
   const out = new Array<R>(items.length);
   let next = 0;
   let nextStart = Date.now();
   await Promise.all(
     Array.from({ length: Math.min(limit, items.length) }, async () => {
-      while (next < items.length) {
+      while (next < items.length && !signal?.aborted) {
         const i = next++;
         const item = items[i];
         const start = Math.max(nextStart, Date.now());
         nextStart = start + Math.max(0, delayMs);
-        await wait(start - Date.now());
+        await wait(start - Date.now(), signal);
+        if (signal?.aborted) return;
         if (item !== undefined) {
           out[i] = await worker(item);
         }
       }
     }),
   );
+  if (signal?.aborted)
+    throw new DOMException("Operation aborted", "AbortError");
   return out;
 }
 export async function withRetry<T>(
@@ -49,9 +64,12 @@ export async function withRetry<T>(
   attempts = 4,
   delayMs?: number,
   isRetryable: (error: unknown) => boolean = isRetryableError,
+  signal?: AbortSignal,
 ): Promise<T> {
   let error: unknown;
   for (let i = 0; i < attempts; i++) {
+    if (signal?.aborted)
+      throw new DOMException("Operation aborted", "AbortError");
     try {
       return await fn();
     } catch (e) {
@@ -67,7 +85,11 @@ export async function withRetry<T>(
         (e instanceof TriageError && e.retryAfterMs !== undefined)
           ? baseDelay
           : baseDelay * (0.8 + Math.random() * 0.4);
-      if (i + 1 < attempts) await wait(retryDelay);
+      if (i + 1 < attempts) {
+        await wait(retryDelay, signal);
+        if (signal?.aborted)
+          throw new DOMException("Operation aborted", "AbortError");
+      }
     }
   }
   throw error;

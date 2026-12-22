@@ -7,12 +7,24 @@ import { createClient, describeProviderConfig } from "../llm/createClient.js";
 import { runTriagePipeline } from "./pipeline.js";
 
 const bodyLimit = 10 * 1024 * 1024;
+const maxTickets = 500;
 type LocalApiError = Error & { statusCode?: number };
 type Middleware = (
   req: IncomingMessage,
   res: ServerResponse,
   next: () => void,
 ) => void;
+
+function isAllowedLocalOrigin(origin: string | undefined): boolean {
+  if (!origin) return true;
+  try {
+    return ["localhost", "127.0.0.1", "[::1]"].includes(
+      new URL(origin).hostname,
+    );
+  } catch {
+    return false;
+  }
+}
 
 function sendJson(res: ServerResponse, status: number, value: unknown) {
   res.statusCode = status;
@@ -82,15 +94,24 @@ async function runRequest(
       });
       return;
     }
+    if (ticketsInput.length > maxTickets) {
+      sendJson(res, 400, {
+        error: `Request cannot exceed ${maxTickets} tickets.`,
+      });
+      return;
+    }
     const tickets = ticketsInput.map((ticket, index) => {
       const parsed = TicketRowSchema.safeParse(ticket);
-      if (!parsed.success)
+      if (!parsed.success) {
+        const issue = parsed.error.issues[0];
+        const field = issue?.path.length ? ` (${issue.path.join(".")})` : "";
         throw Object.assign(
           new Error(
-            `Ticket ${index + 1} is invalid: ${parsed.error.issues[0]?.message}`,
+            `Ticket ${index + 1}${field} is invalid: ${issue?.message}`,
           ),
           { statusCode: 400 },
         );
+      }
       return parsed.data;
     });
     env = loadEnv();
@@ -111,6 +132,10 @@ async function runRequest(
     res.setHeader("cache-control", "no-cache");
     res.setHeader("x-content-type-options", "nosniff");
     res.flushHeaders();
+    const controller = new AbortController();
+    res.on("close", () => {
+      if (!res.writableEnded) controller.abort();
+    });
     const output = await runTriagePipeline({
       tickets,
       guideMarkdown,
@@ -118,6 +143,7 @@ async function runRequest(
       clock: () => new Date(),
       concurrency: config.concurrency,
       delayMs: config.delayMs,
+      signal: controller.signal,
       onTicketDone: (completed, total, ticketId) => {
         if (!res.writableEnded)
           res.write(
@@ -156,6 +182,18 @@ export function createLocalTriageMiddleware(options: {
       return;
     }
     if (req.method === "POST" && pathname === "/api/local-triage/run") {
+      if (!isAllowedLocalOrigin(req.headers.origin)) {
+        sendJson(res, 403, { error: "Cross-origin requests are not allowed." });
+        return;
+      }
+      const contentType = req.headers["content-type"];
+      if (
+        contentType &&
+        !contentType.toLowerCase().includes("application/json")
+      ) {
+        sendJson(res, 415, { error: "Content-Type must be application/json." });
+        return;
+      }
       void runRequest(req, res, options.root, options.loadEnv);
       return;
     }

@@ -28,8 +28,8 @@ describe("browser import data", () => {
       ticket_id: "T1",
       message: "api key is FAKEKEY-abc, please reconnect",
     });
-    expect(() => parseCsvTickets("ticket_id,created_at\nT1,now")).toThrow(
-      "CSV row 2 is invalid:",
+    expect(() => parseCsvTickets(`${csvHeader}\nT1,now`)).toThrow(
+      "CSV row 2 (customer_name) is invalid:",
     );
   });
 
@@ -55,35 +55,6 @@ describe("browser import data", () => {
     expect(parseTriageJson(JSON.stringify(result))).toEqual(result);
     expect(() => parseTriageJson("{ invalid")).toThrow("Invalid JSON file.");
     expect(() => parseTriageJson("{}")).toThrow("Invalid triage JSON:");
-  });
-
-  it("exports direct CSV and triage JSON parsers", () => {
-    expect(
-      parseTriageJson(
-        JSON.stringify({
-          tickets: [],
-          meta: {
-            generated_at: "2027-01-12T00:00:00.000Z",
-            model: "stub",
-            prompt_version: "v2-hybrid-checklist",
-            total_tickets: 0,
-            total_input_tokens: 0,
-            total_output_tokens: 0,
-            total_cost_usd: 0,
-            bug_summary: {
-              count: 0,
-              earliestCreatedAt: null,
-              errorCounts: {},
-              sampleTicketIds: [],
-            },
-          },
-        }),
-      ).tickets,
-    ).toEqual([]);
-    expect(parseCsvRows(`${csvHeader}\n${validRow}`)).toHaveLength(1);
-    expect(parseCsvTickets(`${csvHeader}\n${validRow}`)[0]?.ticket_id).toBe(
-      "T1",
-    );
   });
 
   it("reads local provider config and streams local triage progress", async () => {
@@ -138,5 +109,23 @@ describe("browser import data", () => {
         async () => new Response("Bad gateway", { status: 502 }),
       ),
     ).rejects.toThrow("Local triage request failed (HTTP 502).");
+    const errorEvent = new TextEncoder().encode(
+      `${JSON.stringify({ type: "error", message: "Provider failed safely." })}\n`,
+    );
+    await expect(
+      runLocalLlmTriage([], undefined, async () => new Response(errorEvent)),
+    ).rejects.toThrow("Provider failed safely.");
+    await expect(
+      runLocalLlmTriage(
+        [],
+        undefined,
+        async () =>
+          new Response(
+            new TextEncoder().encode(
+              '{"type":"progress","completed":1,"total":1,"ticketId":"T1"}\n',
+            ),
+          ),
+      ),
+    ).rejects.toThrow("Local triage stream ended before completion.");
   });
 });

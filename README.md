@@ -22,16 +22,16 @@ pnpm typecheck && pnpm lint && pnpm test
 pnpm eval
 ```
 
-The first command opens the committed, redacted 200-ticket `gemini-3.5-flash-lite` result without an API key. `pnpm eval` checks the committed result against the lead labels. Running `pnpm triage` requires a local CSV: pass `--in <path/to/tickets.csv>` or place `tickets.csv` in `data/`. Raw `data/tickets.csv` is intentionally excluded from Git to avoid committing customer input. Triage defaults to the offline stub. See [Running with Anthropic Claude or Google Gemini](#running-with-anthropic-claude-or-google-gemini) below for provider setup and other run options.
+The first command opens the committed, redacted 200-ticket `gemini-3.5-flash-lite` result without an API key. `pnpm eval` checks the committed result against the lead labels. Running `pnpm triage` requires a local CSV: pass `--in <path/to/tickets.csv>` or place `tickets.csv` in `data/`. Raw `data/tickets.csv` is intentionally excluded from Git as local raw input. Triage defaults to the offline stub. See [Running with Anthropic Claude or Google Gemini](#running-with-anthropic-claude-or-google-gemini) below for provider setup and other run options.
 
 ## Launching the UI locally (testing your own dataset)
 
-**Hosted Vercel demo:** The [hosted demo](https://ticket-triage-pi.vercel.app/) opens the committed, redacted 200-ticket Gemini run immediately with no setup. Dataset import and local LLM processing are available only in the local development UI; these controls and endpoints are excluded from the Vercel production build.
+**Static builds (including Vercel):** Reviewers can browse the committed, redacted 200-ticket Gemini run or upload a pre-triaged JSON file. Both paths work without an API key. Raw CSV processing stays in the local development UI.
 
 **Run the UI locally:** Clone the repo, run `pnpm install && pnpm dev`, and open `http://localhost:5173`.
 
-- Click **Import CSV / JSON** in the header. JSON triage results load directly. CSV files are validated and staged first; choose **Process with Local LLM** to send the rows to the local Vite development server. It reads `.env` on your machine and uses the configured Anthropic, Gemini, or offline stub provider. API keys stay server-side and are never sent to the browser. Configure `.env` as described below, then use **Refresh configuration** if you changed it while the UI was open.
-- The local server scrubs secrets before any provider call and streams ticket progress back to the UI. Download the completed run as JSON when processing finishes. The import control and `/api/local-triage` development middleware do not ship in the Vercel build.
+- Click **Import CSV / JSON** in the header. JSON triage results load directly in both static builds and local development, without an API key. In local `pnpm dev`, CSV files are validated and staged first; choose **Process with Local LLM** to send the rows to the Vite dev server middleware at `/api/local-triage/run`. The middleware reads `.env` on your machine and uses the configured Anthropic, Gemini, or offline stub provider. API keys stay server-side and are never sent to the browser. Configure `.env` as described below, then use **Refresh configuration** if you changed it while the UI was open.
+- The local server scrubs secrets before any provider call and streams ticket progress back to the UI. Download the completed run as JSON when processing finishes. Raw CSV processing and the `/api/local-triage` middleware are development-only and do not ship in the Vercel build.
 
 ## Running with Anthropic Claude or Google Gemini
 

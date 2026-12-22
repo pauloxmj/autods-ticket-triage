@@ -15,25 +15,34 @@ async function triageSingleTicket(
   ticket: TicketRow,
   guideMarkdown: string,
   llmClient: LlmClient,
+  signal?: AbortSignal,
 ) {
   const redacted = redactMessage(ticket.message);
   const signals = extractDeterministicSignals(ticket);
-  const response = await withRetry(() =>
-    llmClient.triageTicket({
-      ticket_id: ticket.ticket_id,
-      store_name: ticket.store_name,
-      platform: ticket.platform,
-      supplier: ticket.supplier,
-      store_status: ticket.store_status,
-      products_in_monitoring: ticket.products_in_monitoring,
-      plan_product_limit: ticket.plan_product_limit,
-      product_variants: ticket.product_variants,
-      error_shown: ticket.error_shown,
-      sanitizedMessage: redacted.sanitizedMessage,
-      guideMarkdown,
-      deterministicSignals: signals,
-      redactionsApplied: redacted.redactionsApplied,
-    }),
+  const response = await withRetry(
+    () =>
+      llmClient.triageTicket(
+        {
+          ticket_id: ticket.ticket_id,
+          store_name: ticket.store_name,
+          platform: ticket.platform,
+          supplier: ticket.supplier,
+          store_status: ticket.store_status,
+          products_in_monitoring: ticket.products_in_monitoring,
+          plan_product_limit: ticket.plan_product_limit,
+          product_variants: ticket.product_variants,
+          error_shown: ticket.error_shown,
+          sanitizedMessage: redacted.sanitizedMessage,
+          guideMarkdown,
+          deterministicSignals: signals,
+          redactionsApplied: redacted.redactionsApplied,
+        },
+        signal,
+      ),
+    4,
+    undefined,
+    undefined,
+    signal,
   );
   const parsed = LlmTriageResponseSchema.safeParse(response);
   if (!parsed.success)
@@ -81,6 +90,7 @@ export async function runTriagePipeline({
   clock,
   concurrency = CONCURRENCY,
   delayMs = 0,
+  signal,
   onTicketDone,
 }: {
   tickets: TicketRow[];
@@ -89,6 +99,7 @@ export async function runTriagePipeline({
   clock: () => Date;
   concurrency?: number;
   delayMs?: number;
+  signal?: AbortSignal;
   onTicketDone?: (
     completed: number,
     total: number,
@@ -100,7 +111,12 @@ export async function runTriagePipeline({
   const results = await runWithConcurrency(
     tickets,
     async (ticket) => {
-      const result = await triageSingleTicket(ticket, guideMarkdown, llmClient);
+      const result = await triageSingleTicket(
+        ticket,
+        guideMarkdown,
+        llmClient,
+        signal,
+      );
       completed += 1;
       await onTicketDone?.(
         completed,
@@ -112,6 +128,7 @@ export async function runTriagePipeline({
     },
     concurrency,
     delayMs,
+    signal,
   );
   const records = results.map(toTriageRecord);
   return {

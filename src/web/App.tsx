@@ -16,16 +16,14 @@ import {
 } from "@/web/filters";
 import type { ImportProgress, LocalProviderConfig } from "@/web/lib/importData";
 import { CheckCircle2, Loader2, X } from "lucide-react";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import dashboardData from "../../output/triage_results.json" with {
   type: "json",
 };
 
 const dashboard = dashboardData as TriageOutput;
 const isLocalDev = import.meta.env.DEV;
-const loadImportData = isLocalDev
-  ? () => import("@/web/lib/importData")
-  : undefined;
+const loadImportData = () => import("@/web/lib/importData");
 type MobileView = "list" | "detail";
 type DataSource = {
   kind: "committed" | "csv" | "json";
@@ -53,6 +51,7 @@ type ImportStatus =
       totalCostUsd: number;
     };
 export function App() {
+  const importController = useRef<AbortController | null>(null);
   const [activeData, setActiveData] = useState<TriageOutput>(dashboard);
   const [dataSource, setDataSource] = useState<DataSource>({
     kind: "committed",
@@ -105,6 +104,7 @@ export function App() {
   useEffect(() => {
     if (isLocalDev) void refreshLocalConfig();
   }, [refreshLocalConfig]);
+  useEffect(() => () => importController.current?.abort(), []);
   const roleTickets = useMemo(
     () => ticketsForRole(activeData.tickets, role),
     [activeData, role],
@@ -204,7 +204,8 @@ export function App() {
     setOpenedId(data.tickets[0]?.ticket_id ?? "");
   }
   async function handleFileUpload(file: File) {
-    if (!isLocalDev || !loadImportData) return;
+    importController.current?.abort();
+    importController.current = null;
     const startedAt = performance.now();
     setImportError("");
     setImportStatus({ state: "idle" });
@@ -233,6 +234,8 @@ export function App() {
         activateDataset(parseTriageJson(content), "json", file.name, startedAt);
         return;
       }
+      if (!isLocalDev)
+        throw new Error("Static builds accept pre-triaged JSON files only.");
       setImportStatus({
         state: "loading",
         fileName: file.name,
@@ -251,7 +254,7 @@ export function App() {
     }
   }
   async function processStagedCsv() {
-    if (!stagedCsv || !isLocalDev || !loadImportData) return;
+    if (!stagedCsv || !isLocalDev) return;
     const config = await refreshLocalConfig();
     if (!config?.ready) {
       setImportError(
@@ -260,6 +263,8 @@ export function App() {
       return;
     }
     const startedAt = performance.now();
+    const controller = new AbortController();
+    importController.current = controller;
     setImportError("");
     setImportStatus({
       state: "loading",
@@ -270,21 +275,34 @@ export function App() {
     });
     try {
       const { runLocalLlmTriage } = await loadImportData();
-      const data = await runLocalLlmTriage(stagedCsv.tickets, (progress) =>
-        setImportStatus({
-          state: "loading",
-          fileName: stagedCsv.fileName,
-          ...progress,
-        }),
+      const data = await runLocalLlmTriage(
+        stagedCsv.tickets,
+        (progress) =>
+          setImportStatus({
+            state: "loading",
+            fileName: stagedCsv.fileName,
+            ...progress,
+          }),
+        undefined,
+        controller.signal,
       );
       activateDataset(data, "csv", stagedCsv.fileName, startedAt);
       setStagedCsv(null);
     } catch (error) {
       setImportStatus({ state: "idle" });
-      setImportError(
-        error instanceof Error ? error.message : "Local triage failed.",
-      );
+      if (!controller.signal.aborted)
+        setImportError(
+          error instanceof Error ? error.message : "Local triage failed.",
+        );
+    } finally {
+      if (importController.current === controller)
+        importController.current = null;
     }
+  }
+  function cancelImport() {
+    importController.current?.abort();
+    importController.current = null;
+    setImportStatus({ state: "idle" });
   }
   function downloadActiveJson() {
     const blob = new Blob([JSON.stringify(activeData, null, 2)], {
@@ -349,7 +367,7 @@ export function App() {
             : undefined
         }
         isImporting={isLocalDev && importStatus.state === "loading"}
-        onFileUpload={isLocalDev ? handleFileUpload : undefined}
+        onFileUpload={handleFileUpload}
         onResetData={
           isLocalDev && dataSource.kind !== "committed" ? resetData : undefined
         }
@@ -403,6 +421,11 @@ export function App() {
               <>Processing {importStatus.fileName}…</>
             )}
           </div>
+          {importStatus.phase === "processing" && (
+            <Button variant="outline" size="sm" onClick={cancelImport}>
+              Cancel processing
+            </Button>
+          )}
           <div
             role="progressbar"
             tabIndex={0}

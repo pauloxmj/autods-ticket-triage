@@ -82,12 +82,15 @@ async function postGenerate(
   apiKey: string,
   model: string,
   fetchFn: typeof fetch,
+  signal?: AbortSignal,
 ) {
   return fetchFn(
     `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
     {
       method: "POST",
-      signal: AbortSignal.timeout(30_000),
+      signal: signal
+        ? AbortSignal.any([signal, AbortSignal.timeout(30_000)])
+        : AbortSignal.timeout(30_000),
       headers: { "x-goog-api-key": apiKey, "Content-Type": "application/json" },
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
@@ -126,12 +129,16 @@ export class GeminiClient implements LlmClient {
     this.fetchFn = options.fetchFn ?? fetch;
   }
 
-  async triageTicket(input: LlmTriageInput): Promise<LlmTriageResponse> {
+  async triageTicket(
+    input: LlmTriageInput,
+    signal?: AbortSignal,
+  ): Promise<LlmTriageResponse> {
     const response = await postGenerate(
       input,
       this.options.apiKey,
       this.options.model,
       this.fetchFn,
+      signal,
     );
     if (!response.ok) {
       const details = await errorDetails(response, this.options.apiKey);

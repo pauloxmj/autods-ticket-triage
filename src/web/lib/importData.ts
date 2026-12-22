@@ -61,10 +61,13 @@ export function parseCsvTickets(content: string): TicketRow[] {
   if (rows.length === 0) throw new Error("CSV contains no ticket rows.");
   return rows.map((row, index) => {
     const parsed = TicketRowSchema.safeParse(row);
-    if (!parsed.success)
+    if (!parsed.success) {
+      const issue = parsed.error.issues[0];
+      const field = issue?.path.length ? ` (${issue.path.join(".")})` : "";
       throw new Error(
-        `CSV row ${index + 2} is invalid: ${parsed.error.issues[0]?.message}`,
+        `CSV row ${index + 2}${field} is invalid: ${issue?.message}`,
       );
+    }
     return parsed.data;
   });
 }
@@ -140,11 +143,13 @@ export async function runLocalLlmTriage(
   tickets: TicketRow[],
   onProgress?: (progress: ImportProgress) => void,
   fetchFn: typeof fetch = fetch,
+  signal?: AbortSignal,
 ): Promise<TriageOutput> {
   const response = await fetchFn("/api/local-triage/run", {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify({ tickets }),
+    signal,
   });
   if (!response.ok) {
     let message = `Local triage request failed (HTTP ${response.status}).`;

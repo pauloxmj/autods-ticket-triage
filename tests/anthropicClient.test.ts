@@ -65,6 +65,7 @@ describe("AnthropicClient", () => {
       system: { text: string; cache_control?: { type: string } }[];
       messages: { content: string }[];
       tool_choice: { type: string; name: string };
+      temperature?: number;
     };
     expect(url).toBe("https://api.anthropic.com/v1/messages");
     expect(headers.get("x-api-key")).toBe("test-anthropic-key");
@@ -79,6 +80,7 @@ describe("AnthropicClient", () => {
     );
     expect(JSON.stringify(body)).not.toContain("customer_email");
     expect(body.tool_choice).toEqual({ type: "tool", name: "submit_triage" });
+    expect("temperature" in body).toBe(false);
     expect(result).toMatchObject({ modifiers, model: "claude-haiku-5-5" });
   });
 
@@ -109,6 +111,16 @@ describe("AnthropicClient", () => {
       cacheReadMultiplier: 0.05,
     });
     expect(resolveAnthropicRates("claude-opus-5-5")).toEqual({
+      inputPerMillion: 4,
+      outputPerMillion: 20,
+      cacheReadMultiplier: 0.05,
+    });
+    expect(resolveAnthropicRates("claude-sonnet-5-6")).toEqual({
+      inputPerMillion: 2,
+      outputPerMillion: 10,
+      cacheReadMultiplier: 0.05,
+    });
+    expect(resolveAnthropicRates("claude-opus-5-6")).toEqual({
       inputPerMillion: 4,
       outputPerMillion: 20,
       cacheReadMultiplier: 0.05,
@@ -186,6 +198,39 @@ describe("AnthropicClient", () => {
         code: "SCHEMA_INVALID",
       });
     }
+  });
+
+  it("handles refusals and truncated responses explicitly", async () => {
+    const refusal = new AnthropicClient({
+      apiKey: "key",
+      model: "test",
+      fetchFn: async () => response({ stop_reason: "refusal", content: [] }),
+    });
+    let refusalError: unknown;
+    try {
+      await refusal.triageTicket(input);
+    } catch (error) {
+      refusalError = error;
+    }
+    expect(refusalError).toMatchObject({
+      code: "LLM_ERROR",
+      httpStatus: undefined,
+    });
+    expect(isRetryableError(refusalError)).toBe(false);
+
+    const truncated = new AnthropicClient({
+      apiKey: "key",
+      model: "test",
+      fetchFn: async () =>
+        response({
+          stop_reason: "max_tokens",
+          content: [{ type: "text", text: "partial" }],
+        }),
+    });
+    await expect(truncated.triageTicket(input)).rejects.toMatchObject({
+      code: "SCHEMA_INVALID",
+      message: expect.stringContaining("max_tokens"),
+    });
   });
 
   it("requires an API key in the factory and returns an Anthropic adapter", () => {

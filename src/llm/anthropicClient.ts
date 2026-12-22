@@ -15,6 +15,7 @@ export type AnthropicClientOptions = {
   fetchFn?: typeof fetch;
 };
 type MessageResponse = {
+  stop_reason?: unknown;
   content?: { type?: unknown; name?: unknown; input?: unknown }[];
   usage?: {
     input_tokens?: number;
@@ -45,6 +46,18 @@ const toolSchema = {
 } as const;
 
 export function resolveAnthropicRates(model: string): ModelRates {
+  if (model.startsWith("claude-sonnet-5-6"))
+    return {
+      inputPerMillion: 2,
+      outputPerMillion: 10,
+      cacheReadMultiplier: 0.05,
+    };
+  if (model.startsWith("claude-opus-5-6"))
+    return {
+      inputPerMillion: 4,
+      outputPerMillion: 20,
+      cacheReadMultiplier: 0.05,
+    };
   if (model.startsWith("claude-haiku-5-5"))
     return {
       inputPerMillion: 0.1,
@@ -139,10 +152,15 @@ async function requestMessage(
   input: LlmTriageInput,
   options: AnthropicClientOptions,
   fetchFn: typeof fetch,
+  signal?: AbortSignal,
 ) {
+  const timeoutSignal = AbortSignal.timeout(30_000);
+  const requestSignal = signal
+    ? AbortSignal.any([signal, timeoutSignal])
+    : timeoutSignal;
   return fetchFn("https://api.anthropic.com/v1/messages", {
     method: "POST",
-    signal: AbortSignal.timeout(30_000),
+    signal: requestSignal,
     headers: {
       "x-api-key": options.apiKey,
       "anthropic-version": "2023-06-01",
@@ -160,7 +178,6 @@ async function requestMessage(
       ],
       messages: [{ role: "user", content: buildUserMessage(input) }],
       max_tokens: 1024,
-      temperature: 0.1,
       tools: [
         {
           name: "submit_triage",
@@ -176,14 +193,29 @@ async function requestMessage(
 function parseToolInput(
   result: MessageResponse,
 ): LlmTriageResponse["modifiers"] {
+  const stopReason =
+    typeof result.stop_reason === "string" ? result.stop_reason : "";
+  if (stopReason === "refusal")
+    throw new TriageError(
+      "LLM_ERROR",
+      "Anthropic refused the request (stop_reason: refusal).",
+    );
   const tool = (Array.isArray(result.content) ? result.content : []).find(
     (block) => block.type === "tool_use" && block.name === "submit_triage",
   );
-  if (!tool)
+  if (!tool) {
+    if (stopReason === "max_tokens")
+      throw new TriageError(
+        "SCHEMA_INVALID",
+        "Anthropic truncated output before completing submit_triage (stop_reason: max_tokens).",
+      );
     throw new TriageError(
       "SCHEMA_INVALID",
-      "Anthropic returned no submit_triage tool block.",
+      stopReason
+        ? `Anthropic returned no submit_triage tool block (stop_reason: ${stopReason}).`
+        : "Anthropic returned no submit_triage tool block.",
     );
+  }
   const parsed = LlmModifiersSchema.safeParse(tool.input);
   if (!parsed.success)
     throw new TriageError("SCHEMA_INVALID", parsed.error.message);
@@ -221,8 +253,16 @@ export class AnthropicClient implements LlmClient {
     this.rates = options.rates ?? resolveAnthropicRates(options.model);
   }
 
-  async triageTicket(input: LlmTriageInput): Promise<LlmTriageResponse> {
-    const response = await requestMessage(input, this.options, this.fetchFn);
+  async triageTicket(
+    input: LlmTriageInput,
+    signal?: AbortSignal,
+  ): Promise<LlmTriageResponse> {
+    const response = await requestMessage(
+      input,
+      this.options,
+      this.fetchFn,
+      signal,
+    );
     if (!response.ok) await throwHttpError(response, this.options.apiKey);
     let result: MessageResponse;
     try {
