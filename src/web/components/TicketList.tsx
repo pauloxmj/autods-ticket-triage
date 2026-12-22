@@ -40,10 +40,10 @@ export function TicketList({
             ref={active ? activeRef : undefined}
             aria-current={active ? "true" : undefined}
             onClick={() => onOpen(ticket.ticket_id)}
-            className={`w-full cursor-pointer p-4 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring ${active ? "border-l-[3px] border-l-ring bg-accent/80" : "border-l-[3px] border-l-transparent hover:bg-muted/70"}`}
+            className={`block w-full min-w-0 cursor-pointer p-4 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring ${active ? "border-l-[3px] border-l-ring bg-accent/80" : "border-l-[3px] border-l-transparent hover:bg-muted/70"}`}
           >
-            <div className="flex items-center gap-2">
-              <span className="font-mono text-xs font-semibold text-foreground">
+            <div className="flex min-w-0 items-center gap-2">
+              <span className="shrink-0 font-mono text-xs font-semibold text-foreground">
                 {ticket.ticket_id}
               </span>
               <span className="min-w-0 flex-1 truncate text-xs tabular-nums text-muted-foreground">
@@ -56,6 +56,7 @@ export function TicketList({
                 />
               )}
               <Badge
+                className="shrink-0"
                 variant={
                   ownerVariant[ticket.whoActs as keyof typeof ownerVariant] ??
                   "secondary"
@@ -65,7 +66,7 @@ export function TicketList({
               </Badge>
             </div>
             <div className="mt-2 flex min-w-0 items-center gap-2">
-              <span className="truncate text-sm font-medium">
+              <span className="min-w-0 truncate text-sm font-medium">
                 {ticket.store_name}
               </span>
               <span className="shrink-0 rounded-md bg-muted px-1.5 py-0.5 text-[11px] text-muted-foreground">

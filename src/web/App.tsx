@@ -548,9 +548,9 @@ export function App() {
         }
       />
       <FilterBar filters={filters} onChange={changeFilters} />
-      <Card className="grid grid-rows-1 overflow-clip lg:min-h-0 lg:flex-1 lg:grid-cols-[minmax(320px,0.85fr)_minmax(0,1.4fr)]">
+      <Card className="grid grid-cols-1 grid-rows-1 overflow-clip lg:min-h-0 lg:flex-1 lg:grid-cols-[minmax(320px,0.85fr)_minmax(0,1.4fr)]">
         <section
-          className={`border-b border-border lg:flex lg:min-h-0 lg:flex-col lg:border-b-0 lg:border-r ${mobileView === "list" ? "flex flex-col" : "hidden"}`}
+          className={`min-w-0 border-b border-border lg:flex lg:min-h-0 lg:flex-col lg:border-b-0 lg:border-r ${mobileView === "list" ? "flex flex-col" : "hidden"}`}
         >
           <div className="sticky top-0 z-10 border-b border-border bg-card/95 px-4 py-3 text-sm font-semibold">
             Showing {shownTickets.length} of {roleTickets.length}
@@ -570,7 +570,7 @@ export function App() {
           </div>
         </section>
         <section
-          className={`${mobileView === "detail" ? "block" : "hidden"} lg:min-h-0 lg:block`}
+          className={`min-w-0 ${mobileView === "detail" ? "block" : "hidden"} lg:min-h-0 lg:block`}
         >
           {opened ? (
             <div
